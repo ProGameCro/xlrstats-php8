@@ -185,7 +185,7 @@ B3 commands in game (such as `!xlrtopstats`) then give the same results as the w
    ```
 4. In `app/Config/security.php`, add the real address of the site (links in e-mails depend on it):
    ```php
-   Configure::write('App.fullBaseUrl', 'https://stats.example.com');
+   Configure::write('App.mailBaseUrl', 'https://stats.example.com');
    ```
 5. Delete the files (not the folders) in `app/tmp/cache/*/`.
 

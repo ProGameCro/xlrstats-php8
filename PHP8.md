@@ -144,7 +144,7 @@ The original package was marked as "contains security risks". The following was 
   empty tokens are rejected. Failed logins are throttled (5 per 15 minutes per IP / e-mail).
   The "remember me" cookie is AES encrypted and removed on logout.
 * **Other**: open redirect via `return_to`; e-mail links no longer depend on the `Host`
-  header (`App.fullBaseUrl`, see below); security headers (`X-Frame-Options`,
+  header (`App.mailBaseUrl`, see below); security headers (`X-Frame-Options`,
   `X-Content-Type-Options`, `Referrer-Policy`); the phone-home license request (license key,
   site url and install path over plain http) was removed; Bootstrap 3.4.1 and
   jQuery 3.7.1 (+ jquery-migrate) instead of versions with known XSS issues.
@@ -153,7 +153,7 @@ The original package was marked as "contains security risks". The following was 
 address of the site), new installs get it from the installer:
 
 ```php
-Configure::write('App.fullBaseUrl', 'https://stats.example.com');
+Configure::write('App.mailBaseUrl', 'https://stats.example.com');
 ```
 
 Not covered: there is no rate limiting besides the login throttle, and the installer is

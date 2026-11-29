@@ -161,6 +161,7 @@ class XlrfunctionsHelper extends Helper {
  * @return string
  */
 	public function getWeaponName($weapon = null) {
+		$weapon = (string)$weapon; // a null key is deprecated in PHP 8.5
 		$weaponList = Configure::read('weapons');
 
 		if (!isset($weaponList[$weapon][0])) {
@@ -190,6 +191,7 @@ class XlrfunctionsHelper extends Helper {
  * @return bool | image link
  */
 	public function getWeaponImage($weapon, $options = array()) {
+		$weapon = (string)$weapon; // a null key is deprecated in PHP 8.5
 		$weaponList = Configure::read('weapons');
 		if (!isset($weaponList[$weapon][2])) {
 			return false;
@@ -216,6 +218,7 @@ class XlrfunctionsHelper extends Helper {
  * @return bool
  */
 	public function getWeaponLink($weapon) {
+		$weapon = (string)$weapon; // a null key is deprecated in PHP 8.5
 		$weaponList = Configure::read('weapons');
 
 		if (!isset($weaponList[$weapon][3])) {
@@ -238,6 +241,7 @@ class XlrfunctionsHelper extends Helper {
  * @return bool
  */
 	public function getWeaponDescription($weapon) {
+		$weapon = (string)$weapon; // a null key is deprecated in PHP 8.5
 		$weaponList = Configure::read('weapons');
 
 		if (!isset($weaponList[$weapon][1])) {
@@ -264,6 +268,7 @@ class XlrfunctionsHelper extends Helper {
  * @return string
  */
 	public function getMapName($map) {
+		$map = (string)$map; // a null key is deprecated in PHP 8.5
 		$mapName = Configure::read('maps.' . $map . '.0');
 
 		if (!$mapName) {
@@ -286,6 +291,7 @@ class XlrfunctionsHelper extends Helper {
  * @return bool | image link
  */
 	public function getMapImage($map, $options = array()) {
+		$map = (string)$map; // a null key is deprecated in PHP 8.5
 		$mapList = Configure::read('maps');
 		if (!isset($mapList[$map][2])) {
 			return false;
@@ -318,6 +324,7 @@ class XlrfunctionsHelper extends Helper {
  * @return bool
  */
 	public function getMapLink($map) {
+		$map = (string)$map; // a null key is deprecated in PHP 8.5
 		$mapList = Configure::read('maps');
 
 		if (!isset($mapList[$map][3])) {
@@ -340,6 +347,7 @@ class XlrfunctionsHelper extends Helper {
  * @return bool
  */
 	public function getMapDescription($map) {
+		$map = (string)$map; // a null key is deprecated in PHP 8.5
 		$mapList = Configure::read('maps');
 
 		if (!isset($mapList[$map][1])) {
@@ -367,6 +375,7 @@ class XlrfunctionsHelper extends Helper {
  * @return string
  */
 	public function getTeamName($team) {
+		$team = (string)$team; // a null key is deprecated in PHP 8.5
 		$teamName = Configure::read('teams.' . $team);
 
 		if (!$teamName) {
@@ -384,6 +393,7 @@ class XlrfunctionsHelper extends Helper {
  * @return array
  */
 	public function getBodyPartName($bodyPart) {
+		$bodyPart = (string)$bodyPart; // a null key is deprecated in PHP 8.5
 		$bodyPartsArray = Configure::read('body_parts');
 
 		if (!$bodyPartsArray) {

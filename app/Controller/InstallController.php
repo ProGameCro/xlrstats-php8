@@ -365,9 +365,9 @@ class InstallController extends Controller {
 					$contents = "<?php\n";
 					$contents .= "Configure::write('Security.salt', '" . $salt . "');\n";
 					$contents .= "Configure::write('Security.cipherSeed', '" . $seed . "');\n";
-					// Fixed base url for links in e-mails (password reset, verification), so they can not be
-					// pointed to another site with a forged Host header.
-					$contents .= "Configure::write('App.fullBaseUrl', '" . addcslashes(Router::fullBaseUrl(), "'\\") . "');\n";
+					// Fixed base url for the links in e-mails (password reset, verification), so they can not be
+					// pointed to another site with a forged Host header. Pages keep using the requested host.
+					$contents .= "Configure::write('App.mailBaseUrl', '" . addcslashes(Router::fullBaseUrl(), "'\\") . "');\n";
 					file_put_contents($file, $contents);
 
 					Cache::write('XlrInstallDatabase', 'success'); // fix: Security keys change

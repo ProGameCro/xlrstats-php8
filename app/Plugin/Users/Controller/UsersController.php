@@ -701,6 +701,11 @@ class UsersController extends UsersAppController {
  * @link http://book.cakephp.org/2.0/en/core-utility-libraries/email.html
  */
 	protected function _getMailInstance() {
+		// Links in e-mails are built with Router::url(..., true): use the configured site address
+		// instead of the Host header of the request (password reset poisoning).
+		if (Configure::read('App.mailBaseUrl')) {
+			Router::fullBaseUrl(Configure::read('App.mailBaseUrl'));
+		}
 		App::uses('CakeEmail', 'Network/Email');
 		$emailConfig = Configure::read('Users.emailConfig');
 		if ($emailConfig) {

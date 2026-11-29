@@ -463,6 +463,8 @@ class AppUsersController extends UsersController {
 			$email = isset($this->request->data[$this->modelClass]['email']) ? (string)$this->request->data[$this->modelClass]['email'] : '';
 			if ($this->_loginBlocked($email)) {
 				$this->Session->setFlash(__d('users', 'Too many failed login attempts. Please wait 15 minutes and try again.'));
+				$this->set('return_to', false);
+				$this->set('allowRegistration', Configure::read('Users.allowRegistration') !== false);
 				return;
 			}
 			if ($this->Auth->login()) {
