@@ -1,6 +1,8 @@
 .idea
 
-app/tmp/*
+# app/tmp: keep the folder structure (CakePHP only creates it when debug > 0), ignore the contents
+app/tmp/**
+!app/tmp/**/
 /app/[Cc]onfig/database.php
 /app/[Cc]onfig/email.php
 /app/[Cc]onfig/security.php
