@@ -199,53 +199,9 @@ class XlrFunctionsComponent extends Component {
  * @return mixed
  */
 	public function getLicenseDetails($key) {
-		$excl = array(
-			'http://xlr8or.snt.utwente.nl',
-			'http://localhost'
-		);
-		if (in_array(FULL_BASE_URL, $excl)) {
-			return false;
-		}
-		$url = 'aHR0cDovL3hscjhvci5zbnQudXR3ZW50ZS5ubC94bHJzdGF0cy9saWNlbnNlX3NlcnZlci9saWNlbnNlcy9jaGVjaw,,';
-		$url = $this->__base64Decode($url);
-		$params = array();
-		$params['license']	= $key;
-		$params['host']		= FULL_BASE_URL;
-		$params['path']		= ROOT;
-		$params['version']	= XLR_VERSION;
-
-		if (function_exists('curl_version')) {
-			// If we have cURL, use it
-			$ch = curl_init();
-			curl_setopt($ch, CURLOPT_URL, $url);
-			curl_setopt($ch, CURLOPT_VERBOSE, 0);
-			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-			curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-			curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 20);
-			curl_setopt($ch, CURLOPT_TIMEOUT, 20);
-			curl_setopt($ch, CURLOPT_POST, true);
-			curl_setopt($ch, CURLOPT_POSTFIELDS, $params);
-			$result = curl_exec($ch);
-
-			$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-			if ($code != 200) {
-				debug('CURLINFO_HTTP_CODE: ' . $code);
-			}
-			//pr($result);
-		} else {
-			// If we don't have cURL use file_get_contents alternative
-			$data = http_build_query($params);
-			$opts = array('http' => array(
-				'method' => 'POST',
-				'header' => "Content-type: application/x-www-form-urlencoded\r\n" . "Content-Length: " . strlen($data) . "\r\n",
-				'content' => $data));
-
-			$context = stream_context_create($opts);
-			$result = file_get_contents($url, false, $context);
-		}
-
-		return json_decode($result, true);
+		// The license server is gone. This used to POST the license key, the site url and the
+		// install path (ROOT) over plain http with TLS checks disabled to a hard coded host.
+		return false;
 	}
 
 	//-------------------------------------------------------------------

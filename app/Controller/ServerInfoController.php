@@ -21,6 +21,13 @@ App::uses('Xml', 'Utility');
 class ServerInfoController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('getServerInfo', 'prepareArray', 'parseTable', 'parseXML');
+
+/**
  * Used Models
  *
  * @var array

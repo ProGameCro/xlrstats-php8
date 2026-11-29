@@ -16,6 +16,13 @@
 class PlayerWeaponsController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('getPlayerTopWeapons');
+
+/**
  * Helpers
  *
  * @var array
@@ -50,7 +57,7 @@ class PlayerWeaponsController extends AppController {
  * @param int $playerID is passed to the dataTable script's "sAjaxSource".
  */
 	public function view($playerID = null) {
-		$this->set('playerID', $playerID);
+		$this->set('playerID', (int)$playerID);
 		$this->layout = 'ajax';
 
 		$topKillWeapons = $this->getPlayerTopWeapons($playerID, 'kills', 5);
@@ -142,6 +149,11 @@ class PlayerWeaponsController extends AppController {
  * @return array
  */
 	public function getPlayerTopWeapons($playerID = null, $action = 'kills', $weaponCount = 5) {
+		// $action ends up in ORDER BY / SUM(): only allow known columns
+		if (!in_array($action, array('kills', 'deaths', 'teamkills', 'teamdeaths', 'suicides'), true)) {
+			throw new NotFoundException();
+		}
+		$weaponCount = max(1, min(50, (int)$weaponCount));
 		$playerData = $this->PlayerStat->find('first', array(
 				'conditions' => array (
 					'PlayerStat.id' => $playerID

@@ -19,7 +19,7 @@ $this->set('title_for_layout', __('%s • XLRstats', $serverName));
 ?>
 
 <div>
-	<h2><?php echo $serverName; ?></h2>
+	<h2><?php echo h($serverName); ?></h2>
 	<blockquote><?php
 		echo __('This information is retrieved from the status of the server.<br />Use the menu on the left to modify the server connection settings and XLRstats options.');
 		?>

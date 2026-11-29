@@ -358,12 +358,16 @@ class InstallController extends Controller {
 					App::uses('Security', 'Utility');
 					App::load('Security');
 
-					$salt = Security::generateAuthKey();
-					$seed = mt_rand() . mt_rand();
+					// cryptographically secure secrets (generateAuthKey() / mt_rand() are predictable)
+					$salt = bin2hex(random_bytes(32));
+					$seed = (string)random_int(100000000, 999999999) . (string)random_int(100000000, 999999999);
 					$file = APP . DS . 'Config' . DS . 'security.php';
 					$contents = "<?php\n";
 					$contents .= "Configure::write('Security.salt', '" . $salt . "');\n";
 					$contents .= "Configure::write('Security.cipherSeed', '" . $seed . "');\n";
+					// Fixed base url for links in e-mails (password reset, verification), so they can not be
+					// pointed to another site with a forged Host header.
+					$contents .= "Configure::write('App.fullBaseUrl', '" . addcslashes(Router::fullBaseUrl(), "'\\") . "');\n";
 					file_put_contents($file, $contents);
 
 					Cache::write('XlrInstallDatabase', 'success'); // fix: Security keys change

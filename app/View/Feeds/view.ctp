@@ -14,25 +14,25 @@
  */
 ?>
 
-<h3><?php echo $this->Html->Link($feedInfo['title'], $feedInfo['link'], array(
+<h3><?php echo $this->Html->Link(html_entity_decode(strip_tags((string)$feedInfo['title']), ENT_QUOTES, 'UTF-8'), $this->XlrFunctions->safeUrl($feedInfo['link']), array(
 	'title'		=>	__('Click to visit website'),
 	'target'	=>	'_blank',
 ))?></h3>
-<div><?php echo $feedInfo['description'] ?></div>
+<div><?php echo $this->XlrFunctions->plainText($feedInfo['description']) ?></div>
 
 <?php
 
 foreach ($data as $feedItem) {
 	//pr($feedItem);
 	echo '<p>';
-	echo '<h5>' . $feedItem['title'] . '</h5>';
-	echo '(Date: ' . $feedItem['pubDate'] . ')';
-	echo '<div>' . $feedItem['description'] . '</div>';
-	echo '<div> [' . $this->Html->Link(__('Read more'), $feedItem['link'], array(
+	echo '<h5>' . $this->XlrFunctions->plainText($feedItem['title']) . '</h5>';
+	echo '(Date: ' . $this->XlrFunctions->plainText($feedItem['pubDate']) . ')';
+	echo '<div>' . nl2br($this->XlrFunctions->plainText($feedItem['description'])) . '</div>';
+	echo '<div> [' . $this->Html->Link(__('Read more'), $this->XlrFunctions->safeUrl($feedItem['link']), array(
 		'title'		=>	__('Click to read more'),
 		'target'	=>	'_blank',
 		)
-	) . '] [' . $this->Html->Link('Comment', $feedItem['comments'], array(
+	) . '] [' . $this->Html->Link('Comment', $this->XlrFunctions->safeUrl(isset($feedItem['comments']) ? $feedItem['comments'] : ''), array(
 		'title'		=>	__('Click to comment'),
 		'target'	=>	'_blank',
 		)

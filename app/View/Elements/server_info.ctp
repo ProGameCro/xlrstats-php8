@@ -146,15 +146,15 @@ $playerNames = $this->requestAction('server_players');
 					</div>
 					<?php } ?>
 
-					<h1><?php echo $this->XlrFunctions->stripColors($gameServerName); ?></h1>
+					<h1><?php echo h($this->XlrFunctions->stripColors($gameServerName)); ?></h1>
 					<div class="slogan">
-						<?php echo $this->Text->truncate($serverInfo['serverDescription'],
+						<?php echo h($this->Text->truncate($this->XlrFunctions->stripColors($serverInfo['serverDescription']),
 							100,
 							array(
 								'ending' => '...',
 								'exact'		=> true,
 							)
-						); ?>
+						)); ?>
 					</div>
 
 				</div>
@@ -190,7 +190,7 @@ $playerNames = $this->requestAction('server_players');
 							$leagueName = $leagueValue[3] . '';
 							$separator = ' • ';
 						endif;
-						echo $leagueName . $separator . $this->XlrFunctions->stripColors($gameServerName);
+						echo h($leagueName) . $separator . h($this->XlrFunctions->stripColors($gameServerName));
 						?>
 						<span class="pull-right">
 							<?php echo $this->element('donate_button') ?>
@@ -209,7 +209,7 @@ $playerNames = $this->requestAction('server_players');
 	<div class="span3">
 		<div class="server-info-box">
 			<h5>SERVER IP</h5>
-			<div class="server-info-value"><?php echo $serverInfo['Ip'] ?>:<?php echo $serverInfo['Port'] ?></div>
+			<div class="server-info-value"><?php echo h($serverInfo['Ip']) ?>:<?php echo h($serverInfo['Port']) ?></div>
 			<i class="icon-2x icon-globe"></i>
 		</div>
 	</div>
@@ -236,7 +236,7 @@ $playerNames = $this->requestAction('server_players');
 					} else {
 						$badge = '<span class="badge badge-success">';
 					}
-					echo $this->Html->link($badge . $serverInfo['OnlinePlayers'] . '</span>', array(
+					echo $this->Html->link($badge . h($serverInfo['OnlinePlayers']) . '</span>', array(
 						'plugin' => null,
 						'controller' => 'server_players',
 						'action' => 'index',
@@ -251,16 +251,16 @@ $playerNames = $this->requestAction('server_players');
 						'escape' => false
 					));
 				} else {
-					echo '<span class="badge">' . $serverInfo['OnlinePlayers'] . '</span>';
+					echo '<span class="badge">' . h($serverInfo['OnlinePlayers']) . '</span>';
 				}
-			?> / <?php echo $serverInfo['sv_maxclients'] ?></div>
+			?> / <?php echo h($serverInfo['sv_maxclients']) ?></div>
 			<i class="icon-2x icon-group"></i>
 		</div>
 	</div>
 	<div class="span3">
 		<div class="server-info-box">
 			<h5>ROUND</h5>
-			<div class="server-info-value"><?php echo $serverInfo['Rounds'] ?></div>
+			<div class="server-info-value"><?php echo h($serverInfo['Rounds']) ?></div>
 			<i class="icon-2x icon-gamepad"></i>
 		</div>
 	</div>

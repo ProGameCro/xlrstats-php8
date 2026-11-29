@@ -16,6 +16,13 @@
 class MapStatsController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('getTopMaps');
+
+/**
  * @var array
  */
 	public $uses = array('MapStat', 'PlayerMap');
@@ -163,6 +170,11 @@ class MapStatsController extends AppController {
  * @return array
  */
 	public function getTopMaps($action = 'kills', $mapCount = 5) {
+		// $action ends up in ORDER BY / SUM(): only allow known columns
+		if (!in_array($action, array('kills', 'deaths', 'teamkills', 'teamdeaths', 'suicides'), true)) {
+			throw new NotFoundException();
+		}
+		$mapCount = max(1, min(50, (int)$mapCount));
 		$topMaps = $this->MapStat->find('all', array(
 				'limit' => $mapCount,
 				'order' => 'MapStat.' . $action . ' desc',

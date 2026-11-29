@@ -18,6 +18,13 @@ App::uses('Xml', 'Utility');
 class ServerPlayersController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('parseTable', 'parseXML');
+
+/**
  * Used Models
  *
  * @var array

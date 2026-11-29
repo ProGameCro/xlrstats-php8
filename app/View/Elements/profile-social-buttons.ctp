@@ -44,9 +44,10 @@ $icons['User.twitter'] = '<a href="https://twitter.com/%s" target="_blank"><i cl
 		<?php
 		$c = 0;
 		foreach ($userDetails as $k => $v) {
-			if ($k != 'User.clan_tag' && $k != 'email' && $k != 'User.playertoken' && !empty($v)) {
+			if ($k != 'User.clan_tag' && $k != 'email' && $k != 'User.playertoken' && !empty($v) && isset($icons[$k])) {
 				$c++;
-				$d = sprintf($icons[$k], $v);
+				// user supplied value goes into an URL: encode it so it cannot break out of the href
+				$d = sprintf($icons[$k], h(rawurlencode((string)$v)));
 				echo '<li>' . $d . '</li>';
 			}
 		}

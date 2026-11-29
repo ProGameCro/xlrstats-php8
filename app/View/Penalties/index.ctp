@@ -17,7 +17,7 @@ $serverName = $this->requestAction('app/getServername');
 $serverName = $this->XlrFunctions->stripColors($serverName);
 $this->set('title_for_layout', __('Penalties • %s • XLRstats', $serverName));
 
-$imgUrl = FULL_BASE_URL . $this->base . '/img/';
+$imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 ?>
 <script type="text/javascript" charset="utf-8">
 	/* Set the defaults for DataTables initialisation */

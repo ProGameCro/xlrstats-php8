@@ -21,7 +21,7 @@
 <head>
 	<?php echo $this->Html->charset(); ?>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-	<title><?php echo $title_for_layout; ?></title>
+	<title><?php echo h($title_for_layout); ?></title>
 	<meta name="description" content="">
 	<meta name="viewport" content="width=device-width">
 
@@ -30,7 +30,8 @@
 	echo $this->Html->meta('Dashboard.icon');
 	echo $this->fetch('Dashboard.meta');
 	// Load Scripts from core
-	echo $this->Html->script('jquery-1.11.1.min'); //jQuery
+	echo $this->Html->script('jquery-3.7.1.min');
+		echo $this->Html->script('jquery-migrate-3.4.1.min'); //jQuery
 	echo $this->Html->script('bootstrap.min'); //Twitter Bootstrap
 	// Load CSS Files
 	echo $this->Html->css('Dashboard.dashboard');

@@ -16,7 +16,7 @@
 $serverName = $this->requestAction('app/getServername');
 $serverName = $this->XlrFunctions->stripColors($serverName);
 $playerName = $this->XlrFunctions->fixName($playerStats['Player']['name']);
-$this->set('title_for_layout', __('%s • %s • XLRstats', $playerName, $serverName));
+$this->set('title_for_layout', __('%s • %s • XLRstats', html_entity_decode($playerName, ENT_QUOTES, 'UTF-8'), $serverName));
 
 //pr($playerStats);
 $this->Html->script('gauge.min', array('inline' => false));
@@ -46,7 +46,7 @@ $myPage = false;
 			<div class="player-name">
 				<?php
 				if (isset($playerStats['UserDetails']['User.clan_tag'])) {
-					echo '<small>[' . $playerStats['UserDetails']['User.clan_tag'] . ']</small> ';
+					echo '<small>[' . h($playerStats['UserDetails']['User.clan_tag']) . ']</small> ';
 				}
 				echo $playerName;
 				?>
@@ -91,6 +91,7 @@ $myPage = false;
 								'plugin' => null,
 								'controller' => 'user_soldiers',
 								'action' => 'add',
+								'server' => Configure::read('server_id'),
 							),
 							'div' => false,
 							'style' => 'display: inline;'
@@ -590,7 +591,7 @@ $myPage = false;
 				echo $this->Html->tableCells(array(
 					array(
 						__('Name'),
-						$playerStats['Player']['name'] . ( $playerStats['PlayerStat']['fixed_name'] ? ' (Fixed: ' . $playerStats['PlayerStat']['fixed_name'] . ')' : '' ),
+						h($playerStats['Player']['name']) . ( $playerStats['PlayerStat']['fixed_name'] ? ' (Fixed: ' . h($playerStats['PlayerStat']['fixed_name']) . ')' : '' ),
 						__('Your client name, and if set also the fixed name for XLRstats')
 					),
 					array(
@@ -600,37 +601,37 @@ $myPage = false;
 					),
 					array(
 						__('IP'),
-						$playerStats['Player']['ip'] . ' (' . $playerStats['Player']['flag']['1'] . ' - ' . $playerStats['Player']['flag']['0'] . ')',
+						h($playerStats['Player']['ip']) . ' (' . h($playerStats['Player']['flag']['1']) . ' - ' . h($playerStats['Player']['flag']['0']) . ')',
 						__('IP address and GEOIP location as we know it')
 					),
 					array(
 						__('GUID'),
-						$playerStats['Player']['guid'],
+						h($playerStats['Player']['guid']),
 						__('Your Game Unique IDentifier')
 					),
 					array(
 						__('PB-id'),
-						$playerStats['Player']['pbid'],
+						h($playerStats['Player']['pbid']),
 						__('PunkBuster Identifier (if applicable)')
 					),
 					array(
 						__('Masked Level'),
-						$playerStats['Player']['mask_level'] ? $playerStats['Player']['mask_level'] : __('Not set'),
+						$playerStats['Player']['mask_level'] ? h($playerStats['Player']['mask_level']) : __('Not set'),
 						__('A masked level hides your real level in game (admins only)')
 					),
 					array(
 						__('Group Bits'),
-						$playerStats['Player']['group_bits'] . ' ( Level: ' . $playerStats['Player']['level']['level'] . ' - ' . $playerStats['Player']['level']['name'] . ')',
+						h($playerStats['Player']['group_bits']) . ' ( Level: ' . h($playerStats['Player']['level']['level']) . ' - ' . h($playerStats['Player']['level']['name']) . ')',
 						__('Group Bits defining your access level and its translated level')
 					),
 					array(
 						__('Greeting'),
-						$playerStats['Player']['greeting'] ? $playerStats['Player']['greeting'] : __('Not set'),
+						$playerStats['Player']['greeting'] ? h($playerStats['Player']['greeting']) : __('Not set'),
 						__('Used by the welcome plugin to greet you when joining')
 					),
 					array(
 						__('Login'),
-						$playerStats['Player']['login'],
+						h($playerStats['Player']['login']),
 						__('Used by the password plugin to store your email address when given')
 					),
 					array(
@@ -684,7 +685,7 @@ $myPage = false;
 	// Tabs
 	$(function() {
 		$("#playerstats").tab(); // initialize tabs
-		$("#playerstats").bind("show", function(e) {
+		$("#playerstats").on("show.bs.tab", function(e) {
 			var contentID = $(e.target).attr("data-target");
 			var contentURL = $(e.target).attr("href");
 

@@ -16,6 +16,13 @@
 class PlayerMapsController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('getPlayerTopMaps');
+
+/**
  * Helpers
  *
  * @var array
@@ -50,7 +57,7 @@ class PlayerMapsController extends AppController {
  * @param int $playerID is passed to the dataTable script's "sAjaxSource".
  */
 	public function view($playerID = null) {
-		$this->set('playerID', $playerID);
+		$this->set('playerID', (int)$playerID);
 		$this->layout = 'ajax';
 
 		$topKillMaps = $this->getPlayerTopMaps($playerID, 'kills', 5);
@@ -143,6 +150,11 @@ class PlayerMapsController extends AppController {
  * @return array
  */
 	public function getPlayerTopMaps($playerID = null, $action = 'kills', $mapCount = 5) {
+		// $action ends up in ORDER BY / SUM(): only allow known columns
+		if (!in_array($action, array('kills', 'deaths', 'teamkills', 'teamdeaths', 'suicides'), true)) {
+			throw new NotFoundException();
+		}
+		$mapCount = max(1, min(50, (int)$mapCount));
 		$playerData = $this->PlayerStat->find('first', array(
 				'conditions' => array (
 					'PlayerStat.id' => $playerID

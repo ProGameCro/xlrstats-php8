@@ -33,7 +33,8 @@ $this->set('title_for_layout', __('Maintenance • XLRstats'));
 		Clearing the cache may help to solve errors after changes or updates to the XLRstats installation.
 </blockquote><?php
 
-	echo $this->Html->link(
+	// POST (with the CSRF token of the Security component) instead of a plain link
+	echo $this->Form->postLink(
 		'Clear Cache',
 		array(
 			'controller' => 'maintenance',

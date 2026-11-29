@@ -23,7 +23,7 @@
 		<!--[if IE]>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 		<![endif]-->
-		<title><?php echo $title_for_layout; ?></title>
+		<title><?php echo h($title_for_layout); ?></title>
 		<?php
 		echo $this->Html->meta('icon');
 
@@ -32,7 +32,8 @@
 		echo $this->fetch('meta');
 		echo $this->fetch('css');
 
-		echo $this->Html->script('jquery-1.11.1.min'); //jQuery library
+		echo $this->Html->script('jquery-3.7.1.min');
+		echo $this->Html->script('jquery-migrate-3.4.1.min'); //jQuery library
 		echo $this->Html->script('jquery.dataTables.min'); //dataTables jQuery plugin
 		echo $this->Html->script('http://maps.google.com/maps/api/js?sensor=true'); //Google Maps jQuery plugin
 		echo $this->Html->script('jquery.ui.map.full.min.js'); //Google Maps jQuery plugin

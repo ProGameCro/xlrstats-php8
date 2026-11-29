@@ -19,12 +19,20 @@
 class UserSoldiersController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('listing');
+
+/**
  * Components
  *
  * @var array
  */
 	public $components = array(
-		'RequestHandler'
+		'RequestHandler',
+		'Security' => array('csrfUseOnce' => false, 'csrfExpires' => '+2 hours'),
 	);
 
 	//-------------------------------------------------------------------
@@ -48,11 +56,33 @@ class UserSoldiersController extends AppController {
  * @return void
  */
 	public function view($id = null) {
-		$this->UserSoldier->id = $id;
-		if (!$this->UserSoldier->exists()) {
+		$this->_findOwnSoldier($id);
+		$this->set('userSoldier', $this->UserSoldier->read(null, $id));
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Returns the soldier with the given id when it belongs to the logged in user.
+ *
+ * @param int $id
+ * @return array
+ * @throws NotFoundException
+ */
+	protected function _findOwnSoldier($id) {
+		$userId = isset($this->user['AppUser']['id']) ? $this->user['AppUser']['id'] : null;
+		if (empty($userId)) {
+			throw new ForbiddenException(__('Please log in first'));
+		}
+		$soldier = $this->UserSoldier->find('first', array(
+			'conditions' => array('UserSoldier.id' => (int)$id, 'UserSoldier.user_id' => $userId),
+			'recursive' => -1,
+		));
+		if (empty($soldier)) {
 			throw new NotFoundException(__('Invalid user soldier'));
 		}
-		$this->set('userSoldier', $this->UserSoldier->read(null, $id));
+		$this->UserSoldier->id = $soldier['UserSoldier']['id'];
+		return $soldier;
 	}
 
 	//-------------------------------------------------------------------
@@ -83,18 +113,42 @@ class UserSoldiersController extends AppController {
  * @return void
  */
 	public function add() {
-		//debug($this->user['AppUser']['id']);
 		if ($this->request->is('post')) {
-			if ($this->request->data['UserSoldier']['user_id'] == $this->user['AppUser']['id']) {
+			$userId = isset($this->user['AppUser']['id']) ? $this->user['AppUser']['id'] : null;
+			$data = isset($this->request->data['UserSoldier']) ? (array)$this->request->data['UserSoldier'] : array();
+			$playerStatsId = isset($data['playerstats_id']) ? (int)$data['playerstats_id'] : 0;
+			$serverId = isset($data['server_id']) ? (string)$data['server_id'] : '';
+
+			// The player can only be claimed when the 'id_token' set in game matches the user's token
+			$isOwnPlayer = false;
+			if (!empty($userId) && isset($data['user_id']) && (string)$data['user_id'] === (string)$userId &&
+				$serverId === (string)Configure::read('server_id') && $playerStatsId > 0
+			) {
+				$this->loadModel('PlayerStat');
+				$player = $this->PlayerStat->find('first', array(
+					'conditions' => array('PlayerStat.id' => $playerStatsId),
+					'fields' => array('PlayerStat.id', 'PlayerStat.id_token'),
+					'recursive' => -1,
+				));
+				$token = substr(md5((string)AuthComponent::user('email')), 0, 8);
+				$isOwnPlayer = !empty($player['PlayerStat']['id_token']) && $player['PlayerStat']['id_token'] === $token;
+			}
+
+			if ($isOwnPlayer) {
 				$this->UserSoldier->create();
-				if ($this->UserSoldier->save($this->request->data)) {
+				$saveData = array('UserSoldier' => array(
+					'user_id' => $userId,
+					'server_id' => $serverId,
+					'playerstats_id' => $playerStatsId,
+				));
+				if ($this->UserSoldier->save($saveData, true, array('user_id', 'server_id', 'playerstats_id'))) {
 					$this->Session->setFlash(__('"My Soldier" has been saved'));
 					$this->redirect(array(
 						'plugin' => null,
 						'controller' => 'player_stats',
 						'action' => 'view',
 						'server' => Configure::read('server_id'),
-						$this->request->data['UserSoldier']['playerstats_id']
+						$playerStatsId
 					));
 				} else {
 					$this->Session->setFlash(__('"My Soldier" could not be saved. Please, try again.'));
@@ -117,20 +171,9 @@ class UserSoldiersController extends AppController {
  * @return void
  */
 	public function edit($id = null) {
-		$this->UserSoldier->id = $id;
-		if (!$this->UserSoldier->exists()) {
-			throw new NotFoundException(__('Invalid soldier'));
-		}
-		if ($this->request->is('post') || $this->request->is('put')) {
-			if ($this->UserSoldier->save($this->request->data)) {
-				$this->Session->setFlash(__('The soldier has been saved'));
-				$this->redirect(array('action' => 'index', 'server' => Configure::read('server_id')));
-			} else {
-				$this->Session->setFlash(__('The soldier could not be saved. Please, try again.'));
-			}
-		} else {
-			$this->request->data = $this->UserSoldier->read(null, $id);
-		}
+		// Editing a claimed soldier would allow re-pointing it to another player/server without
+		// the id_token check of add(). Remove the soldier and claim the player again instead.
+		throw new NotFoundException();
 	}
 
 	//-------------------------------------------------------------------
@@ -147,10 +190,7 @@ class UserSoldiersController extends AppController {
 		if (!$this->request->is('post')) {
 			throw new MethodNotAllowedException();
 		}
-		$this->UserSoldier->id = $id;
-		if (!$this->UserSoldier->exists()) {
-			throw new NotFoundException(__('Invalid user soldier'));
-		}
+		$this->_findOwnSoldier($id);
 
 		if ($this->UserSoldier->delete()) {
 			$this->Session->setFlash(__('Soldier deleted'));

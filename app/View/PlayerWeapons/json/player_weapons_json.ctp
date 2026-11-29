@@ -16,6 +16,10 @@
 $count = count($playerWeapons['aaData']);
 for ($i = 0; $i < $count; $i++) {
 	foreach ($playerWeapons['aaData'][$i] as $k => &$v) {
+		// Escape player/admin supplied text (columns 1 are escaped by the helpers below)
+		if (is_string($v) && !in_array($k, array(1), true)) {
+			$v = h($v);
+		}
 		//Position numbers
 		if ($k == 0) {
 			$v = $this->request->query['iDisplayStart']++;
@@ -24,7 +28,7 @@ for ($i = 0; $i < $count; $i++) {
 		//Weapon Name
 		if ($k == 1) {
 			$weaponImage = $this->XlrFunctions->getWeaponImage($v);
-			$weaponName = $this->Html->link('<b><small>' . $this->XlrFunctions->getWeaponName($v) . '</small></b>',
+			$weaponName = $this->Html->link('<b><small>' . h($this->XlrFunctions->getWeaponName($v)) . '</small></b>',
 				array(
 					'plugin' => null,
 					'controller' => 'weapon_stats',

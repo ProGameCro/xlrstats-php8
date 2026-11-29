@@ -23,7 +23,7 @@ $this->set('title_for_layout', __('Server Options • %s • XLRstats', $serverN
 </script>
 
 <div>
-	<h2><?php echo $serverName; ?></h2>
+	<h2><?php echo h($serverName); ?></h2>
 	<blockquote><?php
 		echo __('Server specific options to alter the behavior of your XLRstats installation.<br /><i><strong>Click to Change</strong></i> your server options below');
 		?>

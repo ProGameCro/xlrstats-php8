@@ -16,6 +16,10 @@
 $dataLength = count($users['aaData']);
 for ($i = 0; $i < $dataLength; $i++) {
 	foreach ($users['aaData'][$i] as $k => &$v) {
+		// Escape player/admin supplied text before it is sent to DataTables as HTML
+		if (is_string($v)) {
+			$v = h($v);
+		}
 		//User Group
 		if ($k == 2) {
 			if ($v == 'Super Admin') {

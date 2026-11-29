@@ -228,6 +228,16 @@ CakeLog::config('error', array(
 ));
 
 /**
+ * Failed login counters (brute force protection, see AppUsersController::login())
+ */
+Cache::config('login_throttle', array(
+	'engine' => 'File',
+	'duration' => '+15 minutes',
+	'path' => CACHE,
+	'prefix' => 'xlrstats_',
+));
+
+/**
  * Load all available Plugins
  */
 CakePlugin::loadAll(array(

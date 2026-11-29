@@ -17,6 +17,10 @@
 $count = count($playerPenalties['aaData']);
 for ($i = 0; $i < $count; $i++) {
 	foreach ($playerPenalties['aaData'][$i] as $k => &$v) {
+		// Escape player/admin supplied text (columns 1 are escaped by the helpers below)
+		if (is_string($v) && !in_array($k, array(1), true)) {
+			$v = h($v);
+		}
 		// Position numbers
 		if ($k == 0) {
 			$v = $this->request->query['iDisplayStart']++;

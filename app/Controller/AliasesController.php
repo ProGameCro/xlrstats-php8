@@ -54,7 +54,7 @@ class AliasesController extends AppController {
 			$this->redirect(array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'server' => Configure::read('server_id'), 'home'));
 		}
 
-		$this->set('playerID', $playerID);
+		$this->set('playerID', (int)$playerID);
 		$this->layout = 'ajax';
 	}
 

@@ -17,6 +17,10 @@
 $count = count($penalties['aaData']);
 for ($i = 0; $i < $count; $i++) {
 	foreach ($penalties['aaData'][$i] as $k => &$v) {
+		// Escape player/admin supplied text before it is sent to DataTables as HTML
+		if (is_string($v)) {
+			$v = h($v);
+		}
 		// Position numbers
 		if ($k == 0) {
 			$v = $this->request->query['iDisplayStart']++;

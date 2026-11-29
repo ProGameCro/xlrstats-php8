@@ -16,6 +16,13 @@
 class WeaponStatsController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('getTopWeapons');
+
+/**
  * @var array
  */
 	public $uses = array('WeaponStat', 'PlayerWeapon');
@@ -164,6 +171,11 @@ class WeaponStatsController extends AppController {
  * @return array
  */
 	public function getTopWeapons($action = 'kills', $weaponCount = 5) {
+		// $action ends up in ORDER BY / SUM(): only allow known columns
+		if (!in_array($action, array('kills', 'deaths', 'teamkills', 'teamdeaths', 'suicides'), true)) {
+			throw new NotFoundException();
+		}
+		$weaponCount = max(1, min(50, (int)$weaponCount));
 		$topWeapons = $this->WeaponStat->find('all', array(
 				'limit' => $weaponCount,
 				'order' => 'WeaponStat.' . $action . ' desc'

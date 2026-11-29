@@ -29,7 +29,7 @@ if (isset($maxDays) && $maxDays > 0 && $showMia) {
 	$showMIA = true;
 }
 
-$imgUrl = FULL_BASE_URL . $this->base . '/img/';
+$imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 ?>
 <script type="text/javascript" charset="utf-8">
     /* Set the defaults for DataTables initialisation */

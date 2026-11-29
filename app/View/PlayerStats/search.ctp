@@ -14,7 +14,7 @@
  */
 //pr($result);
 ?>
-<h3><?php echo __('Search Results for "%s"', $searchData); ?></h3>
+<h3><?php echo __('Search Results for "%s"', h($searchData)); ?></h3>
 <?php
 if ($searchData === '') {
 	echo __('Please enter a value in the search box');
@@ -30,5 +30,5 @@ if ($searchData === '') {
 		echo '<br />';
 	}
 } else {
-	echo __('No results found for "%s"', $searchData);
+	echo __('No results found for "%s"', h($searchData));
 }

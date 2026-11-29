@@ -149,7 +149,7 @@ class RememberMeComponent extends Component {
 			}
 		}
 
-		return $this->Cookie->write($cookieKey, $cookieData, true, '+99 years');
+		return $this->Cookie->write($cookieKey, $cookieData, true, '+30 days');
 	}
 
 /**
@@ -159,7 +159,8 @@ class RememberMeComponent extends Component {
  */
 	public function destroyCookie() {
 		extract($this->settings);
-		$this->Cookie->destroy($cookie['name']);
+		$this->Cookie->delete($cookieKey);
+		$this->Cookie->destroy();
 	}
 
 /**
@@ -176,6 +177,11 @@ class RememberMeComponent extends Component {
 			'name' => 'User');
 
 		$options = array_merge($defaults, $options);
+
+		// The cookie contains the login credentials: use AES (not the weak 'cipher'), keep it away from javascript
+		$this->Cookie->type('aes');
+		$this->Cookie->httpOnly = true;
+		$this->Cookie->secure = (bool)env('HTTPS');
 
 		foreach ($options as $key => $value) {
 			if (in_array($key, $validProperties)) {

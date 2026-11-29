@@ -94,6 +94,15 @@ class AppController extends Controller {
  */
 	public $user = array();
 
+/**
+ * Public methods of a controller that are helpers for requestAction() or for other
+ * methods, and must never be reachable directly through an URL.
+ * (Every public method of a CakePHP 2 controller is an action unless it is blocked.)
+ *
+ * @var array
+ */
+	protected $_internalActions = array();
+
 	//-------------------------------------------------------------------
 
 /**
@@ -115,9 +124,66 @@ class AppController extends Controller {
 	//-------------------------------------------------------------------
 
 /**
+ * Throws a 404 when an internal helper method (see $_internalActions) or one of the
+ * public helper methods of AppController is requested through an URL.
+ *
+ * @throws NotFoundException
+ * @return void
+ */
+	protected function _denyInternalActions() {
+		if ($this->request->is('requested')) {
+			return;
+		}
+		$action = isset($this->request->params['action']) ? strtolower($this->request->params['action']) : '';
+		$internal = array_merge(
+			$this->_internalActions,
+			array_diff(get_class_methods('AppController'), get_class_methods('Controller'))
+		);
+		if (in_array($action, array_map('strtolower', $internal), true)) {
+			throw new NotFoundException();
+		}
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Basic security headers: no framing by other sites (clickjacking), no MIME sniffing,
+ * no full urls (with tokens) in the Referer sent to other sites.
+ *
+ * @return void
+ */
+	protected function _securityHeaders() {
+		$this->response->header(array(
+			'X-Frame-Options' => 'SAMEORIGIN',
+			'X-Content-Type-Options' => 'nosniff',
+			'Referrer-Policy' => 'same-origin',
+		));
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Returns $url when it is a path on this site, null otherwise (prevents open redirects
+ * through user supplied redirect targets like 'return_to').
+ *
+ * @param mixed $url
+ * @return string|null
+ */
+	protected function _localUrl($url) {
+		if (!is_string($url) || $url === '' || $url[0] !== '/' || preg_match('#^/[/\\\\]#', $url) || preg_match('/[\x00-\x1f]/', $url)) {
+			return null;
+		}
+		return $url;
+	}
+
+	//-------------------------------------------------------------------
+
+/**
  * Called before the controller action.
  */
 	public function beforeFilter() {
+		$this->_denyInternalActions();
+		$this->_securityHeaders();
 		/* LOAD ORDER IS IMPORTANT!!! */
 		/* Are we in a subdomain? */
 		$this->getSubdomain();

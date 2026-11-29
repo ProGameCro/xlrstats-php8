@@ -20,8 +20,8 @@
 /**
  * Build the image url's, need to be flawless or map won't show the icons.
  */
-$serverImageUrl = FULL_BASE_URL . $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/server.png';
-$playerImageUrl = FULL_BASE_URL . $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/player.png';
+$serverImageUrl = Router::fullBaseUrl() . $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/server.png';
+$playerImageUrl = Router::fullBaseUrl() . $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/player.png';
 
 $serverInfo = $this->requestAction('server_info');
 
@@ -36,7 +36,7 @@ $serverInfo = $this->requestAction('server_info');
 
 			<?php foreach ($playerPositions as $marker) { ?>
 				$('#map_canvas').gmap('addMarker', { 'type': 'player', 'position': '<?php echo $marker['latitude'] ?>,<?php echo $marker['longitude'] ?>', 'icon': '<?php echo $playerImageUrl ?>', 'bounds': false}).click(function() {
-					$('#map_canvas').gmap('openInfoWindow', {'content': '<?php echo $marker['client'] ?>'}, this);});
+					$('#map_canvas').gmap('openInfoWindow', {'content': <?php echo json_encode((string)$marker['client'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>}, this);});
 			<?php } ?>
 
 			//$('#map_canvas').gmap('set', 'MarkerClusterer', new MarkerClusterer($('#map_canvas').gmap('get', 'map'), $('#map_canvas').gmap('get', 'markers')));
@@ -149,7 +149,7 @@ if (empty($serverPlayers)) { ?>
 					'exact'		=> true,
 				));
 			if ($trunkedName != $v['ServerPlayer']['Name']) {
-				$trunkedName = '<span rel="tooltip" data-original-title="' . $this->XlrFunctions->fixName($v['ServerPlayer']['Name']) . '">' . $trunkedName . '</span>';
+				$trunkedName = '<span rel="tooltip" data-original-title="' . $this->XlrFunctions->fixName($v['ServerPlayer']['Name']) . '">' . h($trunkedName) . '</span>';
 			} else {
 				$trunkedName = $this->XlrFunctions->fixName($trunkedName);
 			}

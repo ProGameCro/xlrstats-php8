@@ -16,6 +16,13 @@
 class OpponentsController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('shortList');
+
+/**
  * Models used
  *
  * @var array
@@ -48,11 +55,8 @@ class OpponentsController extends AppController {
  * Total list of confrontations (do not make this recursive)
  */
 	public function index() {
-		$this->Opponent->unbindModel(
-			array('belongsTo' => array('Killer', 'Target'))
-		);
-		$data = $this->Opponent->find('all');
-		pr($data);
+		// Former debug action: it loaded and dumped the complete opponents table with pr().
+		throw new NotFoundException();
 	}
 
 	//-------------------------------------------------------------------
@@ -158,10 +162,8 @@ class OpponentsController extends AppController {
  * @param null $id
  */
 	public function detail($id = null) {
-		$this->Opponent->id = $id;
-		$this->Opponent->recursive = 2;
-		$data = $this->Opponent->read();
-		pr($data);
+		// Former debug action: it dumped the complete record (player ip's, guid's) with pr().
+		throw new NotFoundException();
 	}
 
 	//-------------------------------------------------------------------

@@ -19,7 +19,7 @@ $this->set('title_for_layout', __('Server Settings • %s • XLRstats', $server
 ?>
 
 <div class="servers form">
-	<h2><?php echo $serverName; ?></h2>
+	<h2><?php echo h($serverName); ?></h2>
 	<blockquote><?php
 		echo __('Change the connection settings for this server.<br />Used to connect to the B3 database where the stats are stored.');
 		?>

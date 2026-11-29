@@ -91,6 +91,23 @@ class DataTableComponent extends Component {
 
 		$this->model = $this->controller->{$model}; //Added this line instead of commented ones above (Özgür)
 
+		// Normalise the paging parameters: they are used in calculations and echoed back by the json views
+		$query = (array)$this->controller->request->query;
+		foreach (array('iDisplayStart' => 0, 'iDisplayLength' => 10, 'sEcho' => 1) as $key => $default) {
+			$value = isset($query[$key]) ? $query[$key] : $default;
+			$value = is_scalar($value) && is_numeric($value) ? (int)$value : $default;
+			if ($key === 'iDisplayStart' && $value < 0) {
+				$value = 0;
+			}
+			if ($key === 'iDisplayLength' && ($value === 0 || $value < -1 || $value > 1000)) {
+				$value = $default;
+			}
+			$this->controller->request->query[$key] = $value;
+		}
+		if (isset($query['sSearch']) && !is_string($query['sSearch'])) {
+			$this->controller->request->query['sSearch'] = '';
+		}
+
 		$conditions = isset($this->controller->paginate['conditions']) ? $this->controller->paginate['conditions'] : null;
 		$joinConditions = isset($this->controller->paginate['joins'][0]['conditions']) ? $this->controller->paginate['joins'][0]['conditions'] : null; //Added to check join conditions (Özgür)
 
@@ -184,8 +201,12 @@ class DataTableComponent extends Component {
 		$fields = !empty($this->fields) ? $this->fields : $this->controller->paginate['fields'];
 
 		if (!empty($fields) && isset($this->controller->request->query['iSortCol_0'])) {
-			$direction = $this->controller->request->query['sSortDir_0'] === 'asc' ? 'asc' : 'desc';
-			$orderBy = $fields[$this->controller->request->query['iSortCol_0']] . ' ' . $direction . ', ';
+			$sortCol = $this->controller->request->query['iSortCol_0'];
+			$direction = (isset($this->controller->request->query['sSortDir_0']) && $this->controller->request->query['sSortDir_0'] === 'asc') ? 'asc' : 'desc';
+			// only sort on a column of the (server side defined) field list
+			if (is_string($sortCol) && ctype_digit($sortCol) && isset($fields[(int)$sortCol]) && is_string($fields[(int)$sortCol])) {
+				$orderBy = $fields[(int)$sortCol] . ' ' . $direction . ', ';
+			}
 		}
 
 		if (!empty($orderBy)) {
@@ -234,11 +255,14 @@ class DataTableComponent extends Component {
 					if (!empty($this->controller->paginate['contain'])) {
 
 						if (array_key_exists($table, $this->controller->paginate['contain']) && in_array($field, $this->controller->paginate['contain'][$table]['fields'])) {
-							$conditions[$table]['conditions'][] = $column . ' LIKE "%' . $this->controller->request->query['sSearch'] . '%"';
+							// bound value, never concatenate the search string into SQL
+							$conditions[$table]['conditions'][] = array(
+								$column . ' LIKE' => '%' . (string)$this->controller->request->query['sSearch'] . '%'
+							);
 						}
 					} else {
 						$conditions['OR'][] = array(
-							$column . ' LIKE' => '%' . $this->controller->request->query['sSearch'] . '%'
+							$column . ' LIKE' => '%' . (string)$this->controller->request->query['sSearch'] . '%'
 						);
 					}
 				}

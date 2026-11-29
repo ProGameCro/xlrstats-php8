@@ -20,7 +20,7 @@ $servers = Configure::read('servers');
 foreach ($servers as $server) {
 
 	$serverName = $this->requestAction('app/getservername/' . $server['id']);
-	$serverName = $this->XlrFunctions->stripColors($serverName);
+	$serverName = h($this->XlrFunctions->stripColors($serverName));
 
 	//indication and css class for inactive servers
 	$class = null;

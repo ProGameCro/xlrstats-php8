@@ -54,7 +54,7 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 					//pr($soldier);
 					$gameIcon = $this->Html->image('ico/icon_' . $soldier['Server']['gamename'] . '.gif');
 					echo '<li>';
-					echo $this->Html->link($gameIcon . ' ' . $soldier['Server']['servername'], array(
+					echo $this->Html->link($gameIcon . ' ' . h($soldier['Server']['servername']), array(
 							'plugin' => null,
 							'controller' => 'player_stats',
 							'action' => 'view',

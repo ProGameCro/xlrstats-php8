@@ -142,6 +142,7 @@ class UsersController extends UsersAppController {
 					'username' => 'email',
 					'password' => 'password'),
 				'userModel' => 'Users.User',
+				'passwordHasher' => 'Xlr',
 				'scope' => array(
 					'User.active' => 1,
 					'User.email_verified' => 1)));
@@ -360,7 +361,7 @@ class UsersController extends UsersAppController {
 				if ($this->here == $this->Auth->loginRedirect) {
 					$this->Auth->loginRedirect = '/';
 				}
-				$this->Session->setFlash(sprintf(__d('users', '%s you have successfully logged in'), $this->Auth->user('username')));
+				$this->Session->setFlash(sprintf(__d('users', '%s you have successfully logged in'), h($this->Auth->user('username'))));
 				if (!empty($this->request->data)) {
 					$data = $this->request->data[$this->modelClass];
 					if (empty($this->request->data[$this->modelClass]['remember_me'])) {
@@ -370,9 +371,7 @@ class UsersController extends UsersAppController {
 					}
 				}
 
-				if (empty($data['return_to'])) {
-					$data['return_to'] = null;
-				}
+				$data['return_to'] = empty($data['return_to']) ? null : $this->_localUrl($data['return_to']);
 
 				$this->redirect($this->Auth->redirect($data['return_to']));
 			} else {
@@ -440,9 +439,11 @@ class UsersController extends UsersAppController {
 	public function logout() {
 		$user = $this->Auth->user();
 		$this->Session->destroy();
-		//$this->Cookie->destroy();            //disabled by xlr8or to avoid warnings, TODO: we don't use cookies yet
-		//$this->RememberMe->destroyCookie();  //disabled by xlr8or to avoid warnings, TODO: we don't use cookies yet
-		$this->Session->setFlash(sprintf(__d('users', '%s you have successfully logged out'), $user[$this->{$this->modelClass}->displayField]));
+		// without this a "remember me" cookie logs the user straight back in
+		$this->RememberMe->destroyCookie();
+		if (!empty($user)) {
+			$this->Session->setFlash(sprintf(__d('users', '%s you have successfully logged out'), h($user[$this->{$this->modelClass}->displayField])));
+		}
 		$this->redirect($this->Auth->logout());
 	}
 
@@ -643,7 +644,7 @@ class UsersController extends UsersAppController {
 				if ($admin) {
 					$this->Session->setFlash(sprintf(
 						__d('users', '%s has been sent an email with instruction to reset their password.'),
-						$user[$this->modelClass]['email']));
+						h($user[$this->modelClass]['email'])));
 					$this->redirect(array('action' => 'index', 'admin' => true));
 				} else {
 					$this->Session->setFlash(__d('users', 'You should receive an email with further instructions shortly'));

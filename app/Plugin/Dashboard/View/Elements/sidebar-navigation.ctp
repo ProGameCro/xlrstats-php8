@@ -33,8 +33,8 @@
 
 		<div class="admin-meta pull-left">
 			<ul>
-				<li class="admin-name"><?php echo $user['AppUser']['username']; ?></li>
-				<li class="admin-group"><?php echo $user['Group']['name']; ?></li>
+				<li class="admin-name"><?php echo h($user['AppUser']['username']); ?></li>
+				<li class="admin-group"><?php echo h($user['Group']['name']); ?></li>
 				<li class="admin-option"><i class="icon-off"></i>&nbsp;<a href="<?php echo $this->request->base . '/logout' ?>"><?php echo __('Logout'); ?></a>
 			</ul>
 		</div>

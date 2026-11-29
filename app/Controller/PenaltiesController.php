@@ -16,6 +16,13 @@
 class PenaltiesController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('wallOfShame');
+
+/**
  * Models used
  *
  * @var array
@@ -86,7 +93,7 @@ class PenaltiesController extends AppController {
 			$this->redirect(array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'server' => Configure::read('server_id'), 'home'));
 		}
 
-		$this->set('playerID', $playerID);
+		$this->set('playerID', (int)$playerID);
 		$this->layout = 'ajax';
 
 		// Find correct B3 client ID ($b3ID) belonging to XLRstats player ID

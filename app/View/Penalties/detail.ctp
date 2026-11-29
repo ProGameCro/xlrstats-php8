@@ -22,17 +22,17 @@ if ($penalty['Penalty']['time_expire'] == -1) {
 ?>
 
 <table class="table table-striped table-bordered table-condensed">
-	<thead><tr><td colspan="2"><h4>Penalty issued to <strong><?php echo $penalty['Player']['name'] ?></strong> on <strong><?php echo $this->Time->format('F jS, Y h:i A', $penalty['Penalty']['time_add'], null) ?></strong></h4></td></tr></thead>
+	<thead><tr><td colspan="2"><h4>Penalty issued to <strong><?php echo h($penalty['Player']['name']) ?></strong> on <strong><?php echo $this->Time->format('F jS, Y h:i A', $penalty['Penalty']['time_add'], null) ?></strong></h4></td></tr></thead>
 	<tbody>
-        <tr><td><?php echo __('Type') ?></td><td><?php echo $penalty['Penalty']['type'] ?></td></tr>
-		<tr><td><?php echo __('Reason') ?></td><td><?php echo $penalty['Penalty']['reason'] ?></td></tr>
-		<tr><td><?php echo __('Issued by') ?></td><td><?php echo $penalty['Admin']['name'] ? $penalty['Admin']['name'] : 'BigBrotherBot' ?></td></tr>
+        <tr><td><?php echo __('Type') ?></td><td><?php echo h($penalty['Penalty']['type']) ?></td></tr>
+		<tr><td><?php echo __('Reason') ?></td><td><?php echo h($penalty['Penalty']['reason']) ?></td></tr>
+		<tr><td><?php echo __('Issued by') ?></td><td><?php echo $penalty['Admin']['name'] ? h($penalty['Admin']['name']) : 'BigBrotherBot' ?></td></tr>
 		<tr><td><?php echo __('Expires') ?></td><td><?php echo $timeExpire ?></td></tr>
 		<tr><td>&nbsp;</td><td>&nbsp;</td></tr>
 
-		<tr><td><?php echo __('Keyword') ?></td><td><?php echo $penalty['Penalty']['keyword'] ?></td></tr>
-        <tr><td><?php echo __('Duration') ?></td><td><?php echo $penalty['Penalty']['duration'] . ' ' . __('seconds') ?></td></tr>
-        <tr><td><?php echo __('Data') ?></td><td><?php echo $penalty['Penalty']['data'] ?></td></tr>
+		<tr><td><?php echo __('Keyword') ?></td><td><?php echo h($penalty['Penalty']['keyword']) ?></td></tr>
+        <tr><td><?php echo __('Duration') ?></td><td><?php echo h($penalty['Penalty']['duration']) . ' ' . __('seconds') ?></td></tr>
+        <tr><td><?php echo __('Data') ?></td><td><?php echo h($penalty['Penalty']['data']) ?></td></tr>
         <tr><td><?php echo __('Time Edited') ?></td><td><?php echo $this->Time->format('F jS, Y h:i A', $penalty['Penalty']['time_edit'], null) ?></td></tr>
     </tbody>
 </table>

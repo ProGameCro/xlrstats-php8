@@ -23,7 +23,7 @@
 		<!--[if IE]>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 		<![endif]-->
-		<title><?php echo $title_for_layout; ?></title>
+		<title><?php echo h($title_for_layout); ?></title>
 		<meta name="description" content="">
 		<meta name="viewport" content="width=device-width">
 
@@ -35,7 +35,8 @@
 		echo $this->Html->css('Dashboard.dashboard');
 		echo $this->fetch('Dashboard.css');
 		// Load Scripts from core
-		echo $this->Html->script('jquery-1.11.1.min'); //jQuery
+		echo $this->Html->script('jquery-3.7.1.min');
+		echo $this->Html->script('jquery-migrate-3.4.1.min'); //jQuery
 		echo $this->Html->script('jquery.dataTables.min'); //dataTables
 		echo $this->Html->script('paging'); //dataTables Twitter Bootstrap Pagination
 		echo $this->Html->script('bootstrap.min'); //Twitter Bootstrap

@@ -46,7 +46,7 @@ if (!is_writable(dirname(APP . 'tmp' . DS . 'test'))) {
  * In production mode, flash messages redirect after a time interval.
  * In development mode, you need to click the flash message to continue.
  */
-	Configure::write('debug', 1);
+	Configure::write('debug', 0);
 
 /**
  * Configure the Error handler used to handle errors for your application.  By default
@@ -187,7 +187,14 @@ Configure::write('Routing.prefixes', array('admin'));
  *
  */
 	Configure::write('Session', array(
-		'defaults' => 'php'
+		'defaults' => 'php',
+		'cookie' => 'XLRSTATS',
+		'ini' => array(
+			'session.cookie_httponly' => 1,
+			'session.cookie_secure' => (int)(bool)env('HTTPS'),
+			'session.cookie_samesite' => 'Lax',
+			'session.use_strict_mode' => 1,
+		),
 	));
 
 /**

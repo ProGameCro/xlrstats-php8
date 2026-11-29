@@ -35,7 +35,8 @@
 		echo $this->Html->css('cookiecuttr');
 		echo $this->fetch('meta');
 		echo $this->fetch('css');
-		echo $this->Html->script('jquery-1.11.1.min'); //jQuery library
+		echo $this->Html->script('jquery-3.7.1.min');
+		echo $this->Html->script('jquery-migrate-3.4.1.min'); //jQuery library
 		echo $this->Html->script('jquery-ui-1.8.24.min'); //jQuery UI library
 		echo $this->Html->script('jquery.dataTables.min'); //dataTables jQuery plugin
 		echo $this->Html->script('http://maps.google.com/maps/api/js?sensor=true'); //Google Maps jQuery plugin

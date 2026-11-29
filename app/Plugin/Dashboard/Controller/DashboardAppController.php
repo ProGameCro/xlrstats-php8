@@ -17,12 +17,32 @@ App::uses('AppController', 'Controller');
 App::uses('AuthComponent', 'Controller/Component');
 
 // make dashboard use debug so we have less problems with the cache after making changes
-Configure::write('debug', 2);
 
 /**
  * Class DashboardAppController
  */
 class DashboardAppController extends AppController {
+
+/**
+ * Security component: CSRF protection and form tampering checks for all dashboard forms
+ * (merged into the components of every dashboard controller).
+ *
+ * @var array
+ */
+	public $components = array(
+		'Security' => array(
+			'csrfUseOnce' => false,
+			'csrfExpires' => '+2 hours',
+		),
+	);
+
+/**
+ * X-editable posts (no form token). These actions only save values for ajax requests,
+ * which a cross site form can not send.
+ *
+ * @var array
+ */
+	protected $_xEditableControllers = array('Options', 'ServerOptions', 'ServerGroups');
 
 /**
  * Executes logic before action
@@ -34,11 +54,30 @@ class DashboardAppController extends AppController {
 		 */
 		$this->layout = 'Dashboard.dashboard';
 
+		if (isset($this->Security)) {
+			$this->Security->blackHoleCallback = '_blackHole';
+			if (in_array($this->name, $this->_xEditableControllers, true) && $this->request->params['action'] === 'admin_edit') {
+				$this->Security->unlockedActions[] = 'admin_edit';
+			}
+		}
+
 		parent::beforeFilter();
 
 		// Disable DebugKit for others than Super Admins
 		if (AuthComponent::user('group_id') != '1') {
 			$this->Components->unload('DebugKit.Toolbar');
 		}
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Called by the Security component for invalid (forged, expired or tampered) requests.
+ *
+ * @param string $type
+ * @throws BadRequestException
+ */
+	public function _blackHole($type = null) {
+		throw new BadRequestException(__('The request has been black-holed (%s). Please reload the page and try again.', h((string)$type)));
 	}
 }

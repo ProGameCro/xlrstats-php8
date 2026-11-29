@@ -254,6 +254,31 @@ class User extends UsersAppModel {
 	}
 
 /**
+ * Hashes a password with password_hash() (see XlrPasswordHasher)
+ *
+ * @param string $password Plain text password
+ * @return string
+ */
+	public function hashPassword($password) {
+		App::uses('XlrPasswordHasher', 'Controller/Component/Auth');
+		$hasher = new XlrPasswordHasher();
+		return $hasher->hash($password);
+	}
+
+/**
+ * Checks a plain text password against a stored (modern or legacy SHA1) hash
+ *
+ * @param string $password Plain text password
+ * @param string $hashedPassword Stored hash
+ * @return bool
+ */
+	public function checkPassword($password, $hashedPassword) {
+		App::uses('XlrPasswordHasher', 'Controller/Component/Auth');
+		$hasher = new XlrPasswordHasher();
+		return $hasher->check($password, $hashedPassword);
+	}
+
+/**
  * Custom validation method to ensure that the two entered passwords match
  *
  * @param string $password Password
@@ -291,6 +316,10 @@ class User extends UsersAppModel {
  * @return array On success it returns the user data record
  */
 	public function verifyEmail($token = null) {
+		// an empty token would match records with a NULL token (field => null becomes IS NULL)
+		if (!is_string($token) || $token === '') {
+			throw new RuntimeException(__d('users', 'Invalid token, please check the email you were sent, and retry the verification link.'));
+		}
 		$user = $this->find('first', array(
 			'contain' => array(),
 			'conditions' => array(
@@ -330,6 +359,9 @@ class User extends UsersAppModel {
  * @return mixed false or user data
  */
 	public function validateToken($token = null, $reset = false, $now = null) {
+		if (!is_string($token) || $token === '') {
+			return false;
+		}
 		if (!$now) {
 			$now = time();
 		}
@@ -352,7 +384,7 @@ class User extends UsersAppModel {
 
 				if ($reset === true) {
 					$newPassword = $this->generatePassword();
-					$data[$this->alias]['password'] = $this->hash($newPassword, null, true);
+					$data[$this->alias]['password'] = $this->hashPassword($newPassword);
 					$data[$this->alias]['new_password'] = $newPassword;
 					$data[$this->alias]['password_token'] = null;
 				}
@@ -419,6 +451,9 @@ class User extends UsersAppModel {
  * @return mixed False or user data as array
  */
 	public function checkPasswordToken($token = null) {
+		if (!is_string($token) || $token === '') {
+			return false;
+		}
 		$user = $this->find('first', array(
 			'contain' => array(),
 			'conditions' => array(
@@ -450,7 +485,7 @@ class User extends UsersAppModel {
 
 		$this->set($postData);
 		if ($this->validates()) {
-			$this->data[$this->alias]['password'] = $this->hash($this->data[$this->alias]['new_password'], null, true);
+			$this->data[$this->alias]['password'] = $this->hashPassword($this->data[$this->alias]['new_password']);
 			$this->data[$this->alias]['password_token'] = null;
 			$result = $this->save($this->data, array(
 				'validate' => false,
@@ -472,7 +507,7 @@ class User extends UsersAppModel {
 
 		$this->set($postData);
 		if ($this->validates()) {
-			$this->data[$this->alias]['password'] = $this->hash($this->data[$this->alias]['new_password'], null, true);
+			$this->data[$this->alias]['password'] = $this->hashPassword($this->data[$this->alias]['new_password']);
 			$this->save($postData, array(
 				'validate' => false,
 				'callbacks' => false));
@@ -496,7 +531,7 @@ class User extends UsersAppModel {
 		}
 
 		$currentPassword = $this->field('password', array($this->alias . '.id' => $this->data[$this->alias]['id']));
-		return $currentPassword === $this->hash($password['old_password'], null, true);
+		return $this->checkPassword($password['old_password'], $currentPassword);
 	}
 
 /**
@@ -574,7 +609,7 @@ class User extends UsersAppModel {
 
 		$this->set($postData);
 		if ($this->validates()) {
-			$postData[$this->alias]['password'] = $this->hash($postData[$this->alias]['password'], 'sha1', true);
+			$postData[$this->alias]['password'] = $this->hashPassword($postData[$this->alias]['password']);
 			$this->create();
 			$this->data = $this->save($postData, false);
 			$this->data[$this->alias]['id'] = $this->id;
@@ -631,36 +666,26 @@ class User extends UsersAppModel {
  * @return string
  */
 	public function generatePassword($length = 10) {
-		srand((double)microtime() * 1000000);
+		// random_int() is a CSPRNG, mt_rand() (seeded with the time) was predictable
 		$password = '';
 		$vowels = array("a", "e", "i", "o", "u");
 		$cons = array("b", "c", "d", "g", "h", "j", "k", "l", "m", "n", "p", "r", "s", "t", "u", "v", "w", "tr",
 							"cr", "br", "fr", "th", "dr", "ch", "ph", "wr", "st", "sp", "sw", "pr", "sl", "cl");
-		for ($i = 0; $i < $length; $i++) {
-			$password .= $cons[mt_rand(0, 31)] . $vowels[mt_rand(0, 4)];
+		while (strlen($password) < $length) {
+			$password .= $cons[random_int(0, 31)] . $vowels[random_int(0, 4)];
 		}
-		return substr($password, 0, $length);
+		return substr($password, 0, max(10, (int)$length)) . random_int(10, 99);
 	}
 
 /**
- * Generate token used by the user registration system
+ * Generate token used by the user registration system (e-mail verification and password reset)
  *
- * @param int $length Token Length
+ * @param int $length Token Length (minimum 32)
  * @return string
  */
-	public function generateToken($length = 10) {
-		$possible = '0123456789abcdefghijklmnopqrstuvwxyz';
-		$token = "";
-		$i = 0;
-
-		while ($i < $length) {
-			$char = substr($possible, mt_rand(0, strlen($possible) - 1), 1);
-			if (!stristr($token, $char)) {
-				$token .= $char;
-				$i++;
-			}
-		}
-		return $token;
+	public function generateToken($length = 32) {
+		$length = max(32, (int)$length);
+		return substr(bin2hex(random_bytes((int)ceil($length / 2))), 0, $length);
 	}
 
 /**
@@ -807,7 +832,7 @@ class User extends UsersAppModel {
 						$postData[$this->alias]['role'] = 'admin';
 					}
 				}
-				$postData[$this->alias]['password'] = $this->hash($postData[$this->alias]['password'], 'sha1', true);
+				$postData[$this->alias]['password'] = $this->hashPassword($postData[$this->alias]['password']);
 				$this->create();
 				$result = $this->save($postData, false);
 				if ($result) {

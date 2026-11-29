@@ -144,7 +144,7 @@ $lastChart = empty($charts) ? null : end($charts);
 						}
 					},
 					subtitle: {
-						text: '<?php echo __('<b>Top Map:</b> %s', $this->XlrFunctions->getMapName($value['favorite'])); ?>',
+						text: <?php echo json_encode(__('<b>Top Map:</b> %s', h($this->XlrFunctions->getMapName($value['favorite']))), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>,
 						style: {
 							'font-family': '"Lato",sans-serif;'
 						},

@@ -106,7 +106,7 @@
 	<div id="penalty<?php echo $v['Penalty']['id']; ?>Modal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="penalty<?php echo $v['Penalty']['id']; ?>ModalLabel" aria-hidden="true">
 		<div class="modal-header error">
 			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-			<h4 id="penalty<?php echo $v['Penalty']['id']; ?>ModalLabel"><?php echo __('Penalty issued to') ?> <?php echo $v['Player']['name'] ?> <?php echo __('on')?> <?php echo $this->Time->format('F jS, Y h:i A', $v['Penalty']['time_add'], null) ?></h4>
+			<h4 id="penalty<?php echo $v['Penalty']['id']; ?>ModalLabel"><?php echo __('Penalty issued to') ?> <?php echo h($v['Player']['name']) ?> <?php echo __('on')?> <?php echo $this->Time->format('F jS, Y h:i A', $v['Penalty']['time_add'], null) ?></h4>
 		</div>
 		<div class="modal-body">
 			<table class="table table-condensed">
@@ -122,9 +122,9 @@
 
 				echo $this->Html->tableCells(
 					array(
-						array(__('Type'), $v['Penalty']['type']),
-						array(__('Reason'), $v['Penalty']['reason']),
-						array(__('Issued by'), $v['Admin']['name'] ? $v['Admin']['name'] : __('BigBrotherBot')),
+						array(__('Type'), h($v['Penalty']['type'])),
+						array(__('Reason'), h($v['Penalty']['reason'])),
+						array(__('Issued by'), $v['Admin']['name'] ? h($v['Admin']['name']) : __('BigBrotherBot')),
 						array(__('Expires on'), $timeExpire),
 						array('&nbsp;', '&nbsp;')
 					)
@@ -158,9 +158,9 @@
 
 				echo $this->Html->tableCells(
 					array(
-						array(__('Keyword'), $v['Penalty']['keyword']),
-						array(__('Duration'), $v['Penalty']['duration'] . ' seconds'),
-						array(__('Data'), $v['Penalty']['data'] ? $v['Penalty']['data'] : __('No data set')),
+						array(__('Keyword'), h($v['Penalty']['keyword'])),
+						array(__('Duration'), h($v['Penalty']['duration']) . ' seconds'),
+						array(__('Data'), $v['Penalty']['data'] ? h($v['Penalty']['data']) : __('No data set')),
 						array(__('Time Edited'), $this->Time->format('F jS, Y h:i A', $v['Penalty']['time_edit'], null)),
 						//array($disputeLink, '')
 					)

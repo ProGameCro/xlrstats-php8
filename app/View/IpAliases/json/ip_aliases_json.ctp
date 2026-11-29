@@ -17,6 +17,10 @@
 $count = count($ipAliases['aaData']);
 for ($i = 0; $i < $count; $i++) {
 	foreach ($ipAliases['aaData'][$i] as $k => &$v) {
+		// Escape player/admin supplied text before it is sent to DataTables as HTML
+		if (is_string($v)) {
+			$v = h($v);
+		}
 		// Flag
 		if ($k == 0) {
 			$flag = $this->Html->image('flags/' . $v[0][0] . '.gif', array(
@@ -25,7 +29,7 @@ for ($i = 0; $i < $count; $i++) {
 				'style' => 'cursor:pointer; margin:2px 5px 0px; 0px;',
 			));
 
-			$v = $flag . ' ' . $v[1];
+			$v = $flag . ' ' . h($v[1]);
 		}
 		// Times Used. Todo: Next line is a bug in B3 alias counting. Seems to start with 0 instead of 1
 		if ($k == 1) {

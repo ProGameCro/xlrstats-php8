@@ -13,7 +13,7 @@
  * @version       0.1
  */
 
-$this->set('title_for_layout', __('XLRstats • %s', $name));
+$this->set('title_for_layout', __('XLRstats • %s', html_entity_decode($name, ENT_QUOTES, 'UTF-8')));
 ?>
 <div class="exception-error">
 	<h2><?php echo __('Oops! Something went wrong...'); ?></h2>

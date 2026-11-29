@@ -496,13 +496,13 @@ class XlrfunctionsHelper extends Helper {
 			//display the top action sliced and selected in pie chart
 			if ($action == $bestAction) {
 				$topActionData .= '{
-					name: "' . $actionName . '",
-					y: ' . $score . ',
+					name: ' . $this->_jsString($actionName) . ',
+					y: ' . (float)$score . ',
 					sliced: true,
 					selected: true
 				}, ';
 			} else {
-				$topActionData .= '["' . $actionName . '", ' . $score . '], ';
+				$topActionData .= '[' . $this->_jsString($actionName) . ', ' . (float)$score . '], ';
 			}
 		}
 		return $topActionData;
@@ -591,6 +591,42 @@ class XlrfunctionsHelper extends Helper {
  * @return string
  */
 	public function sanitizeMe($str) {
-		return htmlentities($str, ENT_QUOTES, 'UTF-8');
+		return htmlentities((string)$str, ENT_QUOTES, 'UTF-8');
+	}
+
+/**
+ * Returns the url when it is an absolute http(s) url, '#' otherwise.
+ * Used for links that come from external sources (RSS feeds), to block javascript: and data: urls.
+ *
+ * @param string $url
+ * @return string
+ */
+	public function safeUrl($url) {
+		$url = trim((string)$url);
+		if (preg_match('#^https?://#i', $url)) {
+			return $url;
+		}
+		return '#';
+	}
+
+/**
+ * Strips all markup from external text and escapes it for html output.
+ *
+ * @param string $text
+ * @return string
+ */
+	public function plainText($text) {
+		return h(html_entity_decode(strip_tags((string)$text), ENT_QUOTES, 'UTF-8'));
+	}
+
+/**
+ * Returns a JavaScript string literal that is safe to embed in a <script> block
+ * (and whose content is HTML escaped, as Highcharts renders basic HTML in labels).
+ *
+ * @param string $str
+ * @return string
+ */
+	protected function _jsString($str) {
+		return json_encode(h((string)$str), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
 	}
 }

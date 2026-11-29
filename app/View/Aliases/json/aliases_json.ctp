@@ -17,6 +17,10 @@
 $count = count($aliases['aaData']);
 for ( $i = 0; $i < $count; $i++) {
 	foreach ($aliases['aaData'][$i] as $k => &$v) {
+		// Escape player/admin supplied text before it is sent to DataTables as HTML
+		if (is_string($v)) {
+			$v = h($v);
+		}
 		// $ of Times Used.
 		// Next line is a bug in B3 alias counting. Seems to start with 0 instead of 1
 		if ($k == 1) {

@@ -23,6 +23,13 @@ App::uses('DashboardAppController', 'Dashboard.Controller');
 class ServersController extends DashboardAppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('checkServerAccess', 'userServerGroupIds');
+
+/**
  * Helpers
  *
  * @var array

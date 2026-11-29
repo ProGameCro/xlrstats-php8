@@ -18,6 +18,13 @@
 class PlayerStatsController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('checkBookmark', 'getPlayerLeagueRanking', 'findUserDetails');
+
+/**
  * Used Models (so the dataSource gets set for all these models when switching databases)
  *
  * @var array
@@ -40,6 +47,8 @@ class PlayerStatsController extends AppController {
 		'RequestHandler',
 		'GeoIP',
 		'Session',
+		// adds the CSRF token to the 'My Soldier' form that posts to UserSoldiers::add()
+		'Security' => array('csrfUseOnce' => false, 'csrfExpires' => '+2 hours', 'unlockedActions' => array('search')),
 	);
 
 	//-------------------------------------------------------------------
@@ -75,7 +84,7 @@ class PlayerStatsController extends AppController {
 			if ($this->request->is('requested')) {
 				return array($data);
 			} else {
-				$this->Session->setFlash(__('The player with id "%s" does not exist on this server...', $id), null, null, 'error');
+				$this->Session->setFlash(__('The player with id "%s" does not exist on this server...', h($id)), null, null, 'error');
 				$this->redirect(array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'server' => Configure::read('server_id'), 'home'));
 			}
 		}
@@ -174,6 +183,8 @@ class PlayerStatsController extends AppController {
 		if ($league === null || $playerID === null) {
 			throw new NotFoundException();
 		}
+		$league = (int)$league;
+		$playerID = (int)$playerID;
 		if ($currentTime == null) {
 			$currentTime = gmdate('U');
 		}
@@ -255,7 +266,7 @@ class PlayerStatsController extends AppController {
 		);
 
 		// Run final nested query to get player's league ranking
-		$playerLeagueRanking = $this->PlayerStat->query('SELECT * FROM (' . $subQuery . ') derivated_table WHERE id = ' . $playerID);
+		$playerLeagueRanking = $this->PlayerStat->query('SELECT * FROM (' . $subQuery . ') derivated_table WHERE id = ' . (int)$playerID);
 
 		return $playerLeagueRanking;
 		//pr($playerLeagueRanking);

@@ -16,6 +16,10 @@
 $dataLength = count($servers['aaData']);
 for ($i = 0; $i < $dataLength; $i++) {
 	foreach ($servers['aaData'][$i] as $k => &$v) {
+		// Escape player/admin supplied text (columns 3 are escaped by the helpers below)
+		if (is_string($v) && !in_array($k, array(3), true)) {
+			$v = h($v);
+		}
 		// Active
 		if ($k == 1) {
 			if ($v == 1) {

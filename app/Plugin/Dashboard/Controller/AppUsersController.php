@@ -17,12 +17,19 @@ App::uses('UsersController', 'Users.Controller');
 App::uses('AuthComponent', 'Controller/Component');
 
 // make dashboard use debug so we have less problems with the cache after making changes
-Configure::write('debug', 2);
 
 /**
  * Class AppUsersController
  */
 class AppUsersController extends UsersController {
+
+/**
+ * Actions inherited from the Users plugin that XLRstats does not use (they have no views,
+ * but would still load and expose user records) - see AppController::_denyInternalActions()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('index', 'view', 'search', 'dashboard', 'admin_search', 'admin_view');
 
 /**
  * Name
@@ -66,6 +73,12 @@ class AppUsersController extends UsersController {
 			$this->layout = 'Dashboard.dashboard';
 		}
 
+		// pages that need a logged in user (Auth->deny() would also make the ACL check them,
+		// which regular users do not pass)
+		if (in_array($this->request->params['action'], array('edit', 'change_password'), true) && !$this->Auth->user()) {
+			$this->redirect(array('plugin' => 'dashboard', 'controller' => 'app_users', 'action' => 'login'));
+		}
+
 		$this->User = ClassRegistry::init('Dashboard.AppUser'); //Use extended model AppUser
 		$this->set('model', 'AppUser');
 	}
@@ -89,6 +102,7 @@ class AppUsersController extends UsersController {
 					'username' => 'email',
 					'password' => 'password'),
 				'userModel' => 'Dashboard.AppUser',
+				'passwordHasher' => 'Xlr',
 				'scope' => array(
 					'AppUser.active' => 1,
 					'AppUser.email_verified' => 1)));
@@ -132,6 +146,8 @@ class AppUsersController extends UsersController {
 		}
 
 		if (!empty($this->request->data)) {
+			$posted = isset($this->request->data[$this->modelClass]) ? (array)$this->request->data[$this->modelClass] : array();
+			$this->request->data = array($this->modelClass => array_intersect_key($posted, array_flip(array('username', 'email', 'password', 'temppassword', 'tos'))));
 			if (Configure::read('globals.advanced.subDomains')) {
 				$this->request->data['ServerGroup']['ServerGroup'] = $this->Session->read('server_group_id');
 			} else {
@@ -256,6 +272,17 @@ class AppUsersController extends UsersController {
 			$this->request->data['AppUser']['tos'] = true;
 			$this->request->data['AppUser']['email_verified'] = true;
 
+			// an admin can not create accounts with a higher level than his own
+			$myLevel = isset($this->user['Group']['level']) ? (int)$this->user['Group']['level'] : 0;
+			$allowedGroups = $this->User->Group->find('list', array('conditions' => array('level <=' => $myLevel)));
+			if (!isset($this->request->data['AppUser']['group_id']) || !array_key_exists($this->request->data['AppUser']['group_id'], $allowedGroups)) {
+				$this->Session->setFlash(__('You are not authorised to assign this group', true));
+				$this->redirect(array('action' => 'index'));
+			}
+			if ($myLevel < 100) {
+				unset($this->request->data['ServerGroup']);
+			}
+
 			// automatic server group id assignment for lower level admins
 			if ($this->user['Group']['level'] < 100) {
 				if (Configure::read('globals.advanced.subDomains')) {
@@ -314,7 +341,30 @@ class AppUsersController extends UsersController {
 		}
 
 		if (!empty($this->data)) {
-			if ($this->User->saveAll($this->data)) {
+			// The same checks as for displaying the form must also apply when saving it
+			$targetId = !empty($userId) ? $userId : (isset($this->data['AppUser']['id']) ? $this->data['AppUser']['id'] : null);
+			$target = $this->User->read(null, $targetId);
+			$myLevel = isset($this->user['Group']['level']) ? (int)$this->user['Group']['level'] : 0;
+			if (empty($target) || $myLevel < (int)$target['Group']['level']) {
+				$this->Session->setFlash(__('You are not authorised to edit this user', true));
+				$this->redirect(array('action' => 'index'));
+			}
+			$data = $this->request->data;
+			$data['AppUser']['id'] = $target['AppUser']['id'];
+			if (isset($data['AppUser']['group_id'])) {
+				$allowedGroups = $this->User->Group->find('list', array('conditions' => array('level <=' => $myLevel)));
+				if (!array_key_exists($data['AppUser']['group_id'], $allowedGroups)) {
+					$this->Session->setFlash(__('You are not authorised to assign this group', true));
+					$this->redirect(array('action' => 'index'));
+				}
+			}
+			// only super admins may change server group membership
+			if ($myLevel < 100) {
+				unset($data['ServerGroup']);
+			}
+			// passwords are changed through the password reset / change password forms
+			unset($data['AppUser']['password']);
+			if ($this->User->saveAll($data)) {
 				$this->Session->setFlash(__('The User has been saved', true));
 				$this->redirect(array('action' => 'index'));
 			} else {
@@ -386,7 +436,7 @@ class AppUsersController extends UsersController {
 		}
 
 		if ($this->User->delete($userId)) {
-			$this->Session->setFlash(__('User "%s" is deleted successfully!', $targetUser['AppUser']['username']));
+			$this->Session->setFlash(__('User "%s" is deleted successfully!', h($targetUser['AppUser']['username'])));
 		} else {
 			$this->Session->setFlash(__('Invalid User'));
 		}
@@ -410,18 +460,27 @@ class AppUsersController extends UsersController {
 		}
 
 		if ($this->request->is('post')) {
+			$email = isset($this->request->data[$this->modelClass]['email']) ? (string)$this->request->data[$this->modelClass]['email'] : '';
+			if ($this->_loginBlocked($email)) {
+				$this->Session->setFlash(__d('users', 'Too many failed login attempts. Please wait 15 minutes and try again.'));
+				return;
+			}
 			if ($this->Auth->login()) {
+				$this->_loginAttempts($email, true);
 				$this->getEventManager()->dispatch(new CakeEvent('Users.afterLogin', $this, array(
 					'isFirstLogin' => !$this->Auth->user('last_login')
 				)));
 
 				$this->User->id = $this->Auth->user('id');
 				$this->User->saveField('last_login', date('Y-m-d H:i:s'));
+				$this->_upgradePasswordHash();
+				// new session id after login (session fixation)
+				$this->Session->renew();
 
 				if ($this->here == $this->Auth->loginRedirect) {
 					$this->Auth->loginRedirect = '/';
 				}
-				$this->Session->setFlash(sprintf(__d('users', '%s you have successfully logged in'), $this->Auth->user('username')));
+				$this->Session->setFlash(sprintf(__d('users', '%s you have successfully logged in'), h($this->Auth->user('username'))));
 				if (!empty($this->request->data)) {
 					$data = $this->request->data[$this->modelClass];
 					if (empty($this->request->data[$this->modelClass]['remember_me'])) {
@@ -431,17 +490,16 @@ class AppUsersController extends UsersController {
 					}
 				}
 
-				if (empty($data['return_to'])) {
-					$data['return_to'] = null;
-				}
+				$data['return_to'] = empty($data['return_to']) ? null : $this->_localUrl($data['return_to']);
 
 				$this->redirect($this->Auth->redirect($data['return_to']));
 			} else {
+				$this->_loginAttempts($email, false);
 				$this->Session->setFlash(__d('users', 'Invalid e-mail / password combination.  Please try again'));
 			}
 		}
 		if (isset($this->request->params['named']['return_to'])) {
-			$this->set('return_to', urldecode($this->request->params['named']['return_to']));
+			$this->set('return_to', $this->_localUrl(urldecode((string)$this->request->params['named']['return_to'])));
 		} else {
 			$this->set('return_to', false);
 		}
@@ -453,6 +511,79 @@ class AppUsersController extends UsersController {
 
 /**
  * Allows the user to enter a new password, it needs to be confirmed by entering the old password
+ *
+ * @return void
+ */
+/**
+ * Cache keys for the failed login counters (per client ip and per e-mail address)
+ *
+ * @param string $email
+ * @return array
+ */
+	protected function _loginAttemptKeys($email) {
+		return array(
+			'login_fail_ip_' . md5((string)$this->request->clientIp()),
+			'login_fail_user_' . md5(strtolower(trim($email))),
+		);
+	}
+
+/**
+ * True when there were too many failed logins for this ip or e-mail address
+ *
+ * @param string $email
+ * @return bool
+ */
+	protected function _loginBlocked($email) {
+		foreach ($this->_loginAttemptKeys($email) as $key) {
+			$attempts = Cache::read($key, 'login_throttle');
+			if (is_array($attempts) && count(array_filter($attempts, function ($t) { return $t > time() - 900; })) >= 5) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+/**
+ * Records a failed login, or clears the counters after a successful one
+ *
+ * @param string $email
+ * @param bool $success
+ * @return void
+ */
+	protected function _loginAttempts($email, $success) {
+		foreach ($this->_loginAttemptKeys($email) as $key) {
+			if ($success) {
+				Cache::delete($key, 'login_throttle');
+				continue;
+			}
+			$attempts = Cache::read($key, 'login_throttle');
+			$attempts = is_array($attempts) ? array_filter($attempts, function ($t) { return $t > time() - 900; }) : array();
+			$attempts[] = time();
+			Cache::write($key, array_values($attempts), 'login_throttle');
+		}
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Replaces a legacy (salted SHA1) password hash after a successful login
+ *
+ * @return void
+ */
+	protected function _upgradePasswordHash() {
+		App::uses('XlrPasswordHasher', 'Controller/Component/Auth');
+		$hasher = new XlrPasswordHasher();
+		$plain = isset($this->request->data[$this->modelClass]['password']) ? $this->request->data[$this->modelClass]['password'] : null;
+		$stored = $this->User->field('password', array($this->User->alias . '.id' => $this->Auth->user('id')));
+		if ($plain !== null && $stored && $hasher->needsRehash($stored) && $hasher->check($plain, $stored)) {
+			$this->User->saveField('password', $hasher->hash($plain), array('validate' => false, 'callbacks' => false));
+		}
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Change password
  *
  * @return void
  */

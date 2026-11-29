@@ -39,6 +39,7 @@ class MaintenanceController extends DashboardAppController {
  * Clears the cache
  */
 	public function admin_clearCache() {
+		$this->request->allowMethod('post');
 		//Nothing here, the view file will handle the clearing of the cache.
 	}
 

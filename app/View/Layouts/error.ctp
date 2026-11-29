@@ -19,7 +19,7 @@
 <head>
 	<?php echo $this->Html->charset(); ?>
 	<title>
-		<?php echo $title_for_layout; ?>
+		<?php echo h($title_for_layout); ?>
 	</title>
 	<?php
 		echo $this->Html->meta('icon');

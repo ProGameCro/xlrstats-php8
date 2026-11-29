@@ -16,6 +16,13 @@
 class LeaguesController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('getAwards', 'getMia', 'getLastSeen');
+
+/**
  * Used Models (so the dataSource gets set for all these models when switching databases)
  *
  * @var array
@@ -74,7 +81,7 @@ class LeaguesController extends AppController {
 
 		$leagueValue = $this->__getLeagueValues($leagueID);
 		$this->set('leagueValue', $leagueValue);
-		$this->set('leagueID', $leagueID);
+		$this->set('leagueID', (int)$leagueID);
 		$minimumConnections = Configure::read('options.min_connections');
 		$this->set('minimumConnections', $minimumConnections);
 		$minimumKills = Configure::read('options.min_kills');
@@ -262,11 +269,10 @@ class LeaguesController extends AppController {
  * @return array
  */
 	public function getAwards($leagueID = 0, $currentTime = null) {
-		if ($currentTime == null) {
-			$currentTime = gmdate('U');
-		}
+		$leagueID = (int)$leagueID;
+		$currentTime = $currentTime == null ? (int)gmdate('U') : (int)$currentTime;
 		$leagueValue = $this->__getLeagueValues($leagueID);
-		$this->set('leagueID', $leagueID);
+		$this->set('leagueID', (int)$leagueID);
 
 		// Using Cache to reduce load on DB config '1hour' in bootstrap.php caches 1 hrs on File
 		$awardLeague = 'leagueawards-' . Configure::read('server_id') . '-' . $leagueID;
@@ -421,9 +427,10 @@ class LeaguesController extends AppController {
  * @return array|null
  */
 	public function getMia($leagueID = 0, $random = false, $limit = 15, $currentTime = null) {
-		if ($currentTime == null) {
-			$currentTime = gmdate('U');
-		}
+		$leagueID = (int)$leagueID;
+		$random = (bool)$random;
+		$limit = max(1, min(100, (int)$limit));
+		$currentTime = $currentTime == null ? (int)gmdate('U') : (int)$currentTime;
 		$leagueValue = $this->__getLeagueValues($leagueID);
 		$this->set('leagueValue', $leagueValue);
 
@@ -522,9 +529,9 @@ class LeaguesController extends AppController {
  * @return array
  */
 	public function getLastSeen($leagueID = 0, $limit = 15, $currentTime = null) {
-		if ($currentTime == null) {
-			$currentTime = gmdate('U');
-		}
+		$leagueID = (int)$leagueID;
+		$limit = max(1, min(100, (int)$limit));
+		$currentTime = $currentTime == null ? (int)gmdate('U') : (int)$currentTime;
 		$leagueValue = $this->__getLeagueValues($leagueID);
 		$this->set('leagueValue', $leagueValue);
 
@@ -617,6 +624,9 @@ class LeaguesController extends AppController {
 			$leagueValuesAll = Configure::read('league');
 		}
 
+		if (!isset($leagueValuesAll[$leagueID])) {
+			throw new NotFoundException(__('Invalid league'));
+		}
 		$leagueValues = $leagueValuesAll[$leagueID];
 
 		return $leagueValues;

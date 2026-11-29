@@ -144,7 +144,7 @@ $lastChart = empty($charts) ? null : end($charts);
 						}
 					},
 					subtitle: {
-						text: '<?php echo __('<b>Top Weapon:</b> %s', $this->XlrFunctions->getWeaponName($value['favorite'])); ?>',
+						text: <?php echo json_encode(__('<b>Top Weapon:</b> %s', h($this->XlrFunctions->getWeaponName($value['favorite']))), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>,
 						style: {
 							'font-family': '"Lato",sans-serif;'
 						},

@@ -31,7 +31,7 @@
 				array('escape' => false	)
 			);
 			?>
-			<?php echo __('Howdy %s (%s)', $user['AppUser']['username'], $user['Group']['name']); ?>
+			<?php echo __('Howdy %s (%s)', h($user['AppUser']['username']), h($user['Group']['name'])); ?>
 			<span class="caret"></span>
 		</button>
 
@@ -57,7 +57,7 @@
 						foreach ($mySoldiers as $soldier) {
 							$gameIcon = $this->Html->image('ico/icon_' . $soldier['Server']['gamename'] . '.gif');
 							echo '<li>';
-							echo $this->Html->link($gameIcon . ' ' . $soldier['Server']['servername'], array(
+							echo $this->Html->link($gameIcon . ' ' . h($soldier['Server']['servername']), array(
 								'plugin' => null,
 								'controller' => 'player_stats',
 								'action' => 'view',

@@ -21,9 +21,16 @@ App::uses('Xml', 'Utility');
 class FeedsController extends AppController {
 
 /**
+ * Helper methods that may only be called internally / through requestAction()
+ *
+ * @var array
+ */
+	protected $_internalActions = array('view_development');
+
+/**
  * @var string URL to default feed if no feed_id was given in URL or feed_id does not exist in the config
  */
-	public $feedURL = "http://forum.bigbrotherbot.net/website-news/?type=rss;action=.xml";
+	public $feedURL = "https://forum.bigbrotherbot.net/website-news/?type=rss;action=.xml";
 
 /**
  * @var array
