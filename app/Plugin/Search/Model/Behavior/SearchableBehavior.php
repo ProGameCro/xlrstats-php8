@@ -9,6 +9,7 @@
  * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
  */
 App::uses('ModelBehavior', 'Model');
+App::uses('CakeText', 'Utility');
 
 /**
  * Searchable behavior
@@ -295,9 +296,9 @@ class SearchableBehavior extends ModelBehavior {
 
 	protected function _connectedLike($value, $field, $fieldName) {
 		$or = array();
-		$orValues  = String::tokenize($value, $field['connectorOr']);
+		$orValues  = CakeText::tokenize($value, $field['connectorOr']);
 		foreach ($orValues as $orValue) {
-			$andValues = String::tokenize($orValue, $field['connectorAnd']);
+			$andValues = CakeText::tokenize($orValue, $field['connectorAnd']);
 			$and = array();
 			foreach ($andValues as $andValue) {
 				$and[] = array($fieldName . " LIKE" => $field['before'] . $andValue . $field['after']);

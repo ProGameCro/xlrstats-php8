@@ -56,6 +56,7 @@
  * database. Uses database default not specified.
  *
  */
+#[\AllowDynamicProperties]
 class DATABASE_CONFIG {
 
 	public $default = array(
@@ -67,6 +68,9 @@ class DATABASE_CONFIG {
 		'database' => '{db_database}',
 		'prefix' => '{db_prefix}',
 		'encoding' => 'UTF8',
+		// XLRstats was written for MySQL 5.5; disable the strict / ONLY_FULL_GROUP_BY
+		// modes that are enabled by default on MySQL 5.7+, 8.x and recent MariaDB.
+		'settings' => array('sql_mode' => "'NO_ENGINE_SUBSTITUTION'"),
 		//'port' => 3306
 	);
 }

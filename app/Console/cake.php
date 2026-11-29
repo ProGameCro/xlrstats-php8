@@ -26,7 +26,8 @@ if (function_exists('ini_set')) {
 }
 
 if (!include ($dispatcher)) {
-	trigger_error('Could not locate CakePHP core files.', E_USER_ERROR);
+	fwrite(STDERR, "Could not locate CakePHP core files.\n");
+	exit(1);
 }
 unset($paths, $path, $dispatcher, $root, $ds);
 

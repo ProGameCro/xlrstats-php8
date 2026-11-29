@@ -57,7 +57,7 @@ class PingbackableBehavior extends ModelBehavior {
  * @param AppModel $model
  * @param array $settings
  */
-	public function setup(&$model, $settings = array()) {
+	public function setup($model, $settings = array()) {
 		if (!isset($this->settings[$model->alias])) {
 			$this->settings[$model->alias] = $this->defaults;
 		}
@@ -74,7 +74,7 @@ class PingbackableBehavior extends ModelBehavior {
  * @param string $targetUri
  * @return boolean
  */
-	public function pingbackRegisterComment(&$model, $modelId, $sourceUri, $targetUri) {
+	public function pingbackRegisterComment($model, $modelId, $sourceUri, $targetUri) {
 		extract($this->settings[$model->alias]);
 		if ($model->{$commentAlias}->hasAny(array($commentAlias . '.foreign_key' => $modelId, 'author_url' => $sourceUri))) {
 			throw new XmlRpcResponseException(0, 'Pingback already registries in system.');
@@ -191,7 +191,7 @@ class PingbackableBehavior extends ModelBehavior {
  * @param string $text, content of post
  * @link http://www.hixie.ch/specs/pingback/pingback
  */
-	public function pingback(&$model, $sourceUri, $text) {
+	public function pingback($model, $sourceUri, $text) {
 		$links = $this->extractLinks($text, false);
 	    foreach ($links as $link) {
 	        $this->pingbackUrl($sourceUri, $link);
@@ -245,7 +245,7 @@ class PingbackableBehavior extends ModelBehavior {
  * @param array $data
  * @return boolean
  */
-	public function trackbackRegisterComment(&$model, $modelId, $data = array()) {
+	public function trackbackRegisterComment($model, $modelId, $data = array()) {
 		extract($this->settings[$model->alias]);
 		if ($model->{$commentAlias}->hasAny(array($commentAlias . '.foreign_key' => $modelId, 'author_url' => $data['author_url']))) {
 			throw new RegisterException('Trackback already registried in system.');
@@ -286,7 +286,7 @@ class PingbackableBehavior extends ModelBehavior {
  *
  * @link http://www.sixapart.com/pronet/docs/trackback_spec
  */
-	public function trackback(&$model, $data, $text, $links = null) {
+	public function trackback($model, $data, $text, $links = null) {
 		$Socket = new HttpSocket();
 		if (is_string($links)) {
 			$links = explode(' ', $links);
@@ -464,7 +464,7 @@ class PingbackableBehavior extends ModelBehavior {
 /**
  * Send message to weblog system
  */
-	public function blogPing(&$model, $type, $serverUrl, $blogName, $blogUrl, $siteUrl = '', $rssUrl = '', $tags = array()) {
+	public function blogPing($model, $type, $serverUrl, $blogName, $blogUrl, $siteUrl = '', $rssUrl = '', $tags = array()) {
 		$XmlRpcClient = new XmlRpcClient($serverUrl);
 		if ($type == 'extendedPing') {
 			try {

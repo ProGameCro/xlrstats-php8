@@ -1,0 +1,16 @@
+{
+	"name": "xlrstats/xlrstats-web-v3",
+	"description": "XLRstats v3 web front-end, ported to PHP 8.3+",
+	"type": "project",
+	"license": "MIT",
+	"require": {
+		"php": ">=8.3",
+		"ext-mbstring": "*",
+		"ext-pdo_mysql": "*",
+		"php81_bc/strftime": "^0.7.5",
+		"symfony/polyfill-intl-icu": "^1.29"
+	},
+	"config": {
+		"vendor-dir": "vendors/"
+	}
+}

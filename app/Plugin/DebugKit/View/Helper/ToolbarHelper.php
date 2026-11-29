@@ -218,6 +218,9 @@ class ToolbarHelper extends AppHelper {
 		}
 		if ($options['cache']) {
 			$existing = $this->readCache('sql_log');
+			if (!is_array($existing)) {
+				$existing = array();
+			}
 			$existing[$connection] = $out;
 			$this->writeCache('sql_log', $existing);
 		}

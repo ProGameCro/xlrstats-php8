@@ -40,7 +40,7 @@ class KeyvalueBehavior extends ModelBehavior {
  * @param object AppModel
  * @param array $config
  */
-	public function setup(&$model, $config = array()) {
+	public function setup($model, $config = array()) {
 		$settings = array_merge($this->_defaults, $config);
 		$this->settings[$model->alias] = $settings;
 	}

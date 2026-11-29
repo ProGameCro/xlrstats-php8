@@ -54,12 +54,13 @@ $pieChart['teamdeaths']['title'] = __('Top %s Maps You Get Team Killed With', $p
 $pieChart['suicides']['title'] = __('Top %s Maps You Suicide With', $pieChart['suicides']['count']);
 
 // Last pie chart. We'll use this to draw a border bottom or not
+$charts = array();
 foreach ($pieChart as $key => $value) {
 	if ($value['count'] > 0) {
 		$charts[] = $key;
 	}
 }
-$lastChart = end($charts);
+$lastChart = empty($charts) ? null : end($charts);
 
 ?>
 <script type="text/javascript" charset="utf-8">

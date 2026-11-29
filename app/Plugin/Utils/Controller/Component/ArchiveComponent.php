@@ -17,7 +17,7 @@
  * @package utils
  * @subpackage utils.controllers.components
  */
-class ArchiveComponent extends Object {
+class ArchiveComponent extends CakeObject {
 
 /**
  * Date parameters to find

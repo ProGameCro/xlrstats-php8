@@ -183,12 +183,16 @@ class InstallController extends Controller {
 
 		$tests = array(
 			'php' => array(
-				'test' => version_compare(PHP_VERSION, '5.3.0', '>='),
-				'msg' => __('Your php version is not supported. check that your version is 5.3.0 or newer.')
+				'test' => version_compare(PHP_VERSION, '8.1.0', '>='),
+				'msg' => __('Your php version is not supported. check that your version is 8.1.0 or newer.')
 			),
 			'mysql' => array(
-				'test' => (extension_loaded('mysql') || extension_loaded('mysqli')),
-				'msg' => __('MySQL extension is not loaded on your server.')
+				'test' => extension_loaded('pdo_mysql'),
+				'msg' => __('The PDO MySQL extension (pdo_mysql) is not loaded on your server.')
+			),
+			'mbstring' => array(
+				'test' => extension_loaded('mbstring'),
+				'msg' => __('The mbstring extension is not loaded on your server.')
 			),
 			'no_safe_mode' => array(
 				'test' => (ini_get('safe_mode') == false || ini_get('safe_mode') == '' || strtolower(ini_get('safe_mode')) == 'off'),
@@ -520,14 +524,20 @@ class InstallController extends Controller {
 				'{db_database}',
 				'{db_prefix}'
 			),
-			array(
-				$data['datasource'],
-				($data['persistent'] ? 'true' : 'false'),
-				$data['host'],
-				$data['login'],
-				$data['password'],
-				$data['database'],
-				$data['prefix']
+			array_map(
+				// values end up inside single-quoted PHP strings
+				function ($value) {
+					return addcslashes((string)$value, "'\\");
+				},
+				array(
+					$data['datasource'],
+					($data['persistent'] ? 'true' : 'false'),
+					$data['host'],
+					$data['login'],
+					$data['password'],
+					$data['database'],
+					$data['prefix']
+				)
 			),
 			$dbSettings
 		);
@@ -567,7 +577,7 @@ class InstallController extends Controller {
 				'{email_from}'
 			),
 			array(
-				$data['email_from']
+				addcslashes((string)$data['email_from'], "'\\")
 			),
 			$emailSettings
 		);

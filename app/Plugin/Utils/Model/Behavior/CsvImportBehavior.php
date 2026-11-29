@@ -47,7 +47,7 @@ class CsvImportBehavior extends ModelBehavior {
  * @param array $settigs list of settings to be used for this model
  * @return void
  */
-	public function setup(Model &$Model, $settings = array()) {
+	public function setup(Model $Model, $settings = array()) {
 		if (!isset($this->settings[$Model->alias])) {
 			$this->settings[$Model->alias] = array(
 				'delimiter' => ';',
@@ -65,7 +65,7 @@ class CsvImportBehavior extends ModelBehavior {
  * @param SplFileObject $handle CSV file handler
  * @return array list of attributes fetched from the CSV file
  */
-	protected function _getCSVLine(Model &$Model, SplFileObject $handle) {
+	protected function _getCSVLine(Model $Model, SplFileObject $handle) {
 		if ($handle->eof()) {
 			return false;
 		}
@@ -82,7 +82,7 @@ class CsvImportBehavior extends ModelBehavior {
  * @param SplFileObject $handle CSV file handler
  * @return array list of attributes fetched from the CSV file
  */
-	protected function _getHeader(Model &$Model, SplFileObject $handle) {
+	protected function _getHeader(Model $Model, SplFileObject $handle) {
 		if ($this->settings[$Model->alias]['hasHeader'] === true) {
 			$header = $this->_getCSVLine($Model, $handle);
 		} else {
@@ -101,7 +101,7 @@ class CsvImportBehavior extends ModelBehavior {
  * @throws RuntimeException if $file does not exists
  * @return mixed boolean indicating the success of the operation or list of saved records
  */
-	public function importCSV(Model &$Model, $file, $fixed = array(), $returnSaved = false) {
+	public function importCSV(Model $Model, $file, $fixed = array(), $returnSaved = false) {
 		$handle = new SplFileObject($file, 'rb');
 		$header = $this->_getHeader($Model, $handle);
 		$db = $Model->getDataSource();
@@ -179,7 +179,7 @@ class CsvImportBehavior extends ModelBehavior {
  * @param Model $Model
  * @return array
  */
-	public function getImportErrors(Model &$Model) {
+	public function getImportErrors(Model $Model) {
 		if (empty($this->errors[$Model->alias])) {
 			return array();
 		}

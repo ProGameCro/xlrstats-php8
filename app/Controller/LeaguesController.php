@@ -272,6 +272,7 @@ class LeaguesController extends AppController {
 		$awardLeague = 'leagueawards-' . Configure::read('server_id') . '-' . $leagueID;
 		$data = Cache::read($awardLeague, '1hour');
 		if (!$data) {
+			$data = array();
 			// Build up the array of conditions we need to select on
 			$conditions = array(
 				$leagueValue[0] . ' BETWEEN ? AND ?' => array($leagueValue[1], $leagueValue[2]),

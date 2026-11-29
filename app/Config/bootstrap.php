@@ -24,6 +24,14 @@
  */
 
 /**
+ * Composer dependencies required by the PHP 8 compatible CakePHP core
+ * (php81_bc/strftime, symfony/polyfill-intl-icu). They are shipped in /vendors.
+ */
+if (file_exists(ROOT . DS . 'vendors' . DS . 'autoload.php')) {
+	require_once ROOT . DS . 'vendors' . DS . 'autoload.php';
+}
+
+/**
  * Cache Engine Configuration
  * Default settings provided below
  *

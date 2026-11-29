@@ -77,7 +77,10 @@ class ServerInfoController extends AppController {
  * @return array
  * @throws NotFoundException
  */
-	public function getServerInfo($serverID) {
+	public function getServerInfo($serverID = null) {
+		if ($serverID === null) {
+			throw new NotFoundException();
+		}
 		//uncomment while testing this method directly from URL
 		//$this->serverID = $serverID;
 

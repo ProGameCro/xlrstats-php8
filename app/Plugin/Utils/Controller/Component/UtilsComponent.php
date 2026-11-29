@@ -17,7 +17,7 @@
  * @package utils
  * @subpackage utils.controllers.components
  */
-class UtilsComponent extends Object {
+class UtilsComponent extends CakeObject {
 
 /**
  * Controller
@@ -43,8 +43,9 @@ class UtilsComponent extends Object {
  * @return string
  */
 	public function cleanHtml($text, $settings = 'full') {
+		App::uses('View', 'View');
 		App::import('Helper', 'Utils.Cleaner');
-		$cleaner = & new CleanerHelper();
+		$cleaner = new CleanerHelper(new View());
 		return $cleaner->clean($text, $settings);
 	}
 

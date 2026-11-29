@@ -180,7 +180,7 @@ if (empty($serverPlayers)) { ?>
 			));
 		} ?>
 
-			<tr><td colspan="5" style="text-align: right" class="muted"><small><?php echo $this->Number->toPercentage($registeredCount / $position * 100, 0) . ' ' . __('of this team is competing in XLRstats.') ?></small></td></tr>
+			<tr><td colspan="5" style="text-align: right" class="muted"><small><?php echo $this->Number->toPercentage($position > 0 ? $registeredCount / $position * 100 : 0, 0) . ' ' . __('of this team is competing in XLRstats.') ?></small></td></tr>
 			</table></div>
 
 	<?php

@@ -103,6 +103,12 @@ class ServerOptionsController extends DashboardAppController {
  * for debugging purposes only.
  */
 	public function admin_edit() {
+		if (!$this->request->is(array('post', 'put')) || !isset($this->request->data['pk'], $this->request->data['name'])) {
+			throw new BadRequestException(__('Oops, something went wrong!'));
+		}
+		if (!isset($this->request->data['value'])) {
+			$this->request->data['value'] = '';
+		}
 		$optionName = $this->request->data['pk'];
 		$name = $this->request->data['name'];
 		$value = $this->request->data['value'];

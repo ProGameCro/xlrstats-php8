@@ -81,7 +81,7 @@ class GeoIPCityComponent extends Component {
 		if (empty($record)) {
 			return 'Unknown';
 		}
-		$cityName = utf8_decode($record->city);
+		$cityName = mb_convert_encoding((string)$record->city, 'ISO-8859-1', 'UTF-8');
 		return $cityName;
 	}
 
@@ -96,7 +96,11 @@ class GeoIPCityComponent extends Component {
 		if (empty($record)) {
 			return 'Unknown';
 		}
-		$region = utf8_decode($GEOIP_REGION_NAME[$record->country_code][$record->region]);
+		global $GEOIP_REGION_NAME;
+		if (!isset($GEOIP_REGION_NAME[$record->country_code][$record->region])) {
+			return 'Unknown';
+		}
+		$region = mb_convert_encoding($GEOIP_REGION_NAME[$record->country_code][$record->region], 'ISO-8859-1', 'UTF-8');
 		return $region;
 	}
 
@@ -111,7 +115,7 @@ class GeoIPCityComponent extends Component {
 		if (empty($record)) {
 			return 'Unknown';
 		}
-		$country = utf8_decode($record->country_name);
+		$country = mb_convert_encoding((string)$record->country_name, 'ISO-8859-1', 'UTF-8');
 		return $country;
 	}
 

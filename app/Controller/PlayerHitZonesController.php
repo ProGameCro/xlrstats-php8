@@ -29,6 +29,7 @@ class PlayerHitZonesController extends AppController {
 			'order' => 'PlayerHitZone.kills desc'
 		));
 
+		$kills = array();
 		foreach ($hitZones as $hitZone) {
 			$kills[] = $hitZone['PlayerHitZone']['kills'];
 		}
@@ -36,7 +37,7 @@ class PlayerHitZonesController extends AppController {
 
 		$n = count($hitZones);
 		for ($i = 0; $i < $n; $i++) {
-			$percentage = $hitZones[$i]['PlayerHitZone']['kills'] / $totalKills;
+			$percentage = $totalKills > 0 ? $hitZones[$i]['PlayerHitZone']['kills'] / $totalKills : 0;
 			$hitZones[$i]['PlayerHitZone']['percentage'] = $percentage;
 		}
 

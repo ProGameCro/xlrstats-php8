@@ -103,7 +103,7 @@ class SoftDeleteBehavior extends ModelBehavior {
  * @param array $query
  * @return boolean
  */
-    public function beforeDelete($model) {
+    public function beforeDelete($model, $cascade = true) {
         $runtime = $this->runtime[$model->alias];
         if ($runtime) {
         	$res = $this->delete($model, $model->id);

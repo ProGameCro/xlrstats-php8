@@ -5,7 +5,7 @@ This project is NO LONGER actively maintained! It is provided 'as is' in its cur
 
 # Installing XLRstats v3.
 
-*This web application depends on some minimal system requirements. Some of them will prevent you from using the app and even the installer. Make sure you have at least __PHP version 5.3.0__ installed and __Apache2__ with __mod_rewrite enabled__ before starting the installation.*
+*This web application depends on some minimal system requirements. Some of them will prevent you from using the app and even the installer. Make sure you have at least __PHP version 8.1__ (with the `pdo_mysql` and `mbstring` extensions) installed and __Apache2__ with __mod_rewrite enabled__ before starting the installation.*
 
 ## Using the installer.
 

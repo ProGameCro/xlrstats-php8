@@ -14,7 +14,7 @@
  */
 
 // Calculate a unique player token for identification purposes.
-$token = substr(md5(AuthComponent::user('email')), null, 8);
+$token = substr(md5((string)AuthComponent::user('email')), 0, 8);
 
 // Check if we have a saved playertoken
 $profile = false;

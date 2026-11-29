@@ -136,7 +136,7 @@ class InheritableBehavior extends ModelBehavior {
  * @param Model $Model
  * @return true
  */
-	public function beforeSave(Model $Model) {
+	public function beforeSave(Model $Model, $options = array()) {
 		if ($this->settings[$Model->alias]['method'] == 'STI') {
 			$this->_singleTableBeforeSave($Model);
 		}
@@ -151,7 +151,7 @@ class InheritableBehavior extends ModelBehavior {
  * @param boolean $created
  * @return void
  */
-	public function afterSave(Model $Model, $created = false) {
+	public function afterSave(Model $Model, $created = false, $options = array()) {
 		if ($this->settings[$Model->alias]['method'] == 'CTI') {
 			$this->_saveParentModel($Model);
 		}
@@ -178,7 +178,7 @@ class InheritableBehavior extends ModelBehavior {
  * @param Model $model
  * @return true
  */
-	public function beforeValidate(Model $Model) {
+	public function beforeValidate(Model $Model, $options = array()) {
 		if ($this->settings[$Model->alias]['method'] == 'CTI' && !empty($Model->parent->validate)) {
 			$Model->validate = Set::merge($Model->parent->validate, $Model->validate);
 		}

@@ -59,7 +59,7 @@
 					</ul>
 					<?php
 					if ($this->request->plugin != 'dashboard'):
-						$serverCount = count(Configure::read('servers'));
+						$serverCount = count((array)Configure::read('servers'));
 						if($serverCount > 1):
 							?>
 							<ul class="nav pull-right">

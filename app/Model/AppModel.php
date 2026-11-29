@@ -65,6 +65,8 @@ class AppModel extends Model {
 				'database' => $database,
 				'prefix' => '',
 				'encoding' => 'utf8',
+				// B3 queries rely on MySQL 5.5 behaviour (no ONLY_FULL_GROUP_BY / strict mode)
+				'settings' => array('sql_mode' => "'NO_ENGINE_SUBSTITUTION'"),
 			);
 			ConnectionManager::create('b3', $config);
 			$this->useDbConfig = 'b3';

@@ -13,7 +13,7 @@
  * @version       0.1
  */
 
-$sortedAchievements = $achievements;
+$sortedAchievements = (array)$achievements;
 arsort($sortedAchievements);
 //pr($sortedAchievements);
 
@@ -22,7 +22,7 @@ $pinValue = 25;
 $starValue = 100;
 $trophyValue = 500;
 /* Extract the first value from the array for the main specialism */
-$firstValue = $sortedAchievements[key($sortedAchievements)];
+$firstValue = empty($sortedAchievements) ? 0 : $sortedAchievements[key($sortedAchievements)];
 /* Visible number of achievements - use an odd number! */
 $shownAchievements = 9;
 ?>

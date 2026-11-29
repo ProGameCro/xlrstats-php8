@@ -127,6 +127,9 @@ class WeaponStatsController extends AppController {
 	public function view($weaponID = null) {
 		$this->WeaponStat->id = $weaponID;
 		$weaponData = $this->WeaponStat->read();
+		if (empty($weaponData)) {
+			throw new NotFoundException(__('Invalid weapon'));
+		}
 
 		$this->PlayerWeapon->Behaviors->attach('Containable');
 		$this->PlayerWeapon->contain(array('PlayerStat', 'PlayerStat.Player'));

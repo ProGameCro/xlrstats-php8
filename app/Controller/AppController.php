@@ -97,6 +97,24 @@ class AppController extends Controller {
 	//-------------------------------------------------------------------
 
 /**
+ * The pagination settings are exposed through Controller::__get('paginate'),
+ * but Controller::__isset() does not know about them. That made code like
+ * isset($controller->paginate['fields']) (used by DataTableComponent) always
+ * return false.
+ *
+ * @param string $name Property name
+ * @return bool
+ */
+	public function __isset($name) {
+		if ($name === 'paginate') {
+			return true;
+		}
+		return parent::__isset($name);
+	}
+
+	//-------------------------------------------------------------------
+
+/**
  * Called before the controller action.
  */
 	public function beforeFilter() {

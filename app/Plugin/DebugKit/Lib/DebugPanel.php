@@ -25,6 +25,7 @@
  * @package       DebugKit.Lib
  * @since         DebugKit 0.1
  */
+#[\AllowDynamicProperties]
 class DebugPanel {
 
 /**

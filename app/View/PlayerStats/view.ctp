@@ -81,15 +81,17 @@ $myPage = false;
 			<div class="pull-right">
 				<?php
 				/** This needs to become a Form that saves Field: 'Server.<nr>' and Value: '<player_id>' in the user_details table */
-				if (array_key_exists('id_token', $playerStats['PlayerStat']) && $playerStats['PlayerStat']['id_token'] == substr(md5(AuthComponent::user('email')), null, 8)) {
+				if (array_key_exists('id_token', $playerStats['PlayerStat']) && $playerStats['PlayerStat']['id_token'] == substr(md5((string)AuthComponent::user('email')), 0, 8)) {
 					$myPage = true;
 
 					if (!$isBookMarked) {
 						// Form to add a UserSoldier (My Soldiers)
 						echo $this->Form->create("UserSoldier", array(
-							'plugin' => null,
-							'controller' => 'user_soldiers',
-							'action' => 'add',
+							'url' => array(
+								'plugin' => null,
+								'controller' => 'user_soldiers',
+								'action' => 'add',
+							),
 							'div' => false,
 							'style' => 'display: inline;'
 						));

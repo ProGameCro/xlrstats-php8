@@ -1,0 +1,41 @@
+<?php return array(
+    'root' => array(
+        'name' => 'xlrstats/xlrstats-web-v3',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '072807a95b7bb8b6d861b4e249099579b64b3dd9',
+        'type' => 'project',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => true,
+    ),
+    'versions' => array(
+        'php81_bc/strftime' => array(
+            'pretty_version' => '0.7.9',
+            'version' => '0.7.9.0',
+            'reference' => 'b1c98c350450f15ecad21014ce638f46e4ce4905',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../php81_bc/strftime',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'symfony/polyfill-intl-icu' => array(
+            'pretty_version' => 'v1.43.3',
+            'version' => '1.43.3.0',
+            'reference' => 'aad9cd259a9a4d2810e7ba778ed093bbd76a5ab9',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../symfony/polyfill-intl-icu',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'xlrstats/xlrstats-web-v3' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '072807a95b7bb8b6d861b4e249099579b64b3dd9',
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+    ),
+);

@@ -44,7 +44,7 @@ class TinySluggableBehavior extends ModelBehavior {
  * 	- tinySlug: name of the tiny slug field in the table [default: tiny_slug]
  *  - codeset: valid characters for tiny slug [default: 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]
  */
-	public function setup(&$Model, $settings = array()) {
+	public function setup($Model, $settings = array()) {
 		$this->settings[$Model->alias] = array_merge($this->_defaults, $settings);
 		$Model->tinySlug = $this->settings[$Model->alias]['tinySlug'];
 		$this->settings[$Model->alias]['base'] = strlen($this->settings[$Model->alias]['codeset']);
@@ -55,7 +55,7 @@ class TinySluggableBehavior extends ModelBehavior {
  *
  * @param object $Model
  */
-	public function beforeSave(&$Model) {
+	public function beforeSave($Model, $options = array()) {
 		if (empty($Model->data[$Model->alias])) {
 			return;
 		}
@@ -71,7 +71,7 @@ class TinySluggableBehavior extends ModelBehavior {
  *
  * @return string next avalible tiny slug
  */
-	private function __getNextSlug(&$Model) {
+	private function __getNextSlug($Model) {
 		$new = '';
 		$prev = $Model->find('first', array(
 			'contain' => array(),
@@ -109,7 +109,7 @@ class TinySluggableBehavior extends ModelBehavior {
  * @param int $decimal the decimal to convert
  * @return string
  */
-	private function __toShort(&$Model, $decimal) {
+	private function __toShort($Model, $decimal) {
 		$codeSet = $this->settings[$Model->alias]['codeset'];
 		$base = $this->settings[$Model->alias]['base'];
 		$short = '';
@@ -126,7 +126,7 @@ class TinySluggableBehavior extends ModelBehavior {
  * @param string $short
  * @return integer
  */
-	private function __toDecimal(&$Model, $short) {
+	private function __toDecimal($Model, $short) {
 		$codeSet = $this->settings[$Model->alias]['codeset'];
 		$base = $this->settings[$Model->alias]['base'];
 		$decimal = 0;

@@ -56,7 +56,7 @@ class ListBehavior extends ModelBehavior {
  * @param AppModel $model
  * @return boolean True to continue, false to abort the save
  */
-	public function beforeSave($model) {
+	public function beforeSave($model, $options = array()) {
 		extract($this->settings[$model->alias]);
 		if (empty($model->data[$model->alias][$model->primaryKey])) {
 			$this->__addToListBottom($model);
@@ -72,7 +72,7 @@ class ListBehavior extends ModelBehavior {
  * @param AppModel $model
  * @return boolean True to continue, false to abort the delete
  */
-	public function beforeDelete($model) {
+	public function beforeDelete($model, $cascade = true) {
 		$dataStore = $model->data;
 		$model->recursive = 0;
 		$model->read(null,$model->id);

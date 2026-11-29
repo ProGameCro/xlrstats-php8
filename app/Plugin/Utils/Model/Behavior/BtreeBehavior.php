@@ -44,7 +44,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param array $config array of configuration settings.
  * @return void
  */
-	function setup(&$Model, $config = array()) {
+	function setup($Model, $config = array()) {
 		if (!is_array($config)) {
 			$config = array('type' => $config);
 		}
@@ -75,7 +75,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param boolean $created indicates whether the node just saved was created or updated
  * @return boolean true on success, false on failure
  */
-	function afterSave(&$Model, $created) {
+	function afterSave($Model, $created, $options = array()) {
 		extract($this->settings[$Model->alias]);
 		if ($created) {
 			if ((isset($Model->data[$Model->alias][$parent])) && $Model->data[$Model->alias][$parent]) {
@@ -95,7 +95,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param AppModel $Model Model instance
  * @return boolean true to continue, false to abort the delete
  */
-	function beforeDelete(&$Model) {
+	function beforeDelete($Model, $cascade = true) {
 		extract($this->settings[$Model->alias]);
 		list($name, $data) = array($Model->alias, $Model->read());
 		$data = $data[$name];
@@ -127,7 +127,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param AppModel $Model Model instance
  * @return boolean true to continue, false to abort the save
  */
-	function beforeSave(&$Model) {
+	function beforeSave($Model, $options = array()) {
 		extract($this->settings[$Model->alias]);
 
 		if (isset($Model->data[$Model->alias][$Model->primaryKey])) {
@@ -204,7 +204,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param boolean $direct whether to count direct, or all, children
  * @return integer number of child nodes
  */
-	function childcount(&$Model, $id = null, $direct = false) {
+	function childcount($Model, $id = null, $direct = false) {
 		if (is_array($id)) {
 			extract (array_merge(array('id' => null), $id));
 		}
@@ -249,7 +249,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param integer $recursive The number of levels deep to fetch associated records
  * @return array Array of child nodes
  */
-	function children(&$Model, $id = null, $direct = false, $fields = null, $order = null, $limit = null, $page = 1, $recursive = null) {
+	function children($Model, $id = null, $direct = false, $fields = null, $order = null, $limit = null, $page = 1, $recursive = null) {
 		if (is_array($id)) {
 			extract (array_merge(array('id' => null), $id));
 		}
@@ -305,7 +305,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param integer $recursive The number of levels deep to fetch associated records
  * @return array An associative array of records, where the id is the key, and the display field is the value
  */
-	function generatetreelist(&$Model, $conditions = null, $keyPath = null, $valuePath = null, $spacer = '_', $recursive = null) {
+	function generatetreelist($Model, $conditions = null, $keyPath = null, $valuePath = null, $spacer = '_', $recursive = null) {
 		$overrideRecursive = $recursive;
 		extract($this->settings[$Model->alias]);
 		if (!is_null($overrideRecursive)) {
@@ -359,7 +359,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param integer $recursive The number of levels deep to fetch associated records
  * @return array Array of data for the parent node
  */
-	function getparentnode(&$Model, $id = null, $fields = null, $recursive = null) {
+	function getparentnode($Model, $id = null, $fields = null, $recursive = null) {
 		if (is_array($id)) {
 			extract (array_merge(array('id' => null), $id));
 		}
@@ -391,7 +391,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param integer $recursive The number of levels deep to fetch associated records
  * @return array Array of nodes from top most parent to current node
  */
-	function getpath(&$Model, $id = null, $fields = null, $recursive = null) {
+	function getpath($Model, $id = null, $fields = null, $recursive = null) {
 		$cachequeries = $Model->cacheQueries;
 		$Model->cacheQueries = false;
 
@@ -465,7 +465,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param mixed $number how many places to move the node or true to move to last position
  * @return boolean true on success, false on failure
  */
-	function movedown(&$Model, $id = null, $number = 1) {
+	function movedown($Model, $id = null, $number = 1) {
 		if (is_array($id)) {
 			extract (array_merge(array('id' => null), $id));
 		}
@@ -523,7 +523,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param mixed $number how many places to move the node, or true to move to first position
  * @return boolean true on success, false on failure
  */
-	function moveup(&$Model, $id = null, $number = 1) {
+	function moveup($Model, $id = null, $number = 1) {
 		if (is_array($id)) {
 			extract (array_merge(array('id' => null), $id));
 		}
@@ -587,7 +587,7 @@ class BtreeBehavior extends ModelBehavior {
  * delete, or the id of the parent to set as the parent_id
  * @return boolean true on success, false on failure
  */
-	function recover(&$Model, $mode = 'parent', $missingParentAction = null) {
+	function recover($Model, $mode = 'parent', $missingParentAction = null) {
 		$cachequeries = $Model->cacheQueries;
 		$Model->cacheQueries = false;
 
@@ -688,7 +688,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param array $options array of options to use in reordering.
  * @return boolean true on success, false on failure
  */
-	function reorder(&$Model, $options = array()) {
+	function reorder($Model, $options = array()) {
 		$options = array_merge(array('id' => null, 'field' => $Model->displayField, 'order' => 'ASC', 'verify' => true), $options);
 		extract($options);
 		if ($verify && !$this->verify($Model)) {
@@ -723,7 +723,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param boolean $delete whether to delete the node after reparenting children (if any)
  * @return boolean true on success, false on failure
  */
-	function removefromtree(&$Model, $id = null, $delete = false) {
+	function removefromtree($Model, $id = null, $delete = false) {
 		if (is_array($id)) {
 			extract (array_merge(array('id' => null), $id));
 		}
@@ -800,7 +800,7 @@ class BtreeBehavior extends ModelBehavior {
  * @return mixed true if the tree is valid or empty, otherwise an array of (error type [index, node],
  *	[incorrect left/right index,node id], message)
  */
-	function verify(&$Model) {
+	function verify($Model) {
 		extract($this->settings[$Model->alias]);
 		$cachequeries = $Model->cacheQueries;
 		$Model->cacheQueries = false;
@@ -821,7 +821,7 @@ class BtreeBehavior extends ModelBehavior {
 		return true;
 	}
 
-	function __verifyRelations(&$Model) {
+	function __verifyRelations($Model) {
 		extract($this->settings[$Model->alias]);
 		$errors = array();
 
@@ -896,7 +896,7 @@ class BtreeBehavior extends ModelBehavior {
 		return $errors;
 	}
 
-	function __verifySanity(&$Model) {
+	function __verifySanity($Model) {
 		extract($this->settings[$Model->alias]);
 		$errors = array();
 		$node = $Model->find('first', array('conditions' => array($scope, $Model->escapeField($right) . '< ' . $Model->escapeField($left)), 'recursive' => 0));
@@ -906,7 +906,7 @@ class BtreeBehavior extends ModelBehavior {
 		return $errors;
 	}
 
-	function __verifyContinuity(&$Model) {
+	function __verifyContinuity($Model) {
 		extract($this->settings[$Model->alias]);
 		$errors = array();
 		$nodes = $this->children($Model, null, true, array($left, $right));
@@ -942,7 +942,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param mixed $parentId
  * @return boolean true on success, false on failure
  */
-	function _setParent(&$Model, $parentId = null, $created = false) {
+	function _setParent($Model, $parentId = null, $created = false) {
 		extract($this->settings[$Model->alias]);
 		$cachequeries = $Model->cacheQueries;
 		$Model->cacheQueries = false;
@@ -1026,8 +1026,7 @@ class BtreeBehavior extends ModelBehavior {
 						  'order' => "lft ASC",
 						  'recursive' => $recursive));
 
-		reset($edge_pairs);
-		while(list($lft, $rght) = each($edge_pairs)) {
+		foreach ($edge_pairs as $lft => $rght) {
 			if(!$lft || $lft < $part_lft) continue;
 			if(($lft - $part_lft) > $block_size) {
 				break;
@@ -1099,7 +1098,7 @@ class BtreeBehavior extends ModelBehavior {
  * @param array $conditions
  * @param string $field
  */
-	function __sync(&$Model, $shift, $dir = '+', $conditions = array(), $created = false, $field = 'both') {
+	function __sync($Model, $shift, $dir = '+', $conditions = array(), $created = false, $field = 'both') {
 		$ModelRecursive = $Model->recursive;
 		$cachequeries = $Model->cacheQueries;
 		extract($this->settings[$Model->alias]);

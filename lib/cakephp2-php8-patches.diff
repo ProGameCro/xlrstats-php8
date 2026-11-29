@@ -1,0 +1,205 @@
+diff -ru '--exclude=Test' a/lib/Cake/Console/ConsoleInputOption.php b/lib/Cake/Console/ConsoleInputOption.php
+--- a/lib/Cake/Console/ConsoleInputOption.php
++++ b/lib/Cake/Console/ConsoleInputOption.php
+@@ -90,7 +90,7 @@
+ 			$this->_default = $default;
+ 			$this->_choices = $choices;
+ 		}
+-		if (strlen($this->_short) > 1) {
++		if (strlen((string)$this->_short) > 1) {
+ 			throw new ConsoleException(
+ 				__d('cake_console', 'Short option "%s" is invalid, short options must be one letter.', $this->_short)
+ 			);
+diff -ru '--exclude=Test' a/lib/Cake/Console/ConsoleOptionParser.php b/lib/Cake/Console/ConsoleOptionParser.php
+--- a/lib/Cake/Console/ConsoleOptionParser.php
++++ b/lib/Cake/Console/ConsoleOptionParser.php
+@@ -133,6 +133,13 @@
+ 	protected $_command = '';
+ 
+ /**
++ * Tokens being parsed (declared to avoid dynamic property creation on PHP 8.2+)
++ *
++ * @var array
++ */
++	protected $_tokens = array();
++
++/**
+  * Construct an OptionParser so you can define its behavior
+  *
+  * @param string $command The command name this parser is for. The command name is used for generating help.
+diff -ru '--exclude=Test' a/lib/Cake/Controller/Component/RequestHandlerComponent.php b/lib/Cake/Controller/Component/RequestHandlerComponent.php
+--- a/lib/Cake/Controller/Component/RequestHandlerComponent.php
++++ b/lib/Cake/Controller/Component/RequestHandlerComponent.php
+@@ -686,7 +686,7 @@
+ 			$cType = $this->response->getMimeType($type);
+ 		}
+ 		if (is_array($cType)) {
+-			if (isset($cType[$options['index']])) {
++			if ($options['index'] !== null && isset($cType[$options['index']])) {
+ 				$cType = $cType[$options['index']];
+ 			}
+ 
+diff -ru '--exclude=Test' a/lib/Cake/I18n/I18n.php b/lib/Cake/I18n/I18n.php
+--- a/lib/Cake/I18n/I18n.php
++++ b/lib/Cake/I18n/I18n.php
+@@ -257,9 +257,9 @@
+ 			}
+ 		}
+ 
+-		if (!empty($_this->_domains[$domain][$_this->_lang][$_this->category][$singular][$context])) {
+-			if (($trans = $_this->_domains[$domain][$_this->_lang][$_this->category][$singular][$context]) ||
+-				($plurals) && ($trans = $_this->_domains[$domain][$_this->_lang][$_this->category][$plural][$context])
++		if (!empty($_this->_domains[$domain][$_this->_lang][$_this->category][$singular][(string)$context])) {
++			if (($trans = $_this->_domains[$domain][$_this->_lang][$_this->category][$singular][(string)$context]) ||
++				($plurals) && ($trans = $_this->_domains[$domain][$_this->_lang][$_this->category][$plural][(string)$context])
+ 			) {
+ 				if (is_array($trans)) {
+ 					if (isset($trans[$plurals])) {
+@@ -477,8 +477,8 @@
+ 			}
+ 			$this->_domains = Hash::mergeDiff($this->_domains, $merge);
+ 
+-			if (isset($this->_domains[$domain][$this->_lang][$this->category][null])) {
+-				unset($this->_domains[$domain][$this->_lang][$this->category][null]);
++			if (isset($this->_domains[$domain][$this->_lang][$this->category][''])) {
++				unset($this->_domains[$domain][$this->_lang][$this->category]['']);
+ 			}
+ 		}
+ 
+@@ -508,7 +508,7 @@
+ 					$r = unpack("L1len/L1offs", substr($data, $o_msg + $n * 8, 8));
+ 					$msgid = substr($data, $r["offs"], $r["len"]);
+ 					unset($msgid_plural);
+-					$context = null;
++					$context = '';
+ 
+ 					if (strpos($msgid, "\x04") !== false) {
+ 						list($context, $msgid) = explode("\x04", $msgid);
+@@ -554,14 +554,14 @@
+ 		$type = 0;
+ 		$translations = array();
+ 		$translationKey = '';
+-		$translationContext = null;
++		$translationContext = '';
+ 		$plural = 0;
+ 		$header = '';
+ 
+ 		do {
+ 			$line = trim(fgets($file));
+ 			if ($line === '' || $line[0] === '#') {
+-				$translationContext = null;
++				$translationContext = '';
+ 
+ 				continue;
+ 			}
+@@ -610,7 +610,7 @@
+ 				unset($translations[$translationKey][$translationContext]);
+ 				$type = 0;
+ 				$translationKey = '';
+-				$translationContext = null;
++				$translationContext = '';
+ 				$plural = 0;
+ 			}
+ 		} while (!feof($file));
+diff -ru '--exclude=Test' a/lib/Cake/Log/Engine/ConsoleLog.php b/lib/Cake/Log/Engine/ConsoleLog.php
+--- a/lib/Cake/Log/Engine/ConsoleLog.php
++++ b/lib/Cake/Log/Engine/ConsoleLog.php
+@@ -49,7 +49,7 @@
+ 	public function __construct($config = array()) {
+ 		parent::__construct($config);
+ 		if ((DS === '\\' && !(bool)env('ANSICON') && env('ConEmuANSI') !== 'ON') ||
+-			(function_exists('posix_isatty') && !posix_isatty($this->_output))
++			(function_exists('posix_isatty') && (!defined('STDOUT') || !posix_isatty(STDOUT)))
+ 		) {
+ 			$outputAs = ConsoleOutput::PLAIN;
+ 		} else {
+diff -ru '--exclude=Test' a/lib/Cake/Network/CakeResponse.php b/lib/Cake/Network/CakeResponse.php
+--- a/lib/Cake/Network/CakeResponse.php
++++ b/lib/Cake/Network/CakeResponse.php
+@@ -750,7 +750,7 @@
+  * @return mixed string mapped mime type or false if $alias is not mapped
+  */
+ 	public function getMimeType($alias) {
+-		if (isset($this->_mimeTypes[$alias])) {
++		if ($alias !== null && isset($this->_mimeTypes[$alias])) {
+ 			return $this->_mimeTypes[$alias];
+ 		}
+ 		return false;
+@@ -1092,7 +1092,7 @@
+ 	public function compress() {
+ 		$compressionEnabled = ini_get("zlib.output_compression") !== '1' &&
+ 			extension_loaded("zlib") &&
+-			(strpos(env('HTTP_ACCEPT_ENCODING'), 'gzip') !== false);
++			(strpos((string)env('HTTP_ACCEPT_ENCODING'), 'gzip') !== false);
+ 		return $compressionEnabled && ob_start('ob_gzhandler');
+ 	}
+ 
+@@ -1102,7 +1102,7 @@
+  * @return bool
+  */
+ 	public function outputCompressed() {
+-		return strpos(env('HTTP_ACCEPT_ENCODING'), 'gzip') !== false
++		return strpos((string)env('HTTP_ACCEPT_ENCODING'), 'gzip') !== false
+ 			&& (ini_get("zlib.output_compression") === '1' || in_array('ob_gzhandler', ob_list_handlers()));
+ 	}
+ 
+diff -ru '--exclude=Test' a/lib/Cake/Network/Email/CakeEmail.php b/lib/Cake/Network/Email/CakeEmail.php
+--- a/lib/Cake/Network/Email/CakeEmail.php
++++ b/lib/Cake/Network/Email/CakeEmail.php
+@@ -1375,6 +1375,7 @@
+  * @return array Wrapped message
+  */
+ 	protected function _wrap($message, $wrapLength = CakeEmail::LINE_LENGTH_MUST) {
++		$message = (string)$message;
+ 		if (strlen($message) === 0) {
+ 			return array('');
+ 		}
+diff -ru '--exclude=Test' a/lib/Cake/Network/Email/MailTransport.php b/lib/Cake/Network/Email/MailTransport.php
+--- a/lib/Cake/Network/Email/MailTransport.php
++++ b/lib/Cake/Network/Email/MailTransport.php
+@@ -50,7 +50,7 @@
+ 
+ 		$message = implode($eol, $email->message());
+ 
+-		$params = isset($this->_config['additionalParameters']) ? $this->_config['additionalParameters'] : null;
++		$params = isset($this->_config['additionalParameters']) ? (string)$this->_config['additionalParameters'] : '';
+ 		$this->_mail($to, $subject, $message, $headers, $params);
+ 
+ 		$headers .= $eol . 'Subject: ' . $subject;
+diff -ru '--exclude=Test' a/lib/Cake/Utility/Debugger.php b/lib/Cake/Utility/Debugger.php
+--- a/lib/Cake/Utility/Debugger.php
++++ b/lib/Cake/Utility/Debugger.php
+@@ -592,7 +592,9 @@
+ 				foreach ($filters as $filter => $visibility) {
+ 					$reflectionProperties = $ref->getProperties($filter);
+ 					foreach ($reflectionProperties as $reflectionProperty) {
+-						$reflectionProperty->setAccessible(true);
++						if (PHP_VERSION_ID < 80100) {
++							$reflectionProperty->setAccessible(true);
++						}
+ 
+ 						if (!$reflectionProperty->isInitialized($var)) {
+ 							continue;
+diff -ru '--exclude=Test' a/lib/Cake/Utility/Security.php b/lib/Cake/Utility/Security.php
+--- a/lib/Cake/Utility/Security.php
++++ b/lib/Cake/Utility/Security.php
+@@ -109,7 +109,7 @@
+ 		if (empty($type)) {
+ 			$type = static::$hashType;
+ 		}
+-		$type = strtolower($type);
++		$type = strtolower((string)$type);
+ 
+ 		if ($type === 'blowfish') {
+ 			return static::_crypt($string, $salt);
+diff -ru '--exclude=Test' a/lib/Cake/View/Helper.php b/lib/Cake/View/Helper.php
+--- a/lib/Cake/View/Helper.php
++++ b/lib/Cake/View/Helper.php
+@@ -605,6 +605,7 @@
+ 		$this->_association = null;
+ 
+ 		$isHabtm = (
++			$this->_modelScope !== null &&
+ 			isset($this->fieldset[$this->_modelScope]['fields'][$parts[0]]['type']) &&
+ 			$this->fieldset[$this->_modelScope]['fields'][$parts[0]]['type'] === 'multiple'
+ 		);

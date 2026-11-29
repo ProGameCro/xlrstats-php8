@@ -142,7 +142,7 @@ class PlayerStatsController extends AppController {
  * @param $playerID
  * @return bool
  */
-	public function checkBookmark($playerID) {
+	public function checkBookmark($playerID = null) {
 		// Return false if not logged in
 		if (empty($this->user['AppUser']['id'])) {
 			return false;
@@ -170,7 +170,10 @@ class PlayerStatsController extends AppController {
  * @param $playerID Player ID
  * @return mixed
  */
-	public function getPlayerLeagueRanking($league, $playerID, $currentTime = null) {
+	public function getPlayerLeagueRanking($league = null, $playerID = null, $currentTime = null) {
+		if ($league === null || $playerID === null) {
+			throw new NotFoundException();
+		}
 		if ($currentTime == null) {
 			$currentTime = gmdate('U');
 		}

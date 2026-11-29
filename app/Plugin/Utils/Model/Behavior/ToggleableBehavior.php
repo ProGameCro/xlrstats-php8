@@ -45,7 +45,7 @@ class ToggleableBehavior extends ModelBehavior {
 		$this->settings[$Model->alias] = $settings;
 
 		if (empty($this->settings[$Model->alias]['fields'])) {
-			throw InvalidArgumentException(__d('utils', 'You need to define at least one field to be toggleable.'), E_USER_ERROR);
+			throw new InvalidArgumentException(__d('utils', 'You need to define at least one field to be toggleable.'));
 		}
 	}
 
@@ -66,11 +66,11 @@ class ToggleableBehavior extends ModelBehavior {
 		}
 
 		if (!isset($fields[$field])) {
-			throw new InvalidArgumentException(sprintf(__d('utils', 'The field %s is not in the list of toggleable fields.'), $field), E_USER_ERROR);
+			throw new InvalidArgumentException(sprintf(__d('utils', 'The field %s is not in the list of toggleable fields.'), $field));
 		}
 
 		if (count($fields[$field]) != 2) {
-			throw new InvalidArgumentException(sprintf(__d('utils', 'The field %s does not have two toggleable states defined.'), $field), E_USER_ERROR);
+			throw new InvalidArgumentException(sprintf(__d('utils', 'The field %s does not have two toggleable states defined.'), $field));
 		}
 
 		if (!empty($id)) {

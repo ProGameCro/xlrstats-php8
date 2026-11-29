@@ -126,6 +126,9 @@ class MapStatsController extends AppController {
 	public function view($mapID = null) {
 		$this->MapStat->id = $mapID;
 		$mapData = $this->MapStat->read();
+		if (empty($mapData)) {
+			throw new NotFoundException(__('Invalid map'));
+		}
 
 		$this->PlayerMap->Behaviors->attach('Containable');
 		$this->PlayerMap->contain(array('PlayerStat', 'PlayerStat.Player'));

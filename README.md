@@ -15,8 +15,8 @@ No pull requests will be accepted.
 
 * B3 version 1.10.0 or newer with xlrstats plugin enabled (will still work with older B3 versions although some features will be missing)
 * Hosting environment with __mod_rewrite__ enabled
-* PHP version 5.3.0 or newer
-* MySQL database to store the configuration for the website
+* PHP version 8.1 or newer (tested on PHP 8.3, 8.4 and 8.5) with the `pdo_mysql` and `mbstring` extensions — see [PHP8.md](PHP8.md)
+* MySQL (5.5 – 8.x) or MariaDB database to store the configuration for the website
 
 ## installation
 
