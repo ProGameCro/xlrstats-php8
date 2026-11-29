@@ -1,71 +1,73 @@
-# XLRstats v3 za PHP 8
+# XLRstats v3 for PHP 8
 
-Web stranica sa statistikom igrača za game servere koje nadzire **B3 (Big Brother Bot)**.
-Ovo je verzija originalnog [XLRstats web v3](https://github.com/XLRstats/xlrstats-web-v3) (League Edition)
-prebačena na **PHP 8.1 – 8.5**, s popravljenim sigurnosnim rupama originala.
+Player statistics website for game servers monitored by **B3 (Big Brother Bot)**.
+This is the original [XLRstats web v3](https://github.com/XLRstats/xlrstats-web-v3) (League Edition)
+ported to **PHP 8.1 – 8.5**, with the security problems of the original fixed.
 
-Original se više ne održava i radi samo na PHP 5/7. Detalji o promjenama su u [PHP8.md](PHP8.md).
+The original is no longer maintained and only runs on PHP 5/7. See [PHP8.md](PHP8.md) for what changed.
 
 ---
 
-## Što radi
+## Features
 
-- **Rang lista i lige**: igrači su raspoređeni u lige prema skillu, s rangovima, levelima i nagradama.
-- **Profil igrača**: kill/death omjer, skill, nizovi, oružja, mape, pogoci po dijelovima tijela,
-  protivnici, usporedba s drugim igračem, tjedna/mjesečna povijest, aktivnost, kazne, aliasi, achievementi.
-- **Statistika servera**: oružja, mape, kazne (uključujući "Wall of Shame") i nagrade.
-- **Status servera uživo**: tko je trenutno na serveru, trenutna mapa i karta svijeta s igračima.
-- **Korisnički računi**: igrači se registriraju i "prisvoje" svog igrača (kod u igri), pa im profil
-  dobiva clan tag i linkove na Steam/Twitter i slično.
-- **Admin dashboard**: više game servera i grupa servera, opcije po serveru, korisnici i ovlasti,
-  čišćenje cachea.
+- **Rankings and leagues**: players are placed in leagues by skill, with ranks, levels and awards.
+- **Player profiles**: kill/death ratio, skill, streaks, weapons, maps, hit zones, opponents,
+  head-to-head comparison, weekly/monthly history, activity, penalties, aliases and achievements.
+- **Server statistics**: weapons, maps, penalties (including a "Wall of Shame") and awards.
+- **Live server status**: who is playing right now, the current map and a world map of the players.
+- **User accounts**: players can register and claim their in-game player (with a code they set
+  in game). Their profile then shows a clan tag and links to Steam, Twitter and similar sites.
+- **Admin dashboard**: multiple game servers and server groups, per-server options, users and
+  permissions, cache clearing.
 
-Podržane igre: Battlefield 3, Battlefield 4, Battlefield Bad Company 2, Call of Duty 1, 2, 4, 5 (World at War),
-6 (MW2), 7 (Black Ops), United Offensive, Urban Terror 4.1 i 4.2, Medal of Honor, Medal of Honor: Warfighter,
-Smokin Guns, Soldier of Fortune 2 i World of Padman.
+Supported games: Battlefield 3, Battlefield 4, Battlefield Bad Company 2, Call of Duty 1, 2, 4,
+5 (World at War), 6 (MW2), 7 (Black Ops), United Offensive, Urban Terror 4.1 and 4.2,
+Medal of Honor, Medal of Honor: Warfighter, Smokin Guns, Soldier of Fortune 2 and World of Padman.
 
-## Kako radi
+## How it works
 
 ```
- Game server ──log──> B3 bot + xlrstats plugin ──piše──> B3 baza (MySQL)
-                                                                │ čita
+ Game server ──log──> B3 bot + xlrstats plugin ──writes──> B3 database (MySQL)
+                                                                │ reads
                                                                 ▼
-                     posjetitelj <──── web server (PHP) ── XLRstats
-                                                                │ čita/piše
+                      visitor <──── web server (PHP) ── XLRstats
+                                                                │ reads/writes
                                                                 ▼
-                                                     XLRstats baza (MySQL):
-                                                     korisnici, serveri, opcije
+                                                     XLRstats database (MySQL):
+                                                     users, servers, options
 ```
 
-1. **B3** prati log game servera. Njegov **xlrstats plugin** računa ubojstva, smrti, skill, oružja,
-   mape i ostalo te sve sprema u **B3 bazu** (tablice `xlr_*`, `clients`, `penalties`, `aliases`...).
-2. **XLRstats** (ova stranica) samo **čita** B3 bazu i prikazuje statistiku. Ne treba biti na istom
-   računalu kao game server ni B3, dovoljno je da se može spojiti na B3 bazu.
-3. XLRstats ima i **svoju malu bazu** za postavke stranice: admin korisnike, popis game servera
-   s podacima za spajanje na njihove B3 baze, opcije i registrirane korisnike.
-4. Jedna XLRstats instalacija može prikazivati **više game servera**. Svaki ima svoju B3 bazu,
-   a stranice su pod `/1/...`, `/2/...` i tako dalje.
-5. Za **status uživo** (tko je trenutno online) B3 treba imati uključen **status plugin**. On podatke
-   upisuje u tablice `current_svars`/`current_clients` u B3 bazi ili u datoteku `status.xml`.
+1. **B3** follows the game server log. Its **xlrstats plugin** counts kills, deaths, skill,
+   weapons, maps and more, and stores everything in the **B3 database** (`xlr_*`, `clients`,
+   `penalties`, `aliases` and other tables).
+2. **XLRstats** (this website) only **reads** the B3 database and shows the statistics. It does not
+   have to run on the same machine as the game server or B3. It only needs to connect to the
+   B3 database.
+3. XLRstats has a **small database of its own** for the website settings: admin users, the list of
+   game servers with the connection details of their B3 databases, options and registered users.
+4. One XLRstats install can show **several game servers**. Each one has its own B3 database, and
+   its pages are under `/1/...`, `/2/...` and so on.
+5. For the **live status** (who is online), B3 needs its **status plugin** enabled. It writes the
+   data to the `current_svars`/`current_clients` tables in the B3 database or to a `status.xml` file.
 
-## Što server mora imati
+## Server requirements
 
 ### Web server
 
-| | Minimum | Napomena |
+| | Minimum | Notes |
 |---|---|---|
-| **PHP** | **8.1** ili noviji | testirano na 8.3, 8.4 i 8.5 |
-| PHP ekstenzije | `pdo_mysql`, `mbstring`, `json`, `openssl` | obavezno |
-| | `curl` **ili** `allow_url_fopen = On` | za RSS i `status.xml` preko HTTP-a |
-| | `intl` | preporučeno, nije obavezno |
-| | `apcu` | nije obavezno; ako postoji, koristi se za cache |
-| **Web server** | Apache 2.4 s `mod_rewrite` **ili** nginx | vidi konfiguraciju niže |
-| **Baza** | MySQL 5.7 / 8.x ili MariaDB 10.x | radi i MySQL 5.5 |
-| **E-mail** | ispravan PHP `mail()` (sendmail/postfix) | bez toga registracija ne radi, jer se šalje e-mail za potvrdu računa |
-| Prostor | oko 50 MB | |
-| `memory_limit` | 512M | postavlja se sam u `app/webroot/index.php` |
+| **PHP** | **8.1** or newer | tested on 8.3, 8.4 and 8.5 |
+| PHP extensions | `pdo_mysql`, `mbstring`, `json`, `openssl` | required |
+| | `curl` **or** `allow_url_fopen = On` | for the RSS feed and `status.xml` over HTTP |
+| | `intl` | recommended, not required |
+| | `apcu` | optional; used for caching when available |
+| **Web server** | Apache 2.4 with `mod_rewrite` **or** nginx | see the configuration below |
+| **Database** | MySQL 5.7 / 8.x or MariaDB 10.x | MySQL 5.5 also works |
+| **E-mail** | a working PHP `mail()` (sendmail/postfix) | without it registration does not work, because an account confirmation e-mail is sent |
+| Disk space | about 50 MB | |
+| `memory_limit` | 512M | set automatically in `app/webroot/index.php` |
 
-Na Debianu/Ubuntuu je to otprilike ovo (verziju PHP-a prilagodite):
+On Debian/Ubuntu this is roughly (adjust the PHP version):
 
 ```bash
 apt install apache2 php8.3 libapache2-mod-php8.3 php8.3-mysql php8.3-mbstring \
@@ -73,51 +75,51 @@ apt install apache2 php8.3 libapache2-mod-php8.3 php8.3-mysql php8.3-mbstring \
 a2enmod rewrite
 ```
 
-Composer **ne treba**: sve potrebne biblioteke su već u repou (`lib/`, `vendors/`).
+Composer is **not needed**: all required libraries are included in the repository (`lib/`, `vendors/`).
 
-### Game server strana
+### Game server side
 
-- **B3** verzija **1.10.0** ili novija (radi i sa starijom, ali neke stvari tada fale),
-  s uključenim **xlrstats** pluginom. Za status uživo uključite i **status** plugin.
-- B3 mora spremati podatke u **MySQL** bazu na koju se web server može spojiti.
-  Ako je baza na drugom računalu, MySQL korisnik mora smjeti spajanje s adrese web servera.
-  XLRstatsu je za B3 bazu dovoljno pravo čitanja (`SELECT`).
+- **B3** version **1.10.0** or newer (older versions work too, but some features are missing),
+  with the **xlrstats** plugin enabled. Enable the **status** plugin as well for the live status.
+- B3 must store its data in a **MySQL** database that the web server can connect to. If the
+  database is on another machine, the MySQL user must be allowed to connect from the web
+  server's address. XLRstats only needs read access (`SELECT`) to the B3 database.
 
-## Instalacija
+## Installation
 
-1. **Napravite praznu MySQL bazu** i korisnika za XLRstats (to nije B3 baza):
+1. **Create an empty MySQL database** and a user for XLRstats (this is not the B3 database):
 
    ```sql
    CREATE DATABASE xlrstats CHARACTER SET utf8;
-   CREATE USER 'xlrstats'@'localhost' IDENTIFIED BY 'jaka-lozinka';
+   CREATE USER 'xlrstats'@'localhost' IDENTIFIED BY 'a-strong-password';
    GRANT ALL ON xlrstats.* TO 'xlrstats'@'localhost';
    ```
 
-2. **Kopirajte datoteke** na web server, u korijen domene ili u podmapu.
+2. **Copy the files** to the web server, into the root of the domain or into a subfolder.
 
-3. **Dajte web serveru pravo pisanja** u `app/tmp` (sa svim podmapama) i u `app/Config`:
+3. **Make `app/tmp` (with all subfolders) and `app/Config` writable** by the web server:
 
    ```bash
    chown -R www-data:www-data app/tmp app/Config
    ```
 
-4. **Podesite web server** (vidi niže).
+4. **Configure the web server** (see below).
 
-5. **Otvorite stranicu u pregledniku** i pokrenut će se installer. Ima 6 koraka:
-   licenca, provjera servera, baza, admin račun, prvi game server (podaci za spajanje na njegovu
-   B3 bazu) i kraj.
+5. **Open the site in a browser** to start the installer. It has 6 steps: license, server test,
+   database, admin account, first game server (connection details of its B3 database) and finish.
 
-   > Installer je otvoren svakome dok instalacija ne završi, zato ga dovršite odmah nakon uploada.
+   > The installer is open to anyone until the installation is finished, so complete it right
+   > after uploading the files.
 
-6. Nakon instalacije prijavite se i otvorite **Dashboard** (izbornik pod vašim imenom).
-   Tamo dodajete servere, mijenjate opcije i upravljate korisnicima.
+6. After installing, log in and open the **Dashboard** (in the menu under your name). From there
+   you add servers, change options and manage users.
 
-Postupak bez installera opisan je u [INSTALL.md](INSTALL.md).
+The manual installation without the installer is described in [INSTALL.md](INSTALL.md).
 
 ### Apache
 
-Uz `mod_rewrite` sve radi s priloženim `.htaccess` datotekama. Za mapu stranice mora biti uključen
-`AllowOverride All`:
+With `mod_rewrite` everything works with the included `.htaccess` files. `AllowOverride All` must be
+enabled for the site folder:
 
 ```apache
 <VirtualHost *:80>
@@ -131,8 +133,8 @@ Uz `mod_rewrite` sve radi s priloženim `.htaccess` datotekama. Za mapu stranice
 </VirtualHost>
 ```
 
-Najsigurnije je, kao u primjeru, staviti `DocumentRoot` na **`app/webroot`**. Tada konfiguracija,
-logovi i kod uopće nisu dostupni preko weba.
+It is safest to point the `DocumentRoot` at **`app/webroot`**, as in this example. The
+configuration, logs and code are then not reachable from the web at all.
 
 ### nginx
 
@@ -156,63 +158,61 @@ server {
 
 ### HTTPS
 
-Preporučeno, npr. s Let's Encrypt (`certbot`). Kad stranica radi na HTTPS-u, kolačići se automatski
-šalju samo preko HTTPS-a.
+Recommended, for example with Let's Encrypt (`certbot`). When the site runs on HTTPS, cookies are
+automatically sent over HTTPS only.
 
-### Povezivanje B3 plugina sa stranicom
+### Connecting the B3 plugin to the website
 
-U `b3/extplugins/conf/plugin_xlrstats.ini` postavite:
+In `b3/extplugins/conf/plugin_xlrstats.ini` set:
 
 ```ini
 webfrontversion: 3
 webfronturl: https://stats.example.com
-# broj servera u XLRstatsu, npr. za https://stats.example.com/1 je to 1
+# the server number in XLRstats, for https://stats.example.com/1 this is 1
 servernumber: 1
 ```
 
-Tako B3 komande u igri (npr. `!xlrtopstats`) daju iste rezultate kao stranica.
+B3 commands in game (such as `!xlrtopstats`) then give the same results as the website.
 
-## Nadogradnja stare instalacije (PHP 5/7)
+## Upgrading an old install (PHP 5/7)
 
-1. Napravite backup datoteka `app/Config/database.php`, `email.php`, `security.php` i `install`
-   te obje baze.
-2. Prebacite nove datoteke, pa vratite te 4 datoteke na mjesto.
-3. U `app/Config/database.php` dodajte `#[\AllowDynamicProperties]` iznad `class DATABASE_CONFIG {`
-   i ovu liniju u `$default` niz:
+1. Back up `app/Config/database.php`, `email.php`, `security.php` and `install`, and both databases.
+2. Replace the files with this version, then put those 4 files back.
+3. In `app/Config/database.php`, add `#[\AllowDynamicProperties]` on the line above
+   `class DATABASE_CONFIG {` and add this line to the `$default` array:
    ```php
    'settings' => array('sql_mode' => "'NO_ENGINE_SUBSTITUTION'"),
    ```
-4. U `app/Config/security.php` dodajte pravu adresu stranice (o njoj ovise linkovi u e-mailovima):
+4. In `app/Config/security.php`, add the real address of the site (links in e-mails depend on it):
    ```php
    Configure::write('App.fullBaseUrl', 'https://stats.example.com');
    ```
-5. Obrišite datoteke (ne mape) u `app/tmp/cache/*/`.
+5. Delete the files (not the folders) in `app/tmp/cache/*/`.
 
-Stare lozinke korisnika i dalje rade. Pri prvoj prijavi automatski se prebacuju na sigurniji
-hash (bcrypt).
+Existing user passwords keep working. They are switched to a stronger hash (bcrypt) automatically
+on the next login.
 
-## Rješavanje problema
+## Troubleshooting
 
-- **"Cannot continue" u installeru**: `app/Config` ili `app/tmp` nisu zapisivi za web server.
-- **404 na svakoj stranici osim početne**: `mod_rewrite` nije uključen ili nije postavljen
-  `AllowOverride All`. Kod nginxa provjerite `try_files`.
-- **Prazna statistika**: provjerite podatke za B3 bazu u Dashboard → Servers i da B3 xlrstats
-  plugin stvarno upisuje podatke (tablica `xlr_playerstats`).
-- **Ne stiže e-mail za potvrdu registracije**: PHP `mail()` ne radi na serveru. Instalirajte
-  sendmail/postfix ili podesite SMTP u `app/Config/email.php`.
-- **Detalji greške**: `app/tmp/logs/error.log`. Za privremeno debugiranje stavite
-  `Configure::write('debug', 1);` u `app/Config/core.php`, ali **nikad** to ne ostavljajte
-  na javnoj stranici.
+- **"Cannot continue" in the installer**: `app/Config` or `app/tmp` is not writable by the web server.
+- **404 on every page except the home page**: `mod_rewrite` is not enabled or `AllowOverride All`
+  is not set. With nginx, check the `try_files` line.
+- **No statistics**: check the B3 database details in Dashboard → Servers, and check that the B3
+  xlrstats plugin actually writes data (the `xlr_playerstats` table).
+- **The registration confirmation e-mail does not arrive**: PHP `mail()` does not work on the server.
+  Install sendmail/postfix or configure SMTP in `app/Config/email.php`.
+- **Error details**: `app/tmp/logs/error.log`. For temporary debugging set
+  `Configure::write('debug', 1);` in `app/Config/core.php`, but **never** leave it on for a public site.
 
-## Sigurnost
+## Security
 
-Original je bio označen kao "contains security risks". U ovoj verziji popravljeni su SQL injection,
-XSS, CSRF, javni debug ispis, slabo hashiranje lozinki i greške u kontroli pristupa. Popis je u
-[PHP8.md](PHP8.md#security-fixes). Kod je star (CakePHP 2), pa ga prije javnog korištenja ipak
-pregledajte i sami.
+The original was marked as "contains security risks". This version fixes SQL injection, XSS, CSRF,
+public debug output, weak password hashing and access control problems. The full list is in
+[PHP8.md](PHP8.md#security-fixes). The code is old (CakePHP 2), so review it yourself before using
+it on a public site.
 
-## Licenca
+## License
 
 XLRstats: [CC BY-NC-SA 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/)
-(Mark Weirath, Özgür Uysal), besplatno za nekomercijalnu upotrebu.
+(Mark Weirath, Özgür Uysal), free for non-commercial use.
 CakePHP 2 (fork [kamilwylegala/cakephp2-php8](https://github.com/kamilwylegala/cakephp2-php8)): MIT.
