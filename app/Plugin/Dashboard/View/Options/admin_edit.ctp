@@ -13,4 +13,4 @@
  * @version       0.1
  */
 
-echo $value;
+echo isset($value) ? h($value) : '';
