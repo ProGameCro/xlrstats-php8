@@ -4,6 +4,11 @@ Here is our beta code for the **XLRstats v3 - League Edition**
 
 ***The package contains security risks and should NOT be used in a public/production environment!***
 
+> **This fork** runs on PHP 8.1 – 8.5 and fixes the known security problems of the original
+> (SQL injection, XSS, CSRF, debug output, weak password hashing, access control).
+> See [PHP8.md](PHP8.md) for what changed and how to upgrade an existing install.
+> Review it yourself before running it on a public server.
+
 ```
 This project is NO LONGER actively maintained! It is provided 'as is' in its current state!
 No pull requests will be accepted.

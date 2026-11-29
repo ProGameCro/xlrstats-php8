@@ -115,5 +115,49 @@ The B3 database connections that XLRstats opens per game server get the same
 Not tested: sending e-mail through a real mail server, reading `status.xml`
 over HTTP, and the RSS feed page (it loads an external feed).
 
+## Security fixes
+
+The original package was marked as "contains security risks". The following was fixed
+(and tested with a browser crawl on PHP 8.3, 8.4 and 8.5):
+
+* **SQL injection** (unauthenticated): every public controller method is an action in
+  CakePHP 2, so helpers like `getPlayerLeagueRanking()` / `getTopWeapons()` were reachable
+  by URL with their arguments going into SQL. Helper methods are now blocked for direct
+  requests (`$_internalActions`, `AppController::_denyInternalActions()`), and their
+  parameters are whitelisted / cast. DataTables search values are bound.
+* **XSS**: player names, aliases, penalty reasons/data, map/weapon names, server names
+  (also `sv_hostname` from the game server), user names, profile fields, flash messages,
+  the search term, page titles, chart labels in `<script>` blocks and the RSS feed are
+  escaped. DataTables JSON cells are escaped before they reach the browser.
+* **Debug output**: the dashboard controllers forced `debug = 2` (DebugKit toolbar and SQL
+  log for everyone, also on the login page). `debug` now defaults to `0`. Debug actions
+  that dumped records (`opponents/index`, `opponents/detail`) and `webroot/test.php` were
+  removed.
+* **CSRF**: Security component (form tokens) for the dashboard and "My Soldiers"; session
+  cookie is `HttpOnly` and `SameSite=Lax`.
+* **Access control**: admins could promote users (or themselves) above their own level on
+  save; anyone could edit/delete other users' "My Soldiers" and claim players without the
+  in-game token. Unused Users plugin actions (`index`, `view`, `search`, `dashboard`) are
+  blocked.
+* **Passwords and tokens**: bcrypt (`password_hash`) instead of salted SHA1, old hashes are
+  upgraded on the next login. Reset / verification tokens and install secrets use a CSPRNG;
+  empty tokens are rejected. Failed logins are throttled (5 per 15 minutes per IP / e-mail).
+  The "remember me" cookie is AES encrypted and removed on logout.
+* **Other**: open redirect via `return_to`; e-mail links no longer depend on the `Host`
+  header (`App.fullBaseUrl`, see below); security headers (`X-Frame-Options`,
+  `X-Content-Type-Options`, `Referrer-Policy`); the phone-home license request (license key,
+  site url and install path over plain http) was removed; Bootstrap 3.4.1 and
+  jQuery 3.7.1 (+ jquery-migrate) instead of versions with known XSS issues.
+
+**Existing installs** should add this line to `app/Config/security.php` (with the real
+address of the site), new installs get it from the installer:
+
+```php
+Configure::write('App.fullBaseUrl', 'https://stats.example.com');
+```
+
+Not covered: there is no rate limiting besides the login throttle, and the installer is
+open to anyone until the installation is finished (finish it right after uploading).
+
 The upstream warning still applies: *this package contains security risks and
 should not be used in a public/production environment* without your own review.
