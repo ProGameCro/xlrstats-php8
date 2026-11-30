@@ -65,6 +65,33 @@ class MailSettings {
 	);
 
 /**
+ * Name of the site for e-mails: the text logo (App.logoText), else the host of the site address.
+ *
+ * @return string
+ */
+	public static function siteName() {
+		$name = trim((string)Configure::read('App.logoText'));
+		if ($name !== '') {
+			return $name;
+		}
+		$host = parse_url(static::siteUrl(), PHP_URL_HOST);
+		return $host ? preg_replace('/^www\./i', '', $host) : 'XLRstats';
+	}
+
+/**
+ * Address of the site for links in e-mails.
+ *
+ * @return string
+ */
+	public static function siteUrl() {
+		$url = (string)Configure::read('App.mailBaseUrl');
+		if ($url === '') {
+			$url = Router::fullBaseUrl();
+		}
+		return rtrim($url, '/');
+	}
+
+/**
  * @return string
  */
 	public static function file() {

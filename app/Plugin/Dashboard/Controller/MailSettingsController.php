@@ -104,8 +104,11 @@ class MailSettingsController extends DashboardAppController {
 			$Email = new CakeEmail(MailSettings::emailConfig($settings));
 			$Email->from($sender)
 				->to($to)
-				->subject(__('XLRstats test mail'))
-				->send(__("This is a test mail from your XLRstats site.\n\nIf you can read this, account verification and password reset e-mails work.\n\nProvider: %s", MailSettings::$providers[$settings['provider']]['name']));
+				->subject(__('Test mail') . ' - ' . MailSettings::siteName())
+				->template('test_mail', 'default')
+				->emailFormat('both')
+				->viewVars(array('provider' => MailSettings::$providers[$settings['provider']]['name']))
+				->send();
 		} catch (Exception $e) {
 			CakeLog::write('error', 'Test mail to ' . $to . ' failed: ' . $e->getMessage());
 			return array('ok' => false, 'message' => __('Sending failed: %s', $e->getMessage()));

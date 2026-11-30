@@ -1,14 +1,8 @@
 <?php
 /**
- * Copyright 2010 - 2012, Cake Development Corporation (http://cakedc.com)
- *
- * Licensed under The MIT License
- * Redistributions of files must retain the above copyright notice.
- *
- * @copyright Copyright 2010 - 2012, Cake Development Corporation (http://cakedc.com)
- * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+ * Password reset e-mail (plain text part)
  */
-
-echo __d('users', 'A request to reset your password was sent. To change your password click the link below.');
-echo "\n";
-echo Router::url(array('admin' => false, 'plugin' => 'users', 'controller' => 'users', 'action' => 'reset_password', $token), true);
+echo __('Hi,') . "\n\n";
+echo __('somebody (hopefully you) asked to reset the password of your account. Open this link to choose a new one:') . "\n\n";
+echo Router::url(array('admin' => false, 'plugin' => 'users', 'controller' => 'users', 'action' => 'reset_password', $token), true) . "\n\n";
+echo __('Did not ask for this? Then ignore this e-mail, your password stays the same.') . "\n";

@@ -589,9 +589,10 @@ class UsersController extends UsersAppController {
  * @return boolean Success
  */
 	protected function _sendVerificationEmail($userData, $options = array()) {
+		App::uses('MailSettings', 'Lib');
 		$defaults = array(
 			'from' => Configure::read('App.defaultEmail'),
-			'subject' => __d('users', 'Account verification'),
+			'subject' => __('Confirm your account') . ' - ' . MailSettings::siteName(),
 			'template' => 'Users.account_verification',
 			'layout' => 'default');
 
@@ -603,6 +604,7 @@ class UsersController extends UsersAppController {
 				->from($options['from'])
 				->subject($options['subject'])
 				->template($options['template'], $options['layout'])
+				->emailFormat('both')
 				->viewVars(array(
 				'model' => $this->modelClass,
 					'user' => $userData))
@@ -624,9 +626,10 @@ class UsersController extends UsersAppController {
  * @return void
  */
 	protected function _sendPasswordReset($admin = null, $options = array()) {
+		App::uses('MailSettings', 'Lib');
 		$defaults = array(
 			'from' => Configure::read('App.defaultEmail'),
-			'subject' => __d('users', 'Password Reset'),
+			'subject' => __('Reset your password') . ' - ' . MailSettings::siteName(),
 			'template' => 'Users.password_reset_request',
 			'layout' => 'default');
 
@@ -643,6 +646,7 @@ class UsersController extends UsersAppController {
 						->from($options['from'])
 						->subject($options['subject'])
 						->template($options['template'], $options['layout'])
+						->emailFormat('both')
 						->viewVars(array(
 						'model' => $this->modelClass,
 						'user' => $this->User->data,

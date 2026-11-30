@@ -1,16 +1,8 @@
 <?php
 /**
- * Copyright 2010 - 2012, Cake Development Corporation (http://cakedc.com)
- *
- * Licensed under The MIT License
- * Redistributions of files must retain the above copyright notice.
- *
- * @copyright Copyright 2010 - 2012, Cake Development Corporation (http://cakedc.com)
- * @license MIT License (http://www.opensource.org/licenses/mit-license.php)
+ * Account verification e-mail (plain text part)
  */
-
-echo __d('users', 'Hello %s,', $user[$model]['username']);
-echo "\n";
-echo __d('users', 'to validate your account, you must visit the URL below within 24 hours');
-echo "\n";
-echo Router::url(array('admin' => false, 'plugin' => 'users', 'controller' => 'users', 'action' => 'verify', 'email', $user[$model]['email_token']), true);
+echo __('Hi %s,', $user[$model]['username']) . "\n\n";
+echo __('thanks for registering! Confirm your e-mail address to activate your account:') . "\n\n";
+echo Router::url(array('admin' => false, 'plugin' => 'users', 'controller' => 'users', 'action' => 'verify', 'email', $user[$model]['email_token']), true) . "\n\n";
+echo __('The link is valid for 24 hours.') . "\n";
