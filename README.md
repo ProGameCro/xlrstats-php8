@@ -262,7 +262,7 @@ Files that a theme does not have are taken from the default theme.
 
 ## Upgrading an old install (PHP 5/7)
 
-1. Back up `app/Config/database.php`, `email.php`, `security.php`, `mail_settings.php` (if it exists) and `install`, and both databases.
+1. Back up `app/Config/database.php`, `email.php`, `security.php`, `mail_settings.php` and `antibot_settings.php` (if they exist) and `install`, and both databases.
 2. Replace the files with this version, then put those 4 files back.
 3. In `app/Config/database.php`, add `#[\AllowDynamicProperties]` on the line above
    `class DATABASE_CONFIG {` and add this line to the `$default` array:
@@ -298,6 +298,15 @@ on the next login.
   `app/Config/security.php` with `Configure::write('App.defaultEmail', 'stats@example.com');`.
 - **Error details**: `app/tmp/logs/error.log`. For temporary debugging set
   `Configure::write('debug', 1);` in `app/Config/core.php`, but **never** leave it on for a public site.
+
+## Anti-bot (Cloudflare Turnstile)
+
+**Dashboard → Anti-bot** (Super Admin) adds a Cloudflare Turnstile check to the registration and
+password reset forms, and optionally to the login. Turnstile is free; your domain does not need
+to use Cloudflare. Create a widget on dash.cloudflare.com → Turnstile (hostname = your site,
+mode Managed), paste the site key and the secret key, tick the forms and switch it on. The secret
+key is stored encrypted in `app/Config/antibot_settings.php`. Locked out (for example a wrong site
+key with the login protected)? Delete that file on the server.
 
 ## Security
 

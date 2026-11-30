@@ -65,6 +65,10 @@
 						<?php echo $this->Html->link(__('Mail'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'mail_settings', 'action' => 'admin_index')); ?>
 					</li>
 
+					<li class="<?php echo $this->name == 'AntibotSettings' ? 'active' : ''; ?>">
+						<?php echo $this->Html->link(__('Anti-bot'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'antibot_settings', 'action' => 'admin_index')); ?>
+					</li>
+
 					<?php endif ?>
 
 					<li class="<?php echo $this->name == 'Visit Site' ? 'active' : ''; ?>">
@@ -109,6 +113,10 @@
 
 							<li class="<?php echo $this->name == 'MailSettings' ? 'active' : ''; ?>">
 								<?php echo $this->Html->link(__('Mail'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'mail_settings', 'action' => 'admin_index')); ?>
+							</li>
+
+							<li class="<?php echo $this->name == 'AntibotSettings' ? 'active' : ''; ?>">
+								<?php echo $this->Html->link(__('Anti-bot'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'antibot_settings', 'action' => 'admin_index')); ?>
 							</li>
 
 							<?php endif ?>

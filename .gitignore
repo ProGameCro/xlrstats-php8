@@ -8,6 +8,7 @@ app/tmp/**
 /app/[Cc]onfig/security.php
 /app/[Cc]onfig/install
 /app/[Cc]onfig/mail_settings.php
+/app/[Cc]onfig/antibot_settings.php
 
 !empty
 

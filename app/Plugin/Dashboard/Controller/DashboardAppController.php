@@ -80,4 +80,38 @@ class DashboardAppController extends AppController {
 	public function _blackHole($type = null) {
 		throw new BadRequestException(__('The request has been black-holed (%s). Please reload the page and try again.', h((string)$type)));
 	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Creates the ACL nodes controllers/Dashboard/<Controller>/admin_index when missing (pages added
+ * after the install). Only the Super Admin group (full access to "controllers") can use them.
+ *
+ * @param string $controllerName
+ * @return void
+ */
+	protected function _ensureAco($controllerName) {
+		try {
+			$Aco = ClassRegistry::init('Aco');
+			if ($Aco->node('controllers/Dashboard/' . $controllerName . '/admin_index')) {
+				return;
+			}
+			$plugin = $Aco->node('controllers/Dashboard');
+			if (!$plugin) {
+				return;
+			}
+			$controller = $Aco->node('controllers/Dashboard/' . $controllerName);
+			if ($controller) {
+				$controllerId = $controller[0]['Aco']['id'];
+			} else {
+				$Aco->create();
+				$Aco->save(array('parent_id' => $plugin[0]['Aco']['id'], 'model' => '', 'alias' => $controllerName));
+				$controllerId = $Aco->id;
+			}
+			$Aco->create();
+			$Aco->save(array('parent_id' => $controllerId, 'model' => '', 'alias' => 'admin_index'));
+		} catch (Exception $e) {
+			CakeLog::write('error', 'Could not create the ACL node for Dashboard ' . $controllerName . ': ' . $e->getMessage());
+		}
+	}
 }

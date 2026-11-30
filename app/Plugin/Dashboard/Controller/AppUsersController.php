@@ -163,6 +163,11 @@ class AppUsersController extends UsersController {
 			$this->redirect('/');
 		}
 
+		if (!empty($this->request->data) && !$this->_turnstileOk('register')) {
+			$this->Session->setFlash(__('Please complete the anti-bot check and try again.'), 'default', array('class' => 'message warning'));
+			unset($this->request->data[$this->modelClass]['password'], $this->request->data[$this->modelClass]['temppassword']);
+			return;
+		}
 		if (!empty($this->request->data)) {
 			$posted = isset($this->request->data[$this->modelClass]) ? (array)$this->request->data[$this->modelClass] : array();
 			$this->request->data = array($this->modelClass => array_intersect_key($posted, array_flip(array('username', 'email', 'password', 'temppassword', 'tos'))));
@@ -488,6 +493,13 @@ class AppUsersController extends UsersController {
 				$this->set('allowRegistration', Configure::read('Users.allowRegistration') !== false);
 				return;
 			}
+			if (!$this->_turnstileOk('login')) {
+				$this->Session->setFlash(__('Please complete the anti-bot check and try again.'));
+				$this->set('return_to', false);
+				$this->set('allowRegistration', Configure::read('Users.allowRegistration') !== false);
+				unset($this->request->data[$this->modelClass]['password']);
+				return;
+			}
 			if ($this->Auth->login()) {
 				$this->_loginAttempts($email, true);
 				$this->getEventManager()->dispatch(new CakeEvent('Users.afterLogin', $this, array(
@@ -629,7 +641,38 @@ class AppUsersController extends UsersController {
  */
 	public function reset_password($token = null, $user = null) {
 		$this->layout = 'Dashboard.user';
+		// the request form (no token yet) sends an e-mail: anti-bot check
+		if (empty($token) && !empty($this->request->data) && !$this->_turnstileOk('reset')) {
+			$this->Session->setFlash(__('Please complete the anti-bot check and try again.'));
+			$this->request->data = array();
+			$this->render('request_password_change');
+			return;
+		}
 		parent::reset_password($token, $user);
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Cloudflare Turnstile check for a form (Dashboard > Anti-bot); true when it is not switched on.
+ * The widget's field is removed from the request data.
+ *
+ * @param string $form register, login or reset
+ * @return bool
+ */
+	protected function _turnstileOk($form) {
+		App::uses('Turnstile', 'Lib');
+		$token = isset($this->request->data['cf-turnstile-response']) ? $this->request->data['cf-turnstile-response'] : null;
+		unset($this->request->data['cf-turnstile-response']);
+		if (!Turnstile::enabled($form)) {
+			return true;
+		}
+		$errors = array();
+		if (Turnstile::verify($token, $this->request->clientIp(), $errors)) {
+			return true;
+		}
+		CakeLog::write('security', sprintf('Turnstile check failed on %s from %s: %s', $form, $this->request->clientIp(), implode(', ', $errors)));
+		return false;
 	}
 
 }

@@ -41,6 +41,8 @@ $this->set('title_for_layout', __('Request Password Change • XLRstats'));
 		echo $this->Form->input('email', array(
 			'label' => __('Your Email')));
 
+		echo $this->element('Dashboard.turnstile', array('form' => 'reset'));
+
 		echo $this->Form->submit('Reset Password', array(
 				'class' => 'btn btn-large btn-primary'
 			)

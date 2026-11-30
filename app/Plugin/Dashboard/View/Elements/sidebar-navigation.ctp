@@ -40,7 +40,7 @@
 
 	<!-- Accordion Menu -->
 	<?php
-	$globalMenuItems = array ('Servers', 'ServerGroups', 'Users', 'Options', 'Maintenance', 'MailSettings');
+	$globalMenuItems = array ('Servers', 'ServerGroups', 'Users', 'Options', 'Maintenance', 'MailSettings', 'AntibotSettings');
 	//pr(array($this->name, $this->action));
 	if (!in_array($this->name, $globalMenuItems) || ($this->name == 'Servers' && $this->action == 'admin_edit')):
 	?>

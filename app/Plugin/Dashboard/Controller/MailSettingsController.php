@@ -32,7 +32,7 @@ class MailSettingsController extends DashboardAppController {
  */
 	public function beforeFilter() {
 		// installs made before this page existed have no ACL node for it yet
-		$this->_ensureAco();
+		$this->_ensureAco('MailSettings');
 		parent::beforeFilter();
 	}
 
@@ -117,36 +117,5 @@ class MailSettingsController extends DashboardAppController {
 			return array('ok' => true, 'message' => __('%s accepted the test mail for %s. Check the inbox (and the spam folder).', MailSettings::$providers[$settings['provider']]['name'], $to));
 		}
 		return array('ok' => true, 'message' => __('The SMTP server accepted the test mail for %s. Check the inbox (and the spam folder).', $to));
-	}
-
-/**
- * Creates the ACL nodes controllers/Dashboard/MailSettings/admin_index when missing.
- * Only the Super Admin group (full access to "controllers") can use the page.
- *
- * @return void
- */
-	protected function _ensureAco() {
-		try {
-			$Aco = ClassRegistry::init('Aco');
-			if ($Aco->node('controllers/Dashboard/MailSettings/admin_index')) {
-				return;
-			}
-			$plugin = $Aco->node('controllers/Dashboard');
-			if (!$plugin) {
-				return;
-			}
-			$controller = $Aco->node('controllers/Dashboard/MailSettings');
-			if ($controller) {
-				$controllerId = $controller[0]['Aco']['id'];
-			} else {
-				$Aco->create();
-				$Aco->save(array('parent_id' => $plugin[0]['Aco']['id'], 'model' => '', 'alias' => 'MailSettings'));
-				$controllerId = $Aco->id;
-			}
-			$Aco->create();
-			$Aco->save(array('parent_id' => $controllerId, 'model' => '', 'alias' => 'admin_index'));
-		} catch (Exception $e) {
-			CakeLog::write('error', 'Could not create the ACL node for Dashboard > Mail: ' . $e->getMessage());
-		}
 	}
 }

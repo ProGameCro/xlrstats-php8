@@ -45,6 +45,8 @@ $this->set('title_for_layout', __('Login • XLRstats'));
 				echo $this->Form->hidden('AppUser.return_to', array(
 					'value' => $return_to));
 
+				echo $this->element('Dashboard.turnstile', array('form' => 'login'));
+
 				echo $this->Form->submit('Sign in', array(
 						'class' => 'btn btn-large'
 					)

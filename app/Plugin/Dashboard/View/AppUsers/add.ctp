@@ -75,6 +75,8 @@ $this->set('title_for_layout', __('Register • XLRstats'));
 					)
 				);
 
+			echo $this->element('Dashboard.turnstile', array('form' => 'register'));
+
 			echo $this->Form->submit('Register', array(
 					'class' => 'btn btn-large btn-primary'
 				)
