@@ -26,13 +26,7 @@
 			</a>
 
 			<?php
-			echo $this->Html->link($this->Html->image('Dashboard.admin-logo.png', array(
-					'alt' => 'XLRstats', )),
-				'/dashboard',
-				array(
-					'class' => 'logo pull-left',
-					'escape' => false
-				));
+			echo $this->element('Dashboard.brand', array('size' => 'small'));
 			?>
 
 			<div class="clearfix">

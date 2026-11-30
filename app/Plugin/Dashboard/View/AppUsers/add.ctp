@@ -18,13 +18,7 @@ $this->set('title_for_layout', __('Register • XLRstats'));
 
 <div class="login-box clearfix">
 	<div class="login-logo">
-		<?php
-		echo $this->Html->link(
-			$this->Html->image('logo.png', array('title' => 'Powered by XLRstats', )),
-			'http://www.xlrstats.com',
-			array('escape' => false)
-		);
-		?>
+		<?php echo $this->element('Dashboard.brand', array('size' => 'large')); ?>
 	</div>
 	<hr>
 	<div class="users form">
