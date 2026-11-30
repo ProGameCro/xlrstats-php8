@@ -21,15 +21,8 @@
 	<div class="btn-group login-block pull-right">
 		<button class="btn btn-link dropdown-toggle" data-toggle="dropdown">
 			<?php
-			// Display Gravatar
-			$options = array('size' => 20, 'rating' => 'g');
-			echo $this->Html->link($this->Gravatar->image($user['AppUser']['email'], $options,
-					array(
-						'alt' => 'Gravatar',
-					)),
-				'http://www.gravatar.com',
-				array('escape' => false	)
-			);
+			// profile picture (uploaded or Gravatar)
+			echo $this->XlrFunctions->avatar($user['AppUser']['id'], $user['AppUser']['email'], 20, array('class' => 'menu-avatar'));
 			?>
 			<?php echo __('Howdy %s (%s)', h($user['AppUser']['username']), h($user['Group']['name'])); ?>
 			<span class="caret"></span>

@@ -25,8 +25,34 @@ class XlrfunctionsHelper extends Helper {
 
 	public $helpers = array(
 		'Html',
-		'Number'
+		'Number',
+		'Gravatar.Gravatar'
 	);
+
+	//-------------------------------------------------------------------
+
+/**
+ * Profile picture: the picture the user uploaded on the Profile page, otherwise Gravatar.
+ *
+ * @param mixed $userId
+ * @param string $email (for Gravatar)
+ * @param int $size pixels
+ * @param array $attributes img attributes
+ * @return string img tag
+ */
+	public function avatar($userId, $email, $size, $attributes = array()) {
+		App::uses('Avatar', 'Lib');
+		$path = $userId ? Avatar::path($userId) : null;
+		if ($path) {
+			return $this->Html->image($path, $attributes + array(
+				'alt' => __('Profile picture'),
+				'width' => (int)$size,
+				'height' => (int)$size,
+				'class' => 'avatar-img',
+			));
+		}
+		return $this->Gravatar->image((string)$email, array('size' => (int)$size, 'rating' => 'g'), $attributes + array('alt' => 'Gravatar'));
+	}
 
 	//-------------------------------------------------------------------
 

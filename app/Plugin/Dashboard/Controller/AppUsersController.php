@@ -127,6 +127,24 @@ class AppUsersController extends UsersController {
 				'action' => 'login'
 			));
 		}
+		// profile picture: handled here, not stored as a profile field
+		if (!empty($this->request->data['UserDetail'])) {
+			App::uses('Avatar', 'Lib');
+			$detail =& $this->request->data['UserDetail'];
+			$upload = isset($detail['avatar_upload']) ? $detail['avatar_upload'] : null;
+			$remove = !empty($detail['avatar_remove']);
+			unset($detail['avatar_upload'], $detail['avatar_remove']);
+			unset($detail);
+			if ($remove) {
+				Avatar::delete($this->Auth->user('id'));
+			} elseif (is_array($upload) && isset($upload['error']) && (int)$upload['error'] !== UPLOAD_ERR_NO_FILE) {
+				$result = Avatar::save($this->Auth->user('id'), $upload);
+				if ($result !== true) {
+					$this->Session->setFlash($result, 'default', array('class' => 'alert alert-error'));
+					$this->redirect(array('action' => 'edit'));
+				}
+			}
+		}
 		parent::edit();
 	}
 

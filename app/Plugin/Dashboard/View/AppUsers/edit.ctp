@@ -111,6 +111,7 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 <div class="users form">
 	<?php echo $this->Form->create($model, array(
 			'url' => array('plugin' => 'dashboard', 'controller' => 'app_users', 'action' => 'edit'),
+			'type' => 'file',
 		)
 	); ?>
 	<fieldset>
@@ -119,30 +120,28 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 			contact you.
 		</blockquote>
 		<?php
-		echo '<p>' . __('Gravatar') . '</p>';
-		$gravatarLink = $this->Html->link('Gravatar',
-			'http://www.gravatar.com',
-			array(
-				'target' => '_blank',
-				'escape' => false
-			)
-		);
-
-		$options = array('size' => 120, 'rating' => 'g');
-		echo '<p>' . $this->Html->link($this->Gravatar->image($user['AppUser']['email'], $options,
-			array(
-				'alt' => 'Gravatar',
-				'rel' => 'tooltip',
-				'data-original-title' => 'Get your own Gravatar',
-				'class' => 'img-polaroid',
-			)),
-			'http://www.gravatar.com',
-			array(
-				'target' => '_blank',
-				'escape' => false
-			)
-		) . '</p>';
-		echo '<small>' . __('Avatars are powered by Gravatar. To sign up for a free avatar, please visit %s', $gravatarLink) . '</small><hr>';
+		echo '<p>' . __('Profile picture') . '</p>';
+		$gravatarLink = $this->Html->link('Gravatar', 'https://gravatar.com', array('target' => '_blank', 'rel' => 'noopener'));
+		App::uses('Avatar', 'Lib');
+		$hasOwnPicture = (bool)Avatar::path($user['AppUser']['id']);
+		echo '<div class="profile-picture">';
+		echo $this->XlrFunctions->avatar($user['AppUser']['id'], $user['AppUser']['email'], 120, array('class' => 'img-polaroid'));
+		echo '<div class="profile-picture-actions">';
+		echo $this->Form->input('UserDetail.avatar_upload', array(
+			'type' => 'file',
+			'label' => __('Upload your own picture'),
+			'accept' => 'image/jpeg,image/png,image/gif,image/webp',
+			'required' => false,
+			'after' => '<span class="help-block">' . __('JPG, PNG, GIF or WebP, max. 3 MB. It is cut to a square.') . '</span>',
+		));
+		if ($hasOwnPicture) {
+			echo $this->Form->input('UserDetail.avatar_remove', array(
+				'type' => 'checkbox',
+				'label' => __('Remove my picture (use Gravatar again)'),
+			));
+		}
+		echo '</div></div>';
+		echo '<small>' . __('Without an own picture your %s is shown.', $gravatarLink) . '</small><hr>';
 
 		echo $this->Form->input('UserDetail.clan_tag', array(
 			'class' => 'input-mini',

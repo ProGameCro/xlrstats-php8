@@ -34,12 +34,9 @@ $myPage = false;
 		<div class="span12">
 			<div class="avatar pull-left">
 				<?php
-				$options = array('size' => 75, 'rating' => 'g');
-				echo $this->Gravatar->image($playerStats['UserDetails']['email'], $options,
-					array(
-						'alt' => 'Gravatar',
-						'class' => 'img-polaroid',
-					)
+				echo $this->XlrFunctions->avatar(
+					isset($playerStats['UserDetails']['user_id']) ? $playerStats['UserDetails']['user_id'] : null,
+					$playerStats['UserDetails']['email'], 75, array('class' => 'img-polaroid')
 				);
 				?>
 			</div>

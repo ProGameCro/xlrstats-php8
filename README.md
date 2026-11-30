@@ -59,6 +59,7 @@ Medal of Honor, Medal of Honor: Warfighter, Smokin Guns, Soldier of Fortune 2 an
 | **PHP** | **8.1** or newer | tested on 8.3, 8.4 and 8.5 |
 | PHP extensions | `pdo_mysql`, `mbstring`, `json`, `openssl` | required |
 | | `curl` **or** `allow_url_fopen = On` | for the RSS feed and `status.xml` over HTTP |
+| | `gd` | recommended: profile picture uploads |
 | | `intl` | recommended, not required |
 | | `apcu` | optional; used for caching when available |
 | **Web server** | Apache 2.4 with `mod_rewrite` **or** nginx | see the configuration below |
@@ -216,6 +217,12 @@ Configure::write('App.connectUrl', 'cod4x://{address}');
 ```
 
 Set it to `''` to only copy the command.
+
+### Profile pictures
+
+Users can upload their own profile picture on the Profile page (instead of Gravatar). Pictures are
+checked, cut to a square, resized to 256x256 and saved as JPEG in `app/webroot/img/avatars`, which
+must be writable by the web server. The PHP `gd` extension is needed for PNG, GIF and WebP uploads.
 
 ### Text logo
 

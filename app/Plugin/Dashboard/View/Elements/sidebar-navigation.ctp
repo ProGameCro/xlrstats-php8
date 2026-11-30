@@ -20,13 +20,10 @@
 
 		<div class="admin-avatar pull-left img-polaroid">
 			<?php
-			$options = array('size' => 50, 'rating' => 'g');
-			echo $this->Html->link($this->Gravatar->image($user['AppUser']['email'], $options,
-					array(
-						'alt' => 'Gravatar',
-					)),
-				'http://www.gravatar.com',
-				array('escape' => false	)
+			echo $this->Html->link(
+				$this->XlrFunctions->avatar($user['AppUser']['id'], $user['AppUser']['email'], 50),
+				array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'app_users', 'action' => 'edit'),
+				array('escape' => false, 'title' => __('Edit profile'))
 			);
 			?>
 		</div>

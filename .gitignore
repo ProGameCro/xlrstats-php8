@@ -15,3 +15,8 @@ app/tmp/**
 /lib/[Cc]ake/[Cc]onsole/[Tt]emplates/skel/tmp/
 
 
+
+# uploaded profile pictures (keep the folder)
+/app/webroot/img/avatars/*
+!/app/webroot/img/avatars/empty
+!/app/webroot/img/avatars/.htaccess

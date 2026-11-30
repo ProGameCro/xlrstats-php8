@@ -312,6 +312,7 @@ class PlayerStatsController extends AppController {
 			}
 			//pr($player);
 			$userDetails['email'] = $player['AppUser']['email'];
+			$userDetails['user_id'] = $player['AppUser']['id'];
 			return $userDetails;
 		} else {
 			return array('email' => '');
