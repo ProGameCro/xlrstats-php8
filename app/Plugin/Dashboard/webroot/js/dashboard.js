@@ -14,6 +14,29 @@
 
 $(document).ready(function() {
     /**********************************************
+     * Tables that are not DataTables scroll inside their own box on small screens
+     **********************************************/
+    // Option tables (inline editors): on phones every row becomes a small card, see .table-stack
+    $('.main-content table.table').filter(function () {
+        return $(this).find('.editable, [data-type]').length > 0;
+    }).each(function () {
+        var $table = $(this), labels = [];
+        $table.addClass('table-stack');
+        $table.find('thead th').each(function () { labels.push($.trim($(this).text())); });
+        $table.find('tbody tr').each(function () {
+            $(this).children('td').each(function (i) {
+                if (i > 0 && labels[i]) {
+                    $(this).attr('data-label', labels[i]);
+                }
+            });
+        });
+    });
+    // (not the option tables: their inline editors must not be cut off)
+    $('.main-content table.table').not('.dataTables_wrapper table, .table-responsive-wrap table').filter(function () {
+        return $(this).find('.editable, [data-type]').length === 0;
+    }).wrap('<div class="table-responsive-wrap"></div>');
+
+    /**********************************************
      * Adjust main-content height automatically
      **********************************************/
     var n=$(".main-content");

@@ -31,3 +31,84 @@
     }
   }
 }
+// Wide tables scroll inside their own box, the page itself never scrolls sideways
+@media (max-width: 979px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .main-content {
+    min-width: 0;
+  }
+  .dataTables_wrapper,
+  .table-responsive-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dataTables_wrapper table,
+  .table-responsive-wrap table {
+    margin-bottom: 0;
+  }
+  .dataTables_wrapper td,
+  .dataTables_wrapper th {
+    white-space: nowrap;
+  }
+}
+
+// Inline option editors fit next to their buttons on phones
+@media (max-width: 767px) {
+  .editable-input input,
+  .editable-input select,
+  .editable-input textarea {
+    width: 130px;
+    max-width: 45vw;
+  }
+  .editable-buttons .btn {
+    padding: 4px 8px;
+  }
+}
+
+// Option tables as cards on phones (classes set by dashboard.js)
+@media (max-width: 767px) {
+  .table-stack,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack td {
+    display: block;
+    width: auto;
+  }
+  .table-stack thead {
+    display: none;
+  }
+  .table-stack tr {
+    padding: 6px 0;
+    border-bottom: 1px solid @tableBorder;
+  }
+  .table-stack td,
+  .table.table-stack td {
+    width: auto !important;
+    padding: 4px 10px;
+    border: 0;
+    line-height: 22px;
+    background: transparent !important;
+  }
+  .table-stack tbody tr:nth-child(odd) {
+    background-color: @tableBackgroundAccent;
+  }
+  .table-stack td:first-child {
+    font-size: 13px;
+  }
+  .table-stack td[data-label]:before {
+    content: attr(data-label) ": ";
+    display: inline-block;
+    min-width: 70px;
+    font-weight: 600;
+    color: @grayLight;
+  }
+  .table-stack .editable-container,
+  .table-stack .editableform {
+    display: inline-block;
+    max-width: 100%;
+  }
+}
