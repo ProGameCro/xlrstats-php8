@@ -16,21 +16,29 @@ $(document).ready(function() {
     /**********************************************
      * Tables that are not DataTables scroll inside their own box on small screens
      **********************************************/
-    // Option tables (inline editors): on phones every row becomes a small card, see .table-stack
-    $('.main-content table.table').filter(function () {
-        return $(this).find('.editable, [data-type]').length > 0;
-    }).each(function () {
-        var $table = $(this), labels = [];
+    // On phones table rows become small cards (.table-stack in the css): every cell gets the
+    // column title as label. Option tables (inline editors) and DataTables (after every draw).
+    var stackTable = function ($table, skipFirst) {
+        var labels = [];
         $table.addClass('table-stack');
         $table.find('thead th').each(function () { labels.push($.trim($(this).text())); });
         $table.find('tbody tr').each(function () {
             $(this).children('td').each(function (i) {
-                if (i > 0 && labels[i]) {
+                if ((i > 0 || !skipFirst) && labels[i]) {
                     $(this).attr('data-label', labels[i]);
                 }
             });
         });
+    };
+    $('.main-content table.table').filter(function () {
+        return $(this).find('.editable, [data-type]').length > 0;
+    }).each(function () { stackTable($(this), true); });
+    $(document).on('draw.dt init.dt', function (e) {
+        if ($(e.target).is('table')) {
+            stackTable($(e.target), false);
+        }
     });
+    $('.main-content .dataTables_wrapper table').each(function () { stackTable($(this), false); });
     // (not the option tables: their inline editors must not be cut off)
     $('.main-content table.table').not('.dataTables_wrapper table, .table-responsive-wrap table').filter(function () {
         return $(this).find('.editable, [data-type]').length === 0;
