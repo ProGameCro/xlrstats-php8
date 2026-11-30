@@ -185,3 +185,124 @@
 .footer.footer-slim p {
   margin: 0;
 }
+
+// --------------------------------------------------
+// Collapsed (tablet / phone) menu
+// --------------------------------------------------
+@media (max-width: 1039px) {
+  .navigation .navbar-inner {
+    padding: 0;
+  }
+  .navigation .navbar-inner > div {
+    min-height: 46px;
+  }
+  // hamburger
+  .navigation .navbar .btn-navbar {
+    float: right;
+    margin: 7px 12px;
+    padding: 8px 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  .navigation .navbar .btn-navbar:hover,
+  .navigation .navbar .btn-navbar:focus,
+  .navigation .navbar .btn-navbar[aria-expanded="true"] {
+    background: rgba(255, 255, 255, .06);
+    border-color: @xlrAccent;
+  }
+  .navigation .navbar .btn-navbar .icon-bar {
+    width: 20px;
+    box-shadow: none;
+    background-color: #e6e9ee;
+  }
+  .navigation .navbar .btn-navbar[aria-expanded="true"] .icon-bar {
+    background-color: @xlrAccent;
+  }
+  // menu list: full width rows
+  .navigation .nav-collapse {
+    clear: both;
+    width: 100%;
+  }
+  .navigation .nav-collapse .nav {
+    float: none;
+    margin: 0;
+    width: 100%;
+  }
+  .navigation .nav-collapse .nav > li {
+    float: none;
+  }
+  .navigation .nav-collapse .nav > li > a,
+  .navigation .navbar .nav-collapse .nav > li > a {
+    margin: 0;
+    padding: 12px 18px;
+    font-size: 15px;
+    border-radius: 0;
+    border-bottom: 0;
+    border-top: 1px solid rgba(255, 255, 255, .06);
+    border-left: 3px solid transparent;
+  }
+  .navigation .navbar .nav-collapse .nav > .active > a,
+  .navigation .navbar .nav-collapse .nav > .active > a:hover,
+  .navigation .navbar .nav-collapse .nav > .active > a:focus,
+  .navigation .navbar .nav-collapse .nav li.dropdown.open > .dropdown-toggle {
+    color: @xlrAccent;
+    background-color: rgba(255, 255, 255, .05);
+    border-left-color: @xlrAccent;
+  }
+  .navigation .navbar .nav-collapse .nav > li > a:hover,
+  .navigation .navbar .nav-collapse .nav > li > a:focus {
+    background-color: rgba(255, 255, 255, .04);
+    border-bottom-color: transparent;
+  }
+  .navigation .nav-collapse .nav > li > a .caret {
+    float: right;
+    margin-top: 8px;
+  }
+  // dropdown lists inside the collapsed menu
+  .navigation .nav-collapse .dropdown-menu {
+    margin: 0;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 0;
+    background: rgba(0, 0, 0, .25);
+  }
+  .navigation .nav-collapse .dropdown-menu > li > a,
+  .navigation .navbar-inverse .nav-collapse .dropdown-menu > li > a {
+    padding: 9px 18px 9px 32px;
+    font-weight: 500;
+    color: #c9d1dc;
+  }
+  .navigation .nav-collapse .dropdown-menu .nav-header {
+    padding: 8px 18px 4px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: #7d8796;
+  }
+  // search and servers
+  .navigation .nav-collapse .navbar-search {
+    float: none;
+    margin: 0;
+    padding: 12px 18px;
+    border-top: 1px solid rgba(255, 255, 255, .06);
+    border-bottom: 0;
+    box-shadow: none;
+  }
+  .navigation .nav-collapse .navbar-search .search-query {
+    width: 100%;
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: #e6e9ee;
+    background-color: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: none;
+  }
+  .navigation .nav-collapse .navbar-search .search-query:focus {
+    border-color: @xlrAccent;
+    background-color: rgba(255, 255, 255, .1);
+  }
+  .navigation .nav-collapse .divider-vertical {
+    display: none;
+  }
+}
