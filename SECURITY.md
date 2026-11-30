@@ -32,6 +32,7 @@ leaks information; **Low** = hardening.
 | 19 | [Outdated JavaScript libraries with known XSS issues](#19-outdated-javascript-libraries-with-known-xss-issues) | Medium | no |
 | 20 | [Missing security headers, no HTTPS enforcement](#20-missing-security-headers-no-https-enforcement) | Low | no |
 | 21 | [x-editable endpoints writing on GET](#21-x-editable-endpoints-writing-on-get) | Low | admin |
+| 22 | [Users deleted with a plain link (CSRF)](#22-users-deleted-with-a-plain-link-csrf) | Medium | admin (victim) |
 
 ---
 
@@ -287,6 +288,16 @@ players map page.
 change settings. Empty values could also be saved.
 
 **Fix:** they only save on POST requests and check the value.
+
+## 22. Users deleted with a plain link (CSRF)
+
+**Where:** Dashboard > Users, `AppUsersController::admin_delete()`.
+
+**Problem:** the delete button was a plain link (GET). An admin who opened a page or image with
+that URL on another site deleted the user without noticing.
+
+**Fix:** the action only accepts POST requests with the form token. The button is a small form
+(`postLink`), and a GET request answers 405.
 
 ---
 

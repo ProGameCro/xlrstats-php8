@@ -238,6 +238,16 @@ Cache::config('login_throttle', array(
 ));
 
 /**
+ * VPN / proxy check results per IP (see Lib/AccessRules.php)
+ */
+Cache::config('access_rules', array(
+	'engine' => 'File',
+	'duration' => '+1 day',
+	'path' => CACHE,
+	'prefix' => 'xlrstats_ip_',
+));
+
+/**
  * Load all available Plugins
  */
 CakePlugin::loadAll(array(

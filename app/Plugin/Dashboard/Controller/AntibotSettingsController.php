@@ -14,6 +14,7 @@
 
 App::uses('DashboardAppController', 'Dashboard.Controller');
 App::uses('Turnstile', 'Lib');
+App::uses('AccessRules', 'Lib');
 
 /**
  * Dashboard > Anti-bot: Cloudflare Turnstile keys and the forms it protects (Super Admins only).
@@ -41,15 +42,31 @@ class AntibotSettingsController extends DashboardAppController {
 	public function admin_index() {
 		$errors = array();
 		$stored = Turnstile::load();
+		$rules = AccessRules::load();
 		if ($this->request->is('post') || $this->request->is('put')) {
 			$posted = isset($this->request->data['AntibotSetting']) ? (array)$this->request->data['AntibotSetting'] : array();
-			if (Turnstile::save($posted, $errors) !== false) {
+			$postedRules = isset($this->request->data['AccessRule']) ? (array)$this->request->data['AccessRule'] : array();
+			$ruleErrors = array();
+			$turnstileSaved = Turnstile::save($posted, $errors) !== false;
+			$rulesSaved = AccessRules::save($postedRules, $ruleErrors) !== false;
+			$errors += $ruleErrors;
+			if ($turnstileSaved && $rulesSaved) {
 				$this->Session->setFlash(__('The anti-bot settings have been saved.'), 'default', array('class' => 'alert alert-success'));
 				$this->redirect(array('action' => 'index'));
 			}
 			$this->Session->setFlash(__('The settings could not be saved. Please check the fields below.'), 'default', array('class' => 'alert alert-error'));
 			$form = $posted;
+			$ruleForm = $postedRules;
 		} else {
+			$ruleForm = array(
+				'email_block_disposable' => $rules['email_block_disposable'],
+				'email_block_free' => $rules['email_block_free'],
+				'email_blocked' => implode("\n", $rules['email_blocked']),
+				'email_allowed' => implode("\n", $rules['email_allowed']),
+				'vpn_enabled' => $rules['vpn_enabled'],
+				'vpn_register' => $rules['vpn_register'],
+				'vpn_login' => $rules['vpn_login'],
+			);
 			$form = array(
 				'enabled' => !empty($stored['enabled']),
 				'site_key' => isset($stored['site_key']) ? $stored['site_key'] : '',
@@ -61,7 +78,11 @@ class AntibotSettingsController extends DashboardAppController {
 			}
 		}
 		$form['secret'] = '';
-		$this->request->data = array('AntibotSetting' => $form);
+		$ruleForm['vpn_key'] = '';
+		$this->request->data = array('AntibotSetting' => $form, 'AccessRule' => $ruleForm);
+		$this->set('hasVpnKey', !empty($rules['vpn_key']));
+		$this->set('disposableCount', count(AccessRules::domainList('disposable')));
+		$this->set('freeDomains', AccessRules::domainList('free'));
 		$this->set('hasSecret', !empty($stored['secret']));
 		$this->set('antibotErrors', $errors);
 		$this->set('forms', Turnstile::$forms);

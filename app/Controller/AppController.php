@@ -147,6 +147,72 @@ class AppController extends Controller {
 	//-------------------------------------------------------------------
 
 /**
+ * Creates the ACL nodes controllers/Dashboard/<Controller>/<action> when missing (pages and
+ * actions added after the install). New controllers: only the Super Admin group (full access to
+ * "controllers") can use them; new actions of existing controllers inherit their permissions.
+ *
+ * @param string $controllerName
+ * @param string $action
+ * @return void
+ */
+	protected function _ensureAco($controllerName, $action = 'admin_index') {
+		try {
+			$Aco = ClassRegistry::init('Aco');
+			if ($Aco->node('controllers/Dashboard/' . $controllerName . '/' . $action)) {
+				return;
+			}
+			$plugin = $Aco->node('controllers/Dashboard');
+			if (!$plugin) {
+				return;
+			}
+			$controller = $Aco->node('controllers/Dashboard/' . $controllerName);
+			if ($controller) {
+				$controllerId = $controller[0]['Aco']['id'];
+			} else {
+				$Aco->create();
+				$Aco->save(array('parent_id' => $plugin[0]['Aco']['id'], 'model' => '', 'alias' => $controllerName));
+				$controllerId = $Aco->id;
+			}
+			$Aco->create();
+			$Aco->save(array('parent_id' => $controllerId, 'model' => '', 'alias' => $action));
+		} catch (Exception $e) {
+			CakeLog::write('error', 'Could not create the ACL node for Dashboard ' . $controllerName . ': ' . $e->getMessage());
+		}
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Logs out a logged in user whose account was banned, locked or suspended (Dashboard > Users).
+ * Checked at most once a minute per session.
+ *
+ * @return void
+ */
+	protected function _enforceModeration() {
+		if (empty($this->user['AppUser']['id']) || $this->request->is('requested')) {
+			return;
+		}
+		$checked = (int)$this->Session->read('Moderation.checked');
+		if ($checked > time() - 60) {
+			return;
+		}
+		App::uses('UserModeration', 'Lib');
+		$restriction = UserModeration::get($this->user['AppUser']['id']);
+		if (!$restriction) {
+			$this->Session->write('Moderation.checked', time());
+			return;
+		}
+		$this->Auth->logout();
+		$this->Session->delete('Moderation.checked');
+		$this->user = null;
+		$this->set('user', null);
+		$this->Session->setFlash(UserModeration::message($restriction));
+		$this->redirect(array('admin' => false, 'plugin' => 'dashboard', 'controller' => 'app_users', 'action' => 'login'));
+	}
+
+	//-------------------------------------------------------------------
+
+/**
  * Basic security headers: no framing by other sites (clickjacking), no MIME sniffing,
  * no full urls (with tokens) in the Referer sent to other sites.
  *
@@ -191,6 +257,8 @@ class AppController extends Controller {
 		$this->loadConfigOptions();
 		/* Fetch user information */
 		$this->getUserData();
+		/* Banned, locked or suspended users are logged out */
+		$this->_enforceModeration();
 		/* Before we do anything else, get the available servers and the database id to determine which server we are dealing with */
 		$this->loadB3Servers();
 		$this->getDatabaseId();

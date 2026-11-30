@@ -60,6 +60,10 @@ class AppUsersController extends UsersController {
  * Executes logic before action
  */
 	public function beforeFilter() {
+		// action added after the install: create its ACL node (inherits the AppUsers permissions)
+		if (isset($this->request->params['action']) && $this->request->params['action'] === 'admin_moderate') {
+			$this->_ensureAco('AppUsers', 'admin_moderate');
+		}
 		parent::beforeFilter();
 
 		// Disable DebugKit for others than Super Admins
@@ -167,6 +171,17 @@ class AppUsersController extends UsersController {
 			$this->Session->setFlash(__('Please complete the anti-bot check and try again.'), 'default', array('class' => 'message warning'));
 			unset($this->request->data[$this->modelClass]['password'], $this->request->data[$this->modelClass]['temppassword']);
 			return;
+		}
+		if (!empty($this->request->data)) {
+			// e-mail and VPN / proxy rules (Dashboard > Anti-bot)
+			App::uses('AccessRules', 'Lib');
+			$reason = '';
+			$email = isset($this->request->data[$this->modelClass]['email']) ? (string)$this->request->data[$this->modelClass]['email'] : '';
+			if (!AccessRules::emailAllowed($email, $reason) || !AccessRules::ipAllowed($this->request->clientIp(), 'register', $reason)) {
+				$this->Session->setFlash($reason, 'default', array('class' => 'message warning'));
+				unset($this->request->data[$this->modelClass]['password'], $this->request->data[$this->modelClass]['temppassword']);
+				return;
+			}
 		}
 		if (!empty($this->request->data)) {
 			$posted = isset($this->request->data[$this->modelClass]) ? (array)$this->request->data[$this->modelClass] : array();
@@ -454,9 +469,11 @@ class AppUsersController extends UsersController {
  * @return void
  */
 	public function admin_delete($userId = null) {
+		// only with a form post (CSRF token), not with a plain link
+		$this->request->allowMethod('post', 'delete');
 		//Make sure admins cannot delete higher level admins
 		$targetUser = $this->User->read(null, $userId);
-		if ($this->user['Group']['level'] < $targetUser['Group']['level']) {
+		if (empty($targetUser) || $this->user['Group']['level'] < $targetUser['Group']['level']) {
 			$this->Session->setFlash(__('You are not authorised to delete this user', true));
 			$this->redirect(array('action' => 'index'));
 		}
@@ -468,6 +485,66 @@ class AppUsersController extends UsersController {
 		}
 
 		$this->redirect(array('action' => 'index'));
+	}
+
+	//-------------------------------------------------------------------
+
+/**
+ * Ban, lock or suspend an account, or lift the restriction.
+ *
+ * Admins can not moderate themselves or accounts of a higher level.
+ *
+ * @param string $userId User ID
+ * @return void
+ */
+	public function admin_moderate($userId = null) {
+		App::uses('UserModeration', 'Lib');
+		$target = $this->User->read(null, $userId);
+		$myLevel = isset($this->user['Group']['level']) ? (int)$this->user['Group']['level'] : 0;
+		if (empty($target)) {
+			throw new NotFoundException(__('Invalid user'));
+		}
+		if ((string)$target['AppUser']['id'] === (string)$this->user['AppUser']['id'] || $myLevel < (int)$target['Group']['level']
+			|| ($myLevel < 100 && (int)$target['Group']['level'] >= $myLevel)) {
+			$this->Session->setFlash(__('You are not authorised to moderate this user'), 'default', array('class' => 'alert alert-error'));
+			$this->redirect(array('action' => 'index'));
+		}
+
+		if ($this->request->is('post') || $this->request->is('put')) {
+			$d = isset($this->request->data['Moderation']) ? (array)$this->request->data['Moderation'] : array();
+			$action = isset($d['action']) ? (string)$d['action'] : '';
+			$reason = isset($d['reason']) && is_string($d['reason']) ? $d['reason'] : '';
+			$until = null;
+			$durations = array('1h' => '+1 hour', '1d' => '+1 day', '3d' => '+3 days', '7d' => '+7 days', '30d' => '+30 days');
+			if ($action === UserModeration::STATUS_SUSPENDED) {
+				$duration = isset($d['duration']) ? (string)$d['duration'] : '';
+				if ($duration === 'custom') {
+					$time = isset($d['until']) ? strtotime((string)$d['until']) : false;
+					$until = $time && $time > time() ? date('Y-m-d H:i:s', $time) : null;
+				} elseif (isset($durations[$duration])) {
+					$until = date('Y-m-d H:i:s', strtotime($durations[$duration]));
+				}
+				if (!$until) {
+					$this->Session->setFlash(__('Choose how long the suspension lasts (a date in the future).'), 'default', array('class' => 'alert alert-error'));
+					$this->redirect(array('action' => 'moderate', $userId));
+				}
+			}
+			$status = isset(UserModeration::$statuses[$action]) ? $action : null;
+			if ($action !== 'none' && $status === null) {
+				throw new BadRequestException();
+			}
+			UserModeration::set($target['AppUser']['id'], $status, $until, $reason, $this->user['AppUser']['username']);
+			CakeLog::write('security', sprintf('%s: %s %s%s', $this->user['AppUser']['username'],
+				$status ? $status : 'restriction lifted for', $target['AppUser']['username'], $until ? ' until ' . $until : ''));
+			$this->Session->setFlash($status
+				? __('%s is now %s.', h($target['AppUser']['username']), strtolower(UserModeration::$statuses[$status]) . ($until ? ' ' . __('until %s', date('d.m.Y H:i', strtotime($until))) : ''))
+				: __('The restriction of %s has been lifted.', h($target['AppUser']['username'])),
+				'default', array('class' => 'alert alert-success'));
+			$this->redirect(array('action' => 'index'));
+		}
+
+		$this->set('target', $target);
+		$this->set('restriction', UserModeration::get($target['AppUser']['id']));
 	}
 
 	//-------------------------------------------------------------------
@@ -501,6 +578,20 @@ class AppUsersController extends UsersController {
 				return;
 			}
 			if ($this->Auth->login()) {
+				// banned / locked / suspended accounts, VPN / proxy rule (not for admins)
+				App::uses('UserModeration', 'Lib');
+				App::uses('AccessRules', 'Lib');
+				$restriction = UserModeration::get($this->Auth->user('id'));
+				$reason = '';
+				$isAdmin = in_array((int)$this->Auth->user('group_id'), array(1, 2), true);
+				if ($restriction || (!$isAdmin && !AccessRules::ipAllowed($this->request->clientIp(), 'login', $reason))) {
+					$this->Auth->logout();
+					$this->Session->setFlash($restriction ? UserModeration::message($restriction) : $reason);
+					$this->set('return_to', false);
+					$this->set('allowRegistration', Configure::read('Users.allowRegistration') !== false);
+					unset($this->request->data[$this->modelClass]['password']);
+					return;
+				}
 				$this->_loginAttempts($email, true);
 				$this->getEventManager()->dispatch(new CakeEvent('Users.afterLogin', $this, array(
 					'isFirstLogin' => !$this->Auth->user('last_login')

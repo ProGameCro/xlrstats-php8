@@ -262,7 +262,7 @@ Files that a theme does not have are taken from the default theme.
 
 ## Upgrading an old install (PHP 5/7)
 
-1. Back up `app/Config/database.php`, `email.php`, `security.php`, `mail_settings.php` and `antibot_settings.php` (if they exist) and `install`, and both databases.
+1. Back up `app/Config/database.php`, `email.php`, `security.php`, `mail_settings.php`, `antibot_settings.php` and `access_rules.php` (if they exist) and `install`, and both databases.
 2. Replace the files with this version, then put those 4 files back.
 3. In `app/Config/database.php`, add `#[\AllowDynamicProperties]` on the line above
    `class DATABASE_CONFIG {` and add this line to the `$default` array:
@@ -307,6 +307,23 @@ to use Cloudflare. Create a widget on dash.cloudflare.com → Turnstile (hostnam
 mode Managed), paste the site key and the secret key, tick the forms and switch it on. The secret
 key is stored encrypted in `app/Config/antibot_settings.php`. Locked out (for example a wrong site
 key with the login protected)? Delete that file on the server.
+
+## Moderating users
+
+**Dashboard → Users → ⚖ button** (Admins and Super Admins): suspend an account for 1 hour up to
+30 days (or until a date), lock it until an admin unlocks it, ban it permanently, or lift the
+restriction. The reason you enter is shown to the user when the login is refused, and a user who
+is logged in is logged out within a minute. Admins can not moderate themselves or accounts of the
+same or a higher level. The list shows the status next to the user name.
+
+## E-mail rules and VPN / proxy detection
+
+On the **Dashboard → Anti-bot** page you can also block temporary / disposable e-mail addresses
+(148 known services), free webmail providers (Gmail, Outlook, Yahoo, ...; off by default) and your
+own list of domains at registration, with exceptions. VPN / proxy detection uses proxycheck.io
+(100 checks a day without a key, 1000 with a free key; one check per IP and day) and can block
+registration and / or login; admins are never blocked, and visitors are let through when the
+service can not be reached. Stored in `app/Config/access_rules.php`.
 
 ## Security
 

@@ -14,11 +14,29 @@
  */
 
 $dataLength = count($users['aaData']);
+// banned / locked / suspended accounts on this page
+App::uses('UserModeration', 'Lib');
+$userIds = array();
 for ($i = 0; $i < $dataLength; $i++) {
+	$userIds[] = $users['aaData'][$i][0];
+}
+$restrictions = UserModeration::forUsers($userIds);
+$statusLabels = array('banned' => 'label-important', 'locked' => 'label-warning', 'suspended' => 'label-info');
+for ($i = 0; $i < $dataLength; $i++) {
+	$restriction = isset($restrictions[(string)$users['aaData'][$i][0]]) ? $restrictions[(string)$users['aaData'][$i][0]] : null;
+	$rawName = (string)$users['aaData'][$i][1];
 	foreach ($users['aaData'][$i] as $k => &$v) {
 		// Escape player/admin supplied text before it is sent to DataTables as HTML
 		if (is_string($v)) {
 			$v = h($v);
+		}
+		// Name + restriction badge
+		if ($k == 1 && $restriction) {
+			$title = UserModeration::$statuses[$restriction['status']]
+				. ($restriction['until'] ? ' ' . __('until %s', date('d.m.Y H:i', strtotime($restriction['until']))) : '')
+				. ($restriction['reason'] !== '' ? ': ' . $restriction['reason'] : '');
+			$v .= ' <span class="label ' . $statusLabels[$restriction['status']] . '" title="' . h($title) . '">'
+				. h(UserModeration::$statuses[$restriction['status']]) . '</span>';
 		}
 		//User Group
 		if ($k == 2) {
@@ -62,7 +80,20 @@ for ($i = 0; $i < $dataLength; $i++) {
 					'data-original-title' => __('Edit'),
 				)
 			);
-			$v .= $this->Html->link('<i class="icon-trash"></i>',
+			$v .= $this->Html->link('<i class="icon-legal"></i>',
+				array(
+					'action' => 'moderate', $users['aaData'][$i][0]
+				),
+				array(
+					'class' => 'btn btn-mini btn-warning',
+					'style' => 'margin-right:2px;',
+					'escape' => false,
+					'rel' => 'tooltip',
+					'data-original-title' => __('Ban / lock / suspend'),
+				)
+			);
+			// delete with a form post (CSRF token), not with a plain link
+			$v .= $this->Form->postLink('<i class="icon-trash"></i>',
 				array(
 					'action' => 'delete', $users['aaData'][$i][0]
 				),
@@ -73,7 +104,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 					'rel' => 'tooltip',
 					'data-original-title' => __('Delete'),
 				),
-				sprintf(__d('users', 'Are you sure you want to delete user %s?'), $users['aaData'][$i][1])
+				sprintf(__d('users', 'Are you sure you want to delete user %s?'), $rawName)
 			);
 		}
 

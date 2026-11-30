@@ -23,7 +23,7 @@ $fieldError = function ($field) use ($antibotErrors) {
 </div>
 
 <blockquote>
-	<?php echo __('Stops bots on the registration, login and password reset forms. Turnstile is free and most visitors only see a small box that checks itself, without puzzles.'); ?>
+	<?php echo __('Stops bots on the registration, login and password reset forms. Turnstile is free and most visitors only see a small box that checks itself, without puzzles. Below: rules for e-mail addresses and VPN / proxy users.'); ?>
 	<br><small><?php echo $active ? __('Status: on') : __('Status: off'); ?></small>
 </blockquote>
 
@@ -77,6 +77,43 @@ echo $this->Form->create('AntibotSetting', array(
 	?>
 	<p class="help-block controls"><?php echo __('Test it in a private browser window after saving: if the check does not appear or fails, switch it off here, then check the keys and the hostname in Cloudflare.'); ?>
 		<br><?php echo __('Protect the login only after registration works. Locked out? Delete %s on the server.', '<code>app/Config/antibot_settings.php</code>'); ?></p>
+</fieldset>
+
+<fieldset>
+	<legend><?php echo __('E-mail addresses (registration)'); ?></legend>
+	<?php
+	$check = function ($field, $label, $help = '') use ($fieldError) {
+		return '<div class="control-group"><div class="controls"><label class="checkbox">'
+			. $this->Form->checkbox('AccessRule.' . $field) . ' ' . $label . '</label>'
+			. ($help !== '' ? '<p class="help-block">' . $help . '</p>' : '') . $fieldError($field) . '</div></div>';
+	};
+	echo $check('email_block_disposable', __('Block temporary / disposable e-mail addresses'), __('%d known services like mailinator.com, 10minutemail.com, yopmail.com, temp-mail.org', $disposableCount));
+	echo $check('email_block_free', __('Block free webmail providers'), __('Gmail, Outlook / Hotmail, Yahoo, iCloud, GMX, Proton ... (%d domains). Most players use these: only switch this on if you really want company / own domain addresses only.', count($freeDomains)));
+	echo $this->Form->input('AccessRule.email_blocked', array('type' => 'textarea', 'rows' => 3, 'class' => 'input-xlarge', 'label' => array('class' => 'control-label', 'text' => __('Also block')), 'placeholder' => "spam-domain.com\nother.net", 'after' => '<p class="help-block">' . __('Domains, one per line (subdomains are blocked too).') . '</p></div>'));
+	echo $this->Form->input('AccessRule.email_allowed', array('type' => 'textarea', 'rows' => 2, 'class' => 'input-xlarge', 'label' => array('class' => 'control-label', 'text' => __('Always allow')), 'placeholder' => 'fragline.org', 'after' => '<p class="help-block">' . __('Exceptions: these domains are never blocked.') . '</p></div>'));
+	?>
+</fieldset>
+
+<fieldset>
+	<legend><?php echo __('VPN / proxy detection'); ?></legend>
+	<p class="controls help-block"><?php echo __('Checks the visitor\'s IP with %s. Without a key: 100 checks a day; with a free key (sign up there): 1000 a day. Each IP is checked once a day. When the service can not be reached, visitors are let through.', '<a href="https://proxycheck.io" target="_blank" rel="noopener">proxycheck.io</a>'); ?></p>
+	<?php
+	echo $check('vpn_enabled', '<strong>' . __('VPN / proxy check on') . '</strong>');
+	echo $check('vpn_register', __('Block registration through a VPN / proxy'));
+	echo $check('vpn_login', __('Block login through a VPN / proxy'), __('Admins are never blocked.'));
+	echo $this->Form->input('AccessRule.vpn_key', array(
+		'label' => array('class' => 'control-label', 'text' => __('proxycheck.io key')),
+		'type' => 'password',
+		'class' => 'input-xlarge',
+		'autocomplete' => 'new-password',
+		'value' => '',
+		'placeholder' => $hasVpnKey ? __('saved - leave empty to keep it') : __('optional'),
+		'after' => $fieldError('vpn_key') . '</div>',
+	));
+	if ($hasVpnKey) {
+		echo $check('vpn_key_remove', __('Remove the saved key'));
+	}
+	?>
 </fieldset>
 
 <div class="form-actions">
