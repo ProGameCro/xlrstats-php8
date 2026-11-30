@@ -140,13 +140,13 @@ $lastChart = empty($charts) ? null : end($charts);
 					title: {
 						text: '<?php echo $value['title']; ?>',
 						style: {
-							'font-family': '"Cuprum",sans-serif'
+							'font-family': '"Rajdhani",sans-serif'
 						}
 					},
 					subtitle: {
 						text: <?php echo json_encode(__('<b>Top Map:</b> %s', h($this->XlrFunctions->getMapName($value['favorite']))), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>,
 						style: {
-							'font-family': '"Lato",sans-serif;'
+							'font-family': '"Inter",sans-serif'
 						},
 						x:0,
 						y:35
