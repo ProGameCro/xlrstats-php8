@@ -192,3 +192,26 @@ input, select, textarea, .uneditable-input {
   background-color: @darkPanel2;
   border-color: @darkBorder;
 }
+
+// World map (Leaflet) controls
+#map_canvas.leaflet-container {
+  background: @darkPage;
+}
+#map_canvas .leaflet-bar a,
+#map_canvas .leaflet-bar a:hover {
+  color: @darkHeading;
+  background-color: @darkPanel;
+  border-bottom-color: @darkBorder;
+}
+#map_canvas .leaflet-bar a:hover {
+  background-color: @darkHover;
+}
+#map_canvas .leaflet-control-attribution {
+  color: @darkMuted;
+  background: rgba(14, 17, 22, .75);
+}
+#map_canvas .leaflet-popup-content-wrapper,
+#map_canvas .leaflet-popup-tip {
+  color: @darkText;
+  background: @darkPanel;
+}

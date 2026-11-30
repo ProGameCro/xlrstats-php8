@@ -20,27 +20,56 @@
 /**
  * Build the image url's, need to be flawless or map won't show the icons.
  */
-$serverImageUrl = Router::fullBaseUrl() . $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/server.png';
-$playerImageUrl = Router::fullBaseUrl() . $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/player.png';
+$serverImageUrl = $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/server.png';
+$playerImageUrl = $this->request->base . '/' . IMAGES_URL . 'worldmap-icons/player.png';
 
 $serverInfo = $this->requestAction('server_info');
 
 ?>
+<?php
+// World map: Leaflet with free CARTO / OpenStreetMap tiles (no API key needed)
+$this->Html->css('leaflet/leaflet', null, array('inline' => false));
+$this->Html->script('leaflet/leaflet', array('inline' => false));
+
+$toLatLng = function ($position) {
+	$parts = array_map('floatval', explode(',', (string)$position));
+	return count($parts) == 2 ? $parts : array(0.0, 0.0);
+};
+$mapData = array(
+	'server' => $toLatLng($serverLocation),
+	'serverIcon' => $serverImageUrl,
+	'playerIcon' => $playerImageUrl,
+	'dark' => strcasecmp((string)$this->theme, 'Dark') === 0,
+	'players' => array(),
+);
+foreach ($playerPositions as $marker) {
+	$mapData['players'][] = array(
+		'pos' => array((float)$marker['latitude'], (float)$marker['longitude']),
+		'name' => (string)$marker['client'],
+	);
+}
+?>
 <script type="text/javascript">
 	$(function() {
-		var startLatLng = new google.maps.LatLng(<?php echo $serverLocation ?>);
-		$('#map_canvas').gmap({'center': startLatLng, 'zoom': 2, 'disableDefaultUI':false, 'mapTypeId': google.maps.MapTypeId.SATELLITE}).bind('init', function() {
+		var data = <?php echo json_encode($mapData, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+		if (typeof L === 'undefined' || !document.getElementById('map_canvas')) {
+			return;
+		}
+		var map = L.map('map_canvas', {worldCopyJump: true, scrollWheelZoom: false}).setView(data.server, 2);
+		L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (data.dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', {
+			subdomains: 'abcd',
+			maxZoom: 18,
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>'
+		}).addTo(map);
+		map.on('focus click', function () { map.scrollWheelZoom.enable(); });
 
-			$('#map_canvas').gmap('addMarker', { 'type': 'server', 'position': '<?php echo $serverLocation ?>', 'icon': '<?php echo $serverImageUrl ?>', 'bounds': false }).click(function() {
-				$('#map_canvas').gmap('openInfoWindow', {'content': 'Server Location'}, this)});
-
-			<?php foreach ($playerPositions as $marker) { ?>
-				$('#map_canvas').gmap('addMarker', { 'type': 'player', 'position': '<?php echo $marker['latitude'] ?>,<?php echo $marker['longitude'] ?>', 'icon': '<?php echo $playerImageUrl ?>', 'bounds': false}).click(function() {
-					$('#map_canvas').gmap('openInfoWindow', {'content': <?php echo json_encode((string)$marker['client'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>}, this);});
-			<?php } ?>
-
-			//$('#map_canvas').gmap('set', 'MarkerClusterer', new MarkerClusterer($('#map_canvas').gmap('get', 'map'), $('#map_canvas').gmap('get', 'markers')));
-			//$('#map_canvas').gmap('find', 'markers', { 'property': 'type', 'value': 'server' }, function(marker, found) {marker.setVisible(found)});
+		var icon = function (url) {
+			return L.icon({iconUrl: url, iconSize: [32, 37], iconAnchor: [16, 37], popupAnchor: [0, -32]});
+		};
+		var esc = function (t) { return $('<div>').text(t).html(); };
+		L.marker(data.server, {icon: icon(data.serverIcon), zIndexOffset: 1000}).addTo(map).bindPopup('Server Location');
+		$.each(data.players, function (i, p) {
+			L.marker(p.pos, {icon: icon(data.playerIcon)}).addTo(map).bindPopup(esc(p.name));
 		});
 	});
 </script>
