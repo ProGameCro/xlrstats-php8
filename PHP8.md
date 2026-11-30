@@ -117,6 +117,9 @@ over HTTP, and the RSS feed page (it loads an external feed).
 
 ## Security fixes
 
+A detailed list (where each problem was, its impact and the fix) is in
+[SECURITY.md](SECURITY.md).
+
 The original package was marked as "contains security risks". The following was fixed
 (and tested with a browser crawl on PHP 8.3, 8.4 and 8.5):
 

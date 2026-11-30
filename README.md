@@ -266,8 +266,8 @@ on the next login.
 ## Security
 
 The original was marked as "contains security risks". This version fixes SQL injection, XSS, CSRF,
-public debug output, weak password hashing and access control problems. The full list is in
-[PHP8.md](PHP8.md#security-fixes). The code is old (CakePHP 2), so review it yourself before using
+public debug output, weak password hashing and access control problems. Every vulnerability,
+its impact and its fix is described in [SECURITY.md](SECURITY.md). The code is old (CakePHP 2), so review it yourself before using
 it on a public site.
 
 ## License
