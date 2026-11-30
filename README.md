@@ -319,7 +319,7 @@ same or a higher level. The list shows the status next to the user name.
 ## E-mail rules and VPN / proxy detection
 
 On the **Dashboard → Anti-bot** page you can also block temporary / disposable e-mail addresses
-(148 known services), free webmail providers (Gmail, Outlook, Yahoo, ...; off by default) and your
+(about 10 500 known services, plus a check of the mail server: new domains of these services receive their mail on the same servers), free webmail providers (Gmail, Outlook, Yahoo, ...; off by default) and your
 own list of domains at registration, with exceptions. VPN / proxy detection uses proxycheck.io
 (100 checks a day without a key, 1000 with a free key; one check per IP and day) and can block
 registration and / or login; admins are never blocked, and visitors are let through when the

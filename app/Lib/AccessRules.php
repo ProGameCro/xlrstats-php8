@@ -70,11 +70,30 @@ class AccessRules {
 			$reason = __('E-mail addresses from %s can not be used here.', $domain);
 			return false;
 		}
-		if ($s['email_block_disposable'] && array_intersect($candidates, static::domainList('disposable'))) {
-			$reason = __('Temporary / disposable e-mail addresses can not be used. Please use your real address.');
-			return false;
+		if ($s['email_block_disposable']) {
+			$disposable = static::domainMap('disposable');
+			$isDisposable = static::_inMap($candidates, $disposable);
+			if (!$isDisposable) {
+				// temporary mail services use new domains all the time, but receive their mail on the
+				// same few mail servers: a domain whose mail server is a known service is disposable too
+				$mx = static::mailHosts($domain);
+				if ($mx === array()) {
+					$reason = __('The domain %s can not receive e-mail. Please check the address.', $domain);
+					return false;
+				}
+				foreach ((array)$mx as $host) {
+					if (static::_inMap(static::_domainAndParents(strtolower(rtrim($host, '.'))), $disposable)) {
+						$isDisposable = true;
+						break;
+					}
+				}
+			}
+			if ($isDisposable) {
+				$reason = __('Temporary / disposable e-mail addresses can not be used. Please use your real address.');
+				return false;
+			}
 		}
-		if ($s['email_block_free'] && array_intersect($candidates, static::domainList('free'))) {
+		if ($s['email_block_free'] && static::_inMap($candidates, static::domainMap('free'))) {
 			$reason = __('Free webmail addresses (%s) can not be used here.', $domain);
 			return false;
 		}
@@ -154,6 +173,63 @@ class AccessRules {
 			$lists[$name] = is_file($file) ? static::parseDomains(file_get_contents($file)) : array();
 		}
 		return $lists[$name];
+	}
+
+/**
+ * Domain list as lookup map (domain => true)
+ *
+ * @param string $name disposable or free
+ * @return array
+ */
+	public static function domainMap($name) {
+		static $maps = array();
+		if (!isset($maps[$name])) {
+			$maps[$name] = array_fill_keys(static::domainList($name), true);
+		}
+		return $maps[$name];
+	}
+
+/**
+ * Mail servers of a domain (MX, else the domain itself when it has an address), cached a day.
+ * array() when the domain can not receive mail, null when DNS does not work on this server.
+ *
+ * @param string $domain
+ * @return array|null
+ */
+	public static function mailHosts($domain) {
+		$override = Configure::read('AccessRules.mxOverride');
+		if (is_array($override) && array_key_exists($domain, $override)) {
+			return $override[$domain];
+		}
+		$cacheKey = 'mx_' . md5($domain);
+		$cached = Cache::read($cacheKey, 'access_rules');
+		if (is_array($cached)) {
+			return $cached['hosts'];
+		}
+		$hosts = array();
+		if (function_exists('getmxrr') && @getmxrr($domain, $mx) && $mx) {
+			$hosts = $mx;
+		} elseif (@checkdnsrr($domain, 'A') || @checkdnsrr($domain, 'AAAA')) {
+			$hosts = array($domain);
+		} elseif (!function_exists('getmxrr') || !@getmxrr('gmail.com', $test)) {
+			return null; // no working DNS here: do not judge
+		}
+		Cache::write($cacheKey, array('hosts' => $hosts), 'access_rules');
+		return $hosts;
+	}
+
+/**
+ * @param array $candidates
+ * @param array $map
+ * @return bool
+ */
+	protected static function _inMap($candidates, $map) {
+		foreach ($candidates as $c) {
+			if (isset($map[$c])) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 /**

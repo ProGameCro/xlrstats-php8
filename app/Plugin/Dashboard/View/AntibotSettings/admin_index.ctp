@@ -87,7 +87,7 @@ echo $this->Form->create('AntibotSetting', array(
 			. $this->Form->checkbox('AccessRule.' . $field) . ' ' . $label . '</label>'
 			. ($help !== '' ? '<p class="help-block">' . $help . '</p>' : '') . $fieldError($field) . '</div></div>';
 	};
-	echo $check('email_block_disposable', __('Block temporary / disposable e-mail addresses'), __('%d known services like mailinator.com, 10minutemail.com, yopmail.com, temp-mail.org', $disposableCount));
+	echo $check('email_block_disposable', __('Block temporary / disposable e-mail addresses'), __('%d known services like mailinator.com, 10minutemail.com, yopmail.com, temp-mail.org. New domains of these services are found by their mail server (MX); domains that can not receive e-mail are refused too.', $disposableCount));
 	echo $check('email_block_free', __('Block free webmail providers'), __('Gmail, Outlook / Hotmail, Yahoo, iCloud, GMX, Proton ... (%d domains). Most players use these: only switch this on if you really want company / own domain addresses only.', count($freeDomains)));
 	echo $this->Form->input('AccessRule.email_blocked', array('type' => 'textarea', 'rows' => 3, 'class' => 'input-xlarge', 'label' => array('class' => 'control-label', 'text' => __('Also block')), 'placeholder' => "spam-domain.com\nother.net", 'after' => '<p class="help-block">' . __('Domains, one per line (subdomains are blocked too).') . '</p></div>'));
 	echo $this->Form->input('AccessRule.email_allowed', array('type' => 'textarea', 'rows' => 2, 'class' => 'input-xlarge', 'label' => array('class' => 'control-label', 'text' => __('Always allow')), 'placeholder' => 'fragline.org', 'after' => '<p class="help-block">' . __('Exceptions: these domains are never blocked.') . '</p></div>'));
