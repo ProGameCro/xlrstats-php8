@@ -27,7 +27,7 @@ $serverInfo = $this->requestAction('server_info');
 
 ?>
 <?php
-// World map: Leaflet with free CARTO / OpenStreetMap tiles (no API key needed)
+// World map: Leaflet with free OpenStreetMap tiles (no API key needed)
 $this->Html->css('leaflet/leaflet', null, array('inline' => false));
 $this->Html->script('leaflet/leaflet', array('inline' => false));
 
@@ -56,10 +56,13 @@ foreach ($playerPositions as $marker) {
 			return;
 		}
 		var map = L.map('map_canvas', {worldCopyJump: true, scrollWheelZoom: false}).setView(data.server, 2);
-		L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (data.dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', {
-			subdomains: 'abcd',
+		// OpenStreetMap tiles: free, no API key. OSM wants to see which site uses them,
+		// so send the site origin (the page itself uses Referrer-Policy: same-origin).
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 			maxZoom: 18,
-			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>'
+			referrerPolicy: 'strict-origin-when-cross-origin',
+			className: data.dark ? 'map-tiles-dark' : '',
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
 		}).addTo(map);
 		map.on('focus click', function () { map.scrollWheelZoom.enable(); });
 
