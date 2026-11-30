@@ -39,6 +39,7 @@
 		echo $this->Html->script('jquery.dataTables.min'); //dataTables jQuery plugin
 		echo $this->Html->script('paging'); // bootstrap pagination plugin for dataTables
 		echo $this->Html->script('bootstrap.min'); //twitter bootstrap scripts
+		echo $this->Html->script('touch-tooltips'); // no sticky tooltips on touch screens
 		/* If we use cookies we must ask user permission by European law */
 		if (Configure::read('options.must_accept_cookies')) {
 			echo $this->Html->script('jquery.cookie.js');

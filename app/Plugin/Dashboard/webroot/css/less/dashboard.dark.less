@@ -284,3 +284,29 @@ a.editable-click {
   background: rgba(255, 255, 255, .06);
   border-color: @accent;
 }
+
+// Drop down menus (cog menu on phones): readable active / hover item
+.dropdown-menu > .active > a,
+.dropdown-menu > .active > a:hover,
+.dropdown-menu > .active > a:focus,
+.navbar .dropdown-menu > .active > a,
+.navbar-inverse .nav .dropdown-menu > .active > a,
+.navbar-inverse .nav .dropdown-menu > .active > a:hover {
+  color: #111;
+  background: @accent;
+  filter: none;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.navbar-inverse .nav .dropdown-menu > li > a:hover {
+  color: #111;
+  background: @accent;
+  filter: none;
+}
+.global-links-mini .dropdown-toggle .icon-cog {
+  color: @darkText;
+}
+.global-links-mini .open > .dropdown-toggle .icon-cog,
+.global-links-mini .dropdown-toggle:hover .icon-cog {
+  color: @accent;
+}

@@ -41,6 +41,7 @@
 		echo $this->Html->script('jquery.dataTables.min'); //dataTables
 		echo $this->Html->script('paging'); //dataTables Twitter Bootstrap Pagination
 		echo $this->Html->script('bootstrap.min'); //Twitter Bootstrap
+		echo $this->Html->script('touch-tooltips'); // no sticky tooltips on touch screens
 		// Load Scripts from plugin
 		echo $this->Html->script('Dashboard.bootstrap-editable.min'); //X-editable
 		echo $this->Html->script('Dashboard.dashboard'); //Custom Scripts

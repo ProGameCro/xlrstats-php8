@@ -33,6 +33,7 @@
 	echo $this->Html->script('jquery-3.7.1.min');
 		echo $this->Html->script('jquery-migrate-3.4.1.min'); //jQuery
 	echo $this->Html->script('bootstrap.min'); //Twitter Bootstrap
+	echo $this->Html->script('touch-tooltips'); // no sticky tooltips on touch screens
 	// Load CSS Files
 	// dark version for the "Dark" site theme (Dashboard > Options > theme)
 	echo $this->Html->css(strcasecmp((string)Configure::read('options.theme'), 'Dark') === 0 ? 'Dashboard.dashboard.dark' : 'Dashboard.dashboard');
