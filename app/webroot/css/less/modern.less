@@ -496,3 +496,10 @@ input[type=file]::file-selector-button {
 input[type=file]::file-selector-button:hover {
   border-color: @xlrAccent;
 }
+
+// Touch screens: Bootstrap puts a full screen .dropdown-backdrop under an open drop down.
+// In the collapsed menu the sub menu (Leagues, Servers) is part of the page, so the backdrop
+// covered it and taps on its links only closed it.
+.nav-collapse .dropdown-backdrop {
+  display: none;
+}
