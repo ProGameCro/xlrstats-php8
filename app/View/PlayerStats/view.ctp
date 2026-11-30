@@ -45,7 +45,7 @@ $myPage = false;
 			</div>
 			<div class="player-name">
 				<?php
-				if (isset($playerStats['UserDetails']['User.clan_tag'])) {
+				if (!empty($playerStats['UserDetails']['User.clan_tag'])) {
 					echo '<small>[' . h($playerStats['UserDetails']['User.clan_tag']) . ']</small> ';
 				}
 				echo $playerName;

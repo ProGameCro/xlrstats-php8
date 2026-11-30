@@ -26,7 +26,7 @@ class Option {
 	public $records = array(
 		array('id' => '1', 'group' => 'website', 'name' => 'license', 'value' => '', 'locked' => '1', 'description' => 'Your XLRstats license key'),
 		array('id' => '2', 'group' => 'server', 'name' => 'disqus_shortname', 'value' => '', 'locked' => '0', 'description' => '<b>[Empty]</b> Your <b>www.disqus.com shortname</b> to allow comments on several places'),
-		array('id' => '3', 'group' => 'server', 'name' => 'theme', 'value' => 'default', 'locked' => '0', 'description' => '<b>[default]</b> Theme'),
+		array('id' => '3', 'group' => 'server', 'name' => 'theme', 'value' => 'default', 'locked' => '0', 'description' => '<b>[default]</b> Theme: <i>default</i> or <i>Dark</i>'),
 		array('id' => '4', 'group' => 'server', 'name' => 'min_connections', 'value' => '10', 'locked' => '0', 'description' => '<b>[10]</b> Minimum number of connections before showing up in a league'),
 		array('id' => '5', 'group' => 'server', 'name' => 'min_kills', 'value' => '100', 'locked' => '0', 'description' => '<b>[100]</b> Minimum number of kills before showing up in a league'),
 		array('id' => '6', 'group' => 'server', 'name' => 'max_days', 'value' => '60', 'locked' => '0', 'description' => '<b>[60]</b> Maximum number of days before a player is considered M.I.A.'),

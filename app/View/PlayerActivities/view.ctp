@@ -57,7 +57,6 @@ $durations = $this->Js->value($duration);
                 type:'column',
                 marginRight:25,
                 marginBottom:125,
-                backgroundColor:'#fff'
             },
             credits:{
                 text:'xlrstats',

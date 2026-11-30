@@ -47,7 +47,6 @@ $months = $this->Js->value($month);
 				type: 'spline',
 				marginRight: 25,
 				marginBottom: 125,
-				backgroundColor: '#fff'
 			},
 			colors: [
 				'#587ca0'
@@ -108,7 +107,6 @@ $months = $this->Js->value($month);
 				type: 'spline',
 				marginRight: 25,
 				marginBottom: 125,
-				backgroundColor: '#fff'
 			},
 			colors: [
 				'#e5744b'

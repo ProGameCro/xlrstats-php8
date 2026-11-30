@@ -56,7 +56,7 @@ $this->set('title_for_layout', __('Login • XLRstats'));
 	</div>
 	<hr>
 	<div class="login-footer">
-		<div class="register">Need and account? <?php echo $this->Html->link(__('Register Here'), '/register'); ?></div>
+		<div class="register">Need an account? <?php echo $this->Html->link(__('Register Here'), '/register'); ?></div>
 		<div class="forgot-password"><?php echo $this->Html->link(__('I forgot my password'), array('action' => 'reset_password')); ?></div>
 		<div><?php echo $this->Html->link(__('Back to Stats Home'), '/'); ?></div>
 	</div>

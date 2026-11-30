@@ -174,6 +174,44 @@ servernumber: 1
 
 B3 commands in game (such as `!xlrtopstats`) then give the same results as the website.
 
+## Themes and mobile
+
+The site works on phones and tablets: the menu collapses into a button and wide tables
+scroll sideways inside their own box.
+
+Two themes are included:
+
+| Theme | |
+|---|---|
+| `default` | the original light XLRstats look |
+| `Dark` | dark colors, same layout |
+
+Select the theme in **Dashboard → Options → XLRstats Options → theme** (type `Dark` or
+`default`), then clear the cache (Dashboard → Maintenance). The Dashboard itself always uses
+its own light design.
+
+The older themes `DefaultDark` and `10Tr` in `app/View/Themed` come from the original package;
+they have their own, non-responsive layouts.
+
+### Changing the styles
+
+The stylesheets are compiled from the [less](https://lesscss.org) sources in
+`app/webroot/css/less` with lessc 1.7 (`npm install less@1.7.5`):
+
+```bash
+cd app/webroot/css
+lessc --compress less/xlrstats.generic.less > xlrstats.generic.css   # default theme
+lessc less/responsive.less > xlrstats.responsive.css                 # phone / tablet layout
+
+cd ../../View/Themed/Dark/webroot/css
+lessc --compress less/xlrstats.dark.less > xlrstats.generic.css      # Dark theme
+lessc less/xlrstats.responsive.dark.less > xlrstats.responsive.css
+```
+
+A new theme is a folder `app/View/Themed/<Name>/webroot` with its own `css/xlrstats.generic.css`
+(and optionally `css/xlrstats.responsive.css` and `js/highcharts-theme.js` for the chart colors).
+Files that a theme does not have are taken from the default theme.
+
 ## Upgrading an old install (PHP 5/7)
 
 1. Back up `app/Config/database.php`, `email.php`, `security.php` and `install`, and both databases.

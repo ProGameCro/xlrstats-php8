@@ -1,0 +1,194 @@
+//
+// XLRstats "Dark" theme
+// --------------------------------------------------
+// The complete XLRstats stylesheet, built from the same less sources as the default
+// theme with dark colors. Compile from this folder's parent (webroot/css):
+//   lessc less/xlrstats.dark.less > xlrstats.generic.css
+//
+// Select the theme in the Dashboard: Options > theme = Dark
+//
+
+@import "../../../../../../webroot/css/less/xlrstats.generic.less";
+
+// Paths: the theme stylesheet is served from /theme/Dark/css/
+@mainImgPath:    "../../../img";
+@themeImgPath:   "../../../img";
+@ranksImgPath:   "../../../img/ranks";
+@starsImgPath:   "../../../img/stars";
+@iconSpritePath:      "../../../img/glyphicons-halflings-grey.png";
+@iconWhiteSpritePath: "../../../img/glyphicons-halflings-white.png";
+@FontAwesomePath: "../../../font";
+
+// Palette
+@darkPage:     #0e1116;   // page background
+@darkBox:      #161a21;   // main container
+@darkPanel:    #1d222b;   // panels, tables
+@darkPanel2:   #232934;   // table stripes, headers
+@darkHover:    #2a313d;
+@darkBorder:   #2e3542;
+@darkText:     #c9d1dc;
+@darkMuted:    #8b96a8;
+@darkHeading:  #e8edf3;
+@accent:       #f5a711;   // XLRstats orange
+@accentLink:   #4fb3ff;
+
+// XLRstats variables
+@bodyBackground:        @darkPage;
+@containerColor:        @darkBox;
+@defaultBorderColor:    @darkBorder;
+@backgroundColor1:      #0b0d11;
+@textColor:             @darkText;
+@textColor2:            @darkMuted;
+@textColor3:            @darkMuted;
+@footerBackground:      #0b0d11;
+@footerBorder:          #000;
+@navBackgroundColor:    #0b0d11;
+@serverInfoBackground:  @darkPanel;
+@leagueBackground:      @darkPanel;
+@grayVeryLight:         @darkPanel2;
+@grayLighter:           @darkBorder;
+
+@tableBackground:          @darkPanel;
+@tableBackgroundAccent:    @darkPanel2;
+@tableBackgroundHover:     @darkHover;
+@tableBorder:              @darkBorder;
+@tableRowBorder:           @darkBorder;
+@dataTablesHeader:         @darkPanel2;
+@dataTablesHeaderBorder:   @darkBorder;
+@dataTablesHeaderSorting:  @darkHover;
+@dataTablesFooter:         @darkPanel2;
+@dataTablesFooterBorder:   @darkBorder;
+@paginationBackground:       @darkPanel;
+@paginationBorder:           @darkBorder;
+@paginationActiveBackground: @darkHover;
+
+// Bootstrap variables
+@linkColor:               @accentLink;
+@linkColorHover:          lighten(@accentLink, 12%);
+@headingsColor:           @darkHeading;
+@btnBackground:           #2a313d;
+@btnBackgroundHighlight:  #222833;
+@btnBorder:               @darkBorder;
+@inputBackground:         #0f1318;
+@inputBorder:             @darkBorder;
+@inputDisabledBackground: @darkPanel2;
+@placeholderText:         #6c7686;
+@dropdownBackground:      @darkPanel;
+@dropdownBorder:          @darkBorder;
+@dropdownDividerTop:      @darkBorder;
+@dropdownDividerBottom:   @darkPanel;
+@dropdownLinkColor:       @darkText;
+@hrBorder:                @darkBorder;
+@wellBackground:          @darkPanel2;
+@heroUnitBackground:      @darkPanel2;
+@popoverBackground:       @darkPanel;
+@popoverArrowColor:       @darkPanel;
+@warningBackground:       #3a3017;
+@errorBackground:         #3d1f22;
+@successBackground:       #1d3324;
+@infoBackground:          #17303d;
+
+// --------------------------------------------------
+// Rules with fixed light colors in the default sources
+// --------------------------------------------------
+body {
+  color: @darkText;
+}
+.player-short-stats,
+.player-info,
+.tab-content,
+.playerstats,
+.well,
+.modal,
+.modal-footer,
+.thumbnail,
+.dataTables_wrapper,
+.carousel-inner {
+  background-color: @darkPanel;
+  border-color: @darkBorder;
+}
+.modal-footer {
+  box-shadow: none;
+}
+.nav-tabs {
+  border-bottom-color: @darkBorder;
+}
+.nav-tabs > li > a:hover,
+.nav-tabs > li > a:focus {
+  background-color: @darkHover;
+  border-color: @darkBorder @darkBorder @darkBorder;
+}
+.nav-tabs > .active > a,
+.nav-tabs > .active > a:hover,
+.nav-tabs > .active > a:focus {
+  color: @darkHeading;
+  background-color: @darkPanel;
+  border-color: @darkBorder @darkBorder transparent;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.dropdown-menu > .active > a {
+  color: #111;
+  background: @accent;
+}
+.btn {
+  color: @darkText;
+  text-shadow: none;
+}
+.btn:hover,
+.btn:focus {
+  color: @darkHeading;
+}
+.progress {
+  background: #0b0d11;
+}
+.table th {
+  color: @darkHeading;
+}
+.table-hover tbody tr:hover > td,
+.table-hover tbody tr:hover > th {
+  background-color: @darkHover;
+}
+.close {
+  color: @darkText;
+  text-shadow: none;
+}
+.popover-title {
+  background-color: @darkPanel2;
+  border-bottom-color: @darkBorder;
+}
+.page-header {
+  border-bottom-color: @darkBorder;
+}
+legend {
+  color: @darkHeading;
+  border-bottom-color: @darkBorder;
+}
+code, pre {
+  background-color: #0f1318;
+  border-color: @darkBorder;
+  color: @darkText;
+}
+input, select, textarea, .uneditable-input {
+  color: @darkText;
+}
+.navbar-search .search-query {
+  background-color: #1d222b;
+  border-color: @darkBorder;
+  color: @darkText;
+}
+.alert {
+  color: @darkText;
+  border-color: @darkBorder;
+  text-shadow: none;
+}
+.server-info .server-name,
+.server-info .server-name-compact,
+.playerstats-tabs .tab-content {
+  background: @darkPanel;
+  border-color: @darkBorder;
+}
+.img-polaroid {
+  background-color: @darkPanel2;
+  border-color: @darkBorder;
+}

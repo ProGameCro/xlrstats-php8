@@ -1,0 +1,276 @@
+//
+// XLRstats responsive layer
+// --------------------------------------------------
+// Compiled to ../xlrstats.responsive.css (see "Themes" in the README):
+//   lessc less/responsive.less > xlrstats.responsive.css
+//
+// Desktop (>= 1040px): unchanged 1024px fixed grid from xlrstats.generic.css
+// Tablet  (768px - 1039px): narrower fixed grid (724px), collapsible navbar
+// Phone   (< 768px): single column, fluid, scrollable tables
+//
+
+@import "bootstrap/variables.less";
+@import "bootstrap/mixins.less";
+@import "variables.less";
+
+// Collapse the navbar below the desktop width
+@navbarCollapseWidth:        1039px;
+@navbarCollapseDesktopWidth: 1040px;
+
+// Tablet grid: 12 * 42px + 11 * 20px = 724px
+@xlrTabletColumnWidth: 42px;
+@xlrTabletGutterWidth: 20px;
+
+@import "bootstrap/responsive-navbar.less";
+
+// Never allow the page itself to scroll sideways
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+// ...but never squeeze icons, flags and rank images inside tables
+table img {
+  max-width: none;
+}
+
+// Tables are wrapped in this by the layout script (scroll sideways on small screens)
+.table-responsive-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-responsive-wrap > .table {
+  margin-bottom: 0;
+}
+
+// Visibility helpers
+.visible-phone { display: none !important; }
+
+// --------------------------------------------------
+// Tablet
+// --------------------------------------------------
+@media (min-width: 768px) and (max-width: 1039px) {
+
+  #grid > .core(@xlrTabletColumnWidth, @xlrTabletGutterWidth);
+  #grid > .input(@xlrTabletColumnWidth, @xlrTabletGutterWidth);
+
+  .container,
+  .navbar-static-top .container,
+  .navbar-fixed-top .container,
+  .navbar-fixed-bottom .container {
+    width: 724px;
+  }
+}
+
+// --------------------------------------------------
+// Tablet and phone: things that need the full width
+// --------------------------------------------------
+@media (max-width: 1039px) {
+
+  // Wide tables scroll inside their own box instead of stretching the page
+  .table-responsive-wrap,
+  .dataTables_wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  // Navbar: the Bootstrap 3 collapse script only toggles the "in" class
+  .nav-collapse.collapse.in {
+    height: auto;
+    overflow: visible;
+  }
+  .navbar .nav > li > a {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .navbar .btn-navbar {
+    margin: 8px 10px;
+  }
+  .navbar-search {
+    float: none;
+    margin: 8px 10px;
+  }
+  .navbar-search .search-query {
+    width: 100%;
+    box-sizing: border-box;
+    height: auto;
+  }
+  .nav-collapse .nav.pull-right {
+    float: none;
+  }
+
+  // Carousel is decorative: keep it short
+  .carousel .item img {
+    width: 100%;
+  }
+
+  // Player page: the stat boxes had fixed pixel widths for the 1024px layout
+  .player-short-stats {
+    min-height: 0;
+    padding: 10px;
+  }
+  .player-short-stats .span12 {
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .player-short-stats .pull-left {
+    float: none;
+  }
+  .box-large,
+  .box-midi,
+  .box-mini {
+    box-sizing: border-box;
+    min-height: 0;
+    padding-bottom: 8px;
+    border-right: 1px solid @tableRowBorder;
+    border-bottom: 1px solid @tableRowBorder;
+  }
+  .box-large {
+    width: 100%;
+    border-right: 0;
+  }
+  .box-midi { width: 33.333%; }
+  .box-mini { width: 25%; }
+  .rank-progress {
+    width: 60%;
+    margin: 10px auto;
+  }
+}
+
+// --------------------------------------------------
+// Phone
+// --------------------------------------------------
+@media (max-width: 767px) {
+
+  .visible-phone { display: inherit !important; }
+  .hidden-phone { display: none !important; }
+
+  body {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  // Fluid, single column grid
+  .container,
+  .container.boxed,
+  .navbar-static-top .container,
+  .navbar-fixed-top .container,
+  .navbar-fixed-bottom .container {
+    width: auto;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+  }
+  .row,
+  .thumbnails {
+    margin-left: 0;
+  }
+  [class*="span"],
+  .uneditable-input[class*="span"],
+  .row-fluid [class*="span"] {
+    float: none;
+    display: block;
+    width: 100%;
+    margin-left: 0;
+    box-sizing: border-box;
+  }
+  .span12,
+  .row-fluid .span12 {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .row-fluid [class*="offset"]:first-child {
+    margin-left: 0;
+  }
+  // Form fields as wide as the screen
+  input[class*="span"],
+  select[class*="span"],
+  textarea[class*="span"],
+  .uneditable-input {
+    display: block;
+    width: 100%;
+    min-height: 30px;
+    box-sizing: border-box;
+  }
+  .input-prepend input,
+  .input-append input,
+  .input-prepend input[class*="span"],
+  .input-append input[class*="span"] {
+    display: inline-block;
+    width: auto;
+  }
+
+  // Header: logo above the login links
+  .logo {
+    height: auto;
+    margin-bottom: 6px;
+  }
+  .logo img {
+    max-width: 220px;
+  }
+  .login-block {
+    float: none !important;
+    margin: 0 0 8px;
+  }
+
+  // Tables: keep cells on one line, the wrapper scrolls sideways
+  .table th,
+  .table td {
+    white-space: nowrap;
+  }
+
+  // Tabs wrap onto several lines
+  .nav-tabs > li {
+    float: left;
+  }
+  .nav-tabs > li > a {
+    padding: 6px 8px;
+  }
+
+  // Modals use the whole width
+  .modal {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    margin: 0;
+  }
+  .modal.fade.in {
+    top: 10px;
+  }
+
+  // Elements that bleed into the container padding
+  .stretch {
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+  .container.boxed {
+    padding-top: 10px;
+  }
+
+  // Player stat boxes: two per row
+  .box-midi,
+  .box-mini { width: 50%; }
+  .text-x-large {
+    font-size: 34px;
+    line-height: 40px;
+    margin-top: 10px;
+  }
+
+  // Footer columns stack
+  footer .row > [class*="span"] {
+    margin-bottom: 10px;
+  }
+
+  // Headings a bit smaller
+  h1 { font-size: 28px; line-height: 34px; }
+  h2 { font-size: 24px; line-height: 30px; }
+  h3 { font-size: 20px; line-height: 26px; }
+}

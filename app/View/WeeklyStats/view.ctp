@@ -46,7 +46,6 @@ $weeks = $this->Js->value($week);
 				type: 'spline',
 				marginRight: 25,
 				marginBottom: 125,
-				backgroundColor: '#fff'
 			},
 			colors: [
 				'#587ca0'
@@ -107,7 +106,6 @@ $weeks = $this->Js->value($week);
 				type: 'spline',
 				marginRight: 25,
 				marginBottom: 125,
-				backgroundColor: '#fff'
 			},
 			colors: [
 				'#e5744b'

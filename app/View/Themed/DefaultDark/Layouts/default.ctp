@@ -23,7 +23,7 @@
 		<!--[if IE]>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 		<![endif]-->
-		<title><?php echo $title_for_layout; ?></title>
+		<title><?php echo h($title_for_layout); ?></title>
 		<?php
 		echo $this->Html->meta('icon');
 

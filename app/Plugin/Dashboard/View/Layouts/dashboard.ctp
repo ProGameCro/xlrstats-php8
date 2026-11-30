@@ -89,7 +89,7 @@
 			<!-- Footer -->
 			<footer>
 				<div class="footer-content">
-					&copy; XLRstats 2013
+					&copy; XLRstats 2005-<?php echo max(2027, (int)date('Y')) ?>
 				</div>
 			</footer>
 			<!-- Footer Ends -->

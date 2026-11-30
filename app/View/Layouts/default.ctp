@@ -23,11 +23,13 @@
 		<!--[if IE]>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 		<![endif]-->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title><?php echo h($title_for_layout); ?></title>
 		<?php
 		echo $this->Html->meta('icon');
 
 		echo $this->Html->css('xlrstats.generic');
+		echo $this->Html->css('xlrstats.responsive'); // tablet / phone layout (shared by all themes)
 
 		echo $this->fetch('meta');
 		echo $this->fetch('css');
@@ -35,7 +37,7 @@
 		echo $this->Html->script('jquery-3.7.1.min');
 		echo $this->Html->script('jquery-migrate-3.4.1.min'); //jQuery library
 		echo $this->Html->script('jquery.dataTables.min'); //dataTables jQuery plugin
-		echo $this->Html->script('http://maps.google.com/maps/api/js?sensor=true'); //Google Maps jQuery plugin
+		echo $this->Html->script('https://maps.googleapis.com/maps/api/js'); //Google Maps jQuery plugin
 		echo $this->Html->script('jquery.ui.map.full.min.js'); //Google Maps jQuery plugin
 		echo $this->Html->script('markerclusterer'); //for Google Maps jQuery plugin
 		echo $this->Html->script('paging'); // bootstrap pagination plugin for dataTables
@@ -51,10 +53,16 @@
 		//echo $this->Html->script('less.min'); //Just for development
 
 		echo $this->fetch('script');
+		echo $this->Html->script('highcharts-theme'); // chart colors of the active theme (no-op by default)
 
 		?>
 		<script type='text/javascript'>
 			$(document).ready(function() {
+				// wide tables scroll inside their own box on small screens (see xlrstats.responsive.css)
+				$('table.table').not('.table-responsive-wrap table.table, .dataTables_wrapper table.table').wrap('<div class="table-responsive-wrap"></div>');
+				$(document).on('ajaxComplete', function () {
+					$('table.table').not('.table-responsive-wrap table.table, .dataTables_wrapper table.table').wrap('<div class="table-responsive-wrap"></div>');
+				});
 				$('[rel=tooltip]').tooltip();
 				$('[rel=popover]').popover();
 			});
@@ -216,7 +224,7 @@
 								<small>
 									<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank"><img
 											alt="Creative Commons License" style="border-width:0; vertical-align: text-bottom"
-											src="http://i.creativecommons.org/l/by-nc-sa/3.0/80x15.png"/></a> 2005-<?php echo date("Y") ?>
+											src="https://i.creativecommons.org/l/by-nc-sa/3.0/80x15.png"/></a> 2005-<?php echo max(2027, (int)date('Y')) ?>
 									<?php echo $this->Html->link('www.xlrstats.com', 'http://www.xlrstats.com', array('target' => '_blank')); ?>
 									<?php echo ' - ' . XLR_VERSION ?>
 									<?php echo ' - core v' . Configure::version() . ' -  ' ?>
