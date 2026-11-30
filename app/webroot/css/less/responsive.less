@@ -264,6 +264,102 @@ table img {
     margin-top: 10px;
   }
 
+  // Server header (home page): icon, buttons and name stacked and centered
+  .server-info .server-name {
+    min-height: 0;
+    padding: 10px;
+    text-align: center;
+  }
+  .server-info .server-name .span12 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+  .server-info .server-name .server-info-game-icon {
+    float: none;
+  }
+  .server-info .server-name .game-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 10px 0 0;
+  }
+  .server-info .server-name .server-info-buttons {
+    float: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .server-info .server-name .server-info-buttons form {
+    margin: 0;
+  }
+  .server-info .server-name h1 {
+    width: 100%;
+    margin: 10px 0 0;
+    font-size: 22px;
+    line-height: 28px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .server-info .server-name .slogan {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  // Server status boxes: two per row, equal heights
+  .row.server-info {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .row.server-info > [class*="span"] {
+    flex: 0 0 100%;
+  }
+  .row.server-info > .span3 {
+    flex: 0 0 50%;
+    width: 50%;
+    padding: 0 4px;
+    margin-bottom: 0;
+    display: flex;
+  }
+  .server-info .server-info-box {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 58px;
+    margin-bottom: 8px;
+    padding: 0 8px;
+  }
+  .server-info .server-info-box h5 {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .server-info .server-info-box .icon-2x {
+    font-size: 1.5em;
+  }
+
+  // Server header (other pages): name may wrap, donate button below it
+  .server-info .server-name-compact {
+    height: auto;
+    padding: 8px 10px;
+  }
+  .server-info .server-name-compact h1 {
+    font-size: 18px;
+    line-height: 26px;
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .server-info .server-name-compact h1 .pull-right {
+    float: none !important;
+    display: block;
+    margin-top: 6px;
+  }
+  .server-info .server-name-compact form {
+    margin: 0;
+  }
+
   // Footer columns stack
   footer .row > [class*="span"] {
     margin-bottom: 10px;
