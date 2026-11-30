@@ -1,0 +1,168 @@
+//
+// Modern look for the menu, slider arrows and buttons
+// (loaded last, uses the theme variables so it works for every theme)
+// --------------------------------------------------
+
+@xlrAccent: @navbarLinkBackgroundActive;
+
+// Main menu
+.navigation .navbar .nav > li > a {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: none;
+  padding-top: 11px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid transparent;
+  .transition(~"color .15s ease, background-color .15s ease, border-color .15s ease");
+}
+.navigation .navbar-inverse .nav > li > a:hover,
+.navigation .navbar-inverse .nav > li > a:focus {
+  color: #fff;
+  background-color: rgba(255, 255, 255, .06);
+  border-bottom-color: fade(@xlrAccent, 60%);
+}
+.navigation .navbar .nav > .active > a,
+.navigation .navbar .nav > .active > a:hover,
+.navigation .navbar .nav > .active > a:focus,
+.navbar .nav li.dropdown.open > .dropdown-toggle,
+.navbar .nav li.dropdown.active > .dropdown-toggle,
+.navbar .nav li.dropdown.open.active > .dropdown-toggle {
+  color: @xlrAccent;
+  background-color: rgba(255, 255, 255, .04);
+  border-bottom-color: @xlrAccent;
+}
+.navbar .nav li.dropdown > .dropdown-toggle .caret,
+.navbar .nav li.dropdown.active > .dropdown-toggle .caret,
+.navbar .nav li.dropdown.open > .dropdown-toggle .caret {
+  border-top-color: currentColor;
+  border-bottom-color: currentColor;
+}
+.navbar .dropdown-menu {
+  border-radius: 0 0 4px 4px;
+  margin-top: 0;
+}
+.navbar .dropdown-menu > li > a {
+  padding: 6px 18px;
+}
+
+// Slider arrows: small, semi-transparent, only clearly visible on hover
+.carousel-control {
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  font-size: 0;            // hide the ‹ › characters, the arrow is drawn below
+  line-height: 0;
+  color: #fff;
+  background: rgba(0, 0, 0, .5);
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  opacity: .55;
+  .transition(~"opacity .2s ease, background-color .2s ease");
+}
+.carousel-control:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -6px 0 0 -3px;
+  border-left: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  transform: rotate(45deg);
+}
+.carousel-control.right:before {
+  margin-left: -9px;
+  transform: rotate(-135deg);
+}
+.carousel-control.left { left: 15px; }
+.carousel-control.right { right: 15px; left: auto; }
+.carousel:hover .carousel-control { opacity: .85; }
+.carousel-control:hover,
+.carousel-control:focus {
+  opacity: 1;
+  color: #fff;
+  background: @xlrAccent;
+}
+
+// Buttons: flat, rounded, no gradients
+.btn {
+  font-weight: 600;
+  background-image: none;
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: none;
+  filter: none;
+  .transition(~"background-color .15s ease, border-color .15s ease, color .15s ease");
+}
+.btn:hover,
+.btn:focus {
+  background-position: 0 0;
+  background-image: none;
+}
+.btn.active,
+.btn:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .2);
+}
+.flat-btn(@bg; @fg: #fff) {
+  color: @fg;
+  background-color: @bg;
+  border-color: darken(@bg, 6%);
+  &:hover, &:focus, &.active, &:active, &.disabled, &[disabled] {
+    color: @fg;
+    background-color: darken(@bg, 8%);
+    border-color: darken(@bg, 12%);
+  }
+}
+.btn.btn-primary { .flat-btn(#1f7ae0); }
+.btn.btn-warning { .flat-btn(@xlrAccent, #1b1b1b); }
+.btn.btn-danger  { .flat-btn(#d9433f); }
+.btn.btn-success { .flat-btn(#2e9e55); }
+.btn.btn-info    { .flat-btn(#2a9bc4); }
+.btn.btn-inverse { .flat-btn(#2b2f36); }
+.btn-group > .btn:first-child { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+.btn-group > .btn:last-child,
+.btn-group > .dropdown-toggle { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+.btn-mini { padding: 3px 10px; font-size: 11px; letter-spacing: .03em; }
+
+// Server header buttons (players, connect, donate) in one neat row
+.server-info .server-name .server-info-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 40px;
+}
+.server-info .server-name .server-info-buttons > .btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.server-info .server-name .server-info-buttons form {
+  margin: 0;
+}
+.server-info .server-name .server-info-buttons > .btn-group > .btn,
+.server-info .server-name .server-info-buttons form .btn {
+  height: 30px;
+  padding: 4px 12px;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+.server-info .server-name .server-info-buttons input.btn {
+  width: auto !important;
+  font-size: 13px;
+}
+.server-info .server-name .server-info-buttons .open > .dropdown-menu {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px;
+}
+.server-info .server-name .server-info-buttons .dropdown-menu .btn {
+  padding: 4px 8px;
+}
