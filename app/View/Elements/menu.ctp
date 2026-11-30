@@ -26,34 +26,34 @@
 				<div class="nav-collapse collapse">
 					<ul class="nav">
 						<li>
-							<a href="<?php echo Configure::read('options.homelink') ?>">HOME</a>
+							<a href="<?php echo h(Configure::read('options.homelink')) ?>"><i class="icon-home"></i> HOME</a>
 						</li>
 						<li <?php if($this->name == 'Pages') echo 'class="active"'; ?>> <!-- if(isset($this->viewVars['page']) AND $this->viewVars['page'] == 'home') -->
-							<?php echo $this->Html->link(__('XLRSTATS'), array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'server' => Configure::read('server_id'), 'home')); ?>
+							<?php echo $this->Html->link('<i class="icon-bar-chart"></i> ' . __('XLRSTATS'), array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'server' => Configure::read('server_id'), 'home'), array('escape' => false)); ?>
 						</li>
 						<li class="dropdown <?php if($this->name == 'Leagues') echo 'active'; ?>">
-							<a href="#" class="dropdown-toggle" data-toggle="dropdown"><?php echo __('LEAGUES') ?> <b class="caret"></b></a>
+							<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="icon-trophy"></i> <?php echo __('LEAGUES') ?> <b class="caret"></b></a>
 							<ul class="dropdown-menu">
 								<?php echo $this->element('menu_leagues');  ?>
 							</ul>
 						</li>
 						<li <?php if($this->name == 'WeaponStats') echo 'class="active"'; ?>>
-							<?php echo $this->Html->link(__('WEAPONS'), array('plugin' => null, 'admin' => false, 'controller' => 'weapon_stats', 'action' => 'index', 'server' => Configure::read('server_id'))); ?>
+							<?php echo $this->Html->link('<i class="icon-screenshot"></i> ' . __('WEAPONS'), array('plugin' => null, 'admin' => false, 'controller' => 'weapon_stats', 'action' => 'index', 'server' => Configure::read('server_id')), array('escape' => false)); ?>
 						</li>
 						<li <?php if($this->name == 'MapStats') echo 'class="active"'; ?>>
-							<?php echo $this->Html->link(__('MAPS'), array('plugin' => null, 'admin' => false, 'controller'	=> 'map_stats', 'action' => 'index', 'server' => Configure::read('server_id'))); ?>
+							<?php echo $this->Html->link('<i class="icon-map-marker"></i> ' . __('MAPS'), array('plugin' => null, 'admin' => false, 'controller'	=> 'map_stats', 'action' => 'index', 'server' => Configure::read('server_id')), array('escape' => false)); ?>
 						</li>
 						<?php if (Configure::read('options.show_banlist')): ?>
 							<li <?php if($this->name == 'Penalties') echo 'class="active"'; ?>>
 								<?php
 								if (Configure::read('options.show_bans_only')) $penName = __('BANLIST');
 								else $penName = __('PENALTIES');
-								echo $this->Html->link($penName, array('plugin' => null, 'admin' => false, 'controller'	=> 'penalties', 'action' => 'index', 'server' => Configure::read('server_id'))); ?>
+								echo $this->Html->link('<i class="icon-legal"></i> ' . h($penName), array('plugin' => null, 'admin' => false, 'controller'	=> 'penalties', 'action' => 'index', 'server' => Configure::read('server_id')), array('escape' => false)); ?>
 							</li>
 						<?php endif; ?>
 						<?php if (Configure::read('globals.feed')): ?>
 							<li <?php if($this->name == 'Feeds') echo 'class="active"'; ?>>
-								<?php echo $this->Html->link(__('NEWS'), array('plugin' => null, 'admin' => false, 'controller' => 'feeds', 'action' => 'index', 'server' => Configure::read('server_id'))); ?>
+								<?php echo $this->Html->link('<i class="icon-rss"></i> ' . __('NEWS'), array('plugin' => null, 'admin' => false, 'controller' => 'feeds', 'action' => 'index', 'server' => Configure::read('server_id')), array('escape' => false)); ?>
 							</li>
 						<?php endif; ?>
 					</ul>
@@ -65,7 +65,7 @@
 							<ul class="nav pull-right">
 								<li class="divider-vertical"></li>
 								<li class="dropdown">
-									<a href="#" class="dropdown-toggle" data-toggle="dropdown"><?php echo __('SERVERS') ?> <b class="caret"></b></a>
+									<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="icon-hdd"></i> <?php echo __('SERVERS') ?> <b class="caret"></b></a>
 									<ul class="dropdown-menu uses-cookie">
 										<?php echo $this->element('menu_servers'); ?>
 									</ul>
@@ -75,7 +75,8 @@
 						endif;
 					endif;
 						echo $this->Form->create("PlayerStat", array('url' => '/' . Configure::read('server_id') . '/player_stats/search', 'class' => 'navbar-search pull-right'));
-						echo $this->Form->input("q", array('label' => false, 'class' => 'search-query span2', 'placeholder' => 'Player Search'));
+						echo '<i class="icon-search navbar-search-icon"></i>';
+						echo $this->Form->input("q", array('label' => false, 'div' => false, 'class' => 'search-query span2', 'placeholder' => __('Search player...'), 'autocomplete' => 'off'));
 						echo $this->Form->end();
 					?>
 				</div><!--/.nav-collapse -->

@@ -279,13 +279,19 @@ class PlayerStatsController extends AppController {
  */
 	public function search() {
 		if (isset($this->data['PlayerStat']['q'])) {
-			$searchData = $this->data['PlayerStat']['q'];
-			$result = $this->PlayerStat->find('all', array(
-					'conditions' => array(
-						'Player.name LIKE' => '%' . $searchData . '%',
-					),
-				)
-			);
+			$searchData = trim((string)$this->data['PlayerStat']['q']);
+			$result = array();
+			if ($searchData !== '') {
+				$result = $this->PlayerStat->find('all', array(
+						'conditions' => array(
+							'Player.name LIKE' => '%' . $searchData . '%',
+							'PlayerStat.hide' => 0,
+						),
+						'order' => array('PlayerStat.skill' => 'desc'),
+						'limit' => 60,
+					)
+				);
+			}
 
 			$this->set('searchData', $searchData);
 			$this->set('result', $result);
