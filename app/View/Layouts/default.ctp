@@ -69,20 +69,20 @@
 				$('[rel=tooltip]').tooltip();
 				$('[rel=popover]').popover();
 
-				// "Connect" button: start the game through Steam (steam://run/...//+connect ip:port, the
-				// link itself) and copy "/connect ip:port" as a fallback for the game console
+				// "Connect" button: the link itself joins the server (e.g. cod4://ip:port) when the game
+				// handles such links; "/connect ip:port" is copied as well, for the game console
 				$(document).on('click', '.server-connect', function (e) {
-					var $btn = $(this), text = $btn.attr('data-connect'), steam = $btn.attr('data-steam') === '1';
+					var $btn = $(this), text = $btn.attr('data-connect'), steam = $btn.attr('data-direct') === '1';
 					if (!steam) {
 						e.preventDefault();
 					}
 					var done = function () {
 						var label = $btn.find('.server-connect-label'), old = label.text();
-						label.text(steam ? 'Starting game...' : 'Copied!');
+						label.text(steam ? 'Joining...' : 'Copied!');
 						setTimeout(function () { label.text(old); }, 3000);
 					};
 					if (steam) {
-						// do not open a prompt window on top of Steam
+						// no prompt window on top of the game
 						if (navigator.clipboard && window.isSecureContext) {
 							navigator.clipboard.writeText(text).then(done, done);
 						} else {

@@ -204,6 +204,19 @@ its own light design.
 The older themes `DefaultDark` and `10Tr` in `app/View/Themed` come from the original package;
 they have their own, non-responsive layouts.
 
+### Connect button
+
+The *Connect* button on the server header opens `cod4://ip:port` for Call of Duty 4 and also copies
+`/connect ip:port`, to paste in the game console. A `cod4://` link only starts the game on
+computers where a program is registered for such links. Use another link format with
+(`{address}` is `ip:port`):
+
+```php
+Configure::write('App.connectUrl', 'cod4x://{address}');
+```
+
+Set it to `''` to only copy the command.
+
 ### Text logo
 
 To show your own name instead of the XLRstats logo image, add this to `app/Config/security.php`:
