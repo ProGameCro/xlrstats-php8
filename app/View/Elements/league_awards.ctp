@@ -44,10 +44,8 @@ $awards = $this->requestAction('leagues/getawards/' . $leaguenr);
 //pr($awards);
 
 if (!$awards[0][0]) {
-	echo '<div class ="alert">
-	<button type="button" class="close" data-dismiss="alert">&times;</button>
-	Empty League, no awards here...
-	</div>';
+	echo '<div class="empty-state"><i class="icon-trophy"></i><strong>' . __('No awards yet') . '</strong>'
+		. '<span>' . __('Awards appear as soon as players are in this league.') . '</span></div>';
 } else {
 	$result = array();
 
@@ -77,7 +75,7 @@ if (!$awards[0][0]) {
 		/* Deal with that array */
 		foreach ($result as $k => $v) {
 		?>
-			<div class="span2">
+			<div class="span2 award-card">
 				<table class="table table-bordered">
 					<tr><td style="text-align: center"><strong><?php echo ucwords($k) ?> Award</strong></td></tr>
 					<tr><td style="text-align: center"><?php echo $this->Html->image('medals/silhouettes/xlr_pro_default.png', array(

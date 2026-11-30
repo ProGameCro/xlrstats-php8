@@ -153,21 +153,23 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 </script>
 
 
-<div class="row">
-    <div class="span12" style="margin-top:-10px; margin-bottom:10px; text-align:center;">
-        <div class="text-info">
-			<?php echo $leagueValue[4]; ?>
-            <div class="pull-right">
-                <button data-toggle="button" rel="tooltip" data-original-title="<?php echo __('Click to toggle options'); ?>" class="btn btn-small" id="search-button">
-                    <i class="icon-cog"></i>
-                </button>
-            </div>
-        </div>
-    </div>
+<?php
+// side lists (last seen / M.I.A.): when they are empty the table uses the full width
+$sideHtml = $this->element('lastseen_shortlist', array('leagueID' => $leagueID, 'limit' => 5));
+if ($showMIA) {
+	$sideHtml .= $this->element('mia_shortlist', array('leagueID' => $leagueID, 'random' => true, 'limit' => 5));
+}
+$hasSide = trim(strip_tags($sideHtml, '<img>')) !== '';
+?>
+<div class="league-intro">
+	<p class="league-intro-text"><?php echo $leagueValue[4]; ?></p>
+	<button data-toggle="button" rel="tooltip" data-original-title="<?php echo __('Click to toggle options'); ?>" class="btn btn-small league-options-btn" id="search-button">
+		<i class="icon-cog"></i>
+	</button>
 </div>
 
-<div class="row">
-    <div class="span9">
+<div class="row league-page">
+    <div class="<?php echo $hasSide ? 'span9' : 'span12'; ?>">
         <table class="table table-bordered-v2" id="leaguestats">
             <thead>
 			<?php
@@ -210,26 +212,12 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
             </tfoot>
         </table>
     </div>
-    <div class="span3 pull-right">
-		<?php
-		echo $this->element('lastseen_shortlist', array(
-			'leagueID' => $leagueID,
-			'limit' => 5
-		));
-		?>
-
-		<?php
-		if ($showMIA) {
-			echo $this->element('mia_shortlist', array(
-				'leagueID' => $leagueID,
-				'random' => true,
-				'limit' => 5
-			));
-		}
-		?>
+    <?php if ($hasSide): ?>
+    <div class="span3 pull-right league-side">
+		<?php echo $sideHtml; ?>
     </div>
+    <?php endif; ?>
 </div>
-<hr>
 <div class="row">
     <div class="span12">
 		<?php

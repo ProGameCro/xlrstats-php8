@@ -644,3 +644,221 @@
     grid-template-columns: 1fr;
   }
 }
+
+// ---- league page -----------------------------------------------------------------------------------
+.league-intro {
+  position: relative;
+  margin: 4px 0 18px;
+  padding: 0 50px;
+  text-align: center;
+}
+.league-intro-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: @textColor2;
+}
+.league-options-btn {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin-top: -15px;
+}
+.league-options-btn.active {
+  color: #111;
+  background: @xlrAccent;
+  border-color: @xlrAccent;
+}
+.table-controls-top,
+.table-controls-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+.table-controls-top:before,
+.table-controls-top:after,
+.table-controls-bottom:before,
+.table-controls-bottom:after {
+  display: none;
+}
+.table-controls-bottom > [class*="span"] {
+  float: none;
+  width: auto;
+  margin-left: 0;
+}
+.table-controls-bottom > [class*="span"]:last-child {
+  margin-left: auto;
+}
+.dataTables_info {
+  font-size: 13px;
+  color: @textColor2;
+  white-space: nowrap;
+}
+.table-controls-bottom .dataTables_paginate {
+  margin: 0;
+}
+
+// sorted column: accent instead of blue
+table.table thead .sorting_asc,
+table.table thead .sorting_desc {
+  color: @xlrAccent;
+  background-color: fade(@xlrAccent, 10%);
+  box-shadow: inset 0 -2px 0 @xlrAccent;
+}
+table.table tbody td.sorting_1 {
+  background-color: fade(@xlrAccent, 4%);
+}
+
+// "no rows" message of DataTables
+.dataTables_wrapper td.dataTables_empty {
+  padding: 26px 10px;
+  text-align: center;
+  color: @textColor2;
+}
+// table foot line
+.table-bordered-v2 tfoot th {
+  padding: 10px 14px;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: @textColor2;
+}
+
+// empty state boxes (e.g. "No awards yet")
+.empty-state {
+  margin: 20px 0;
+  padding: 26px 20px;
+  text-align: center;
+  color: @textColor2;
+  border: 1px dashed fade(@xlrAccent, 45%);
+  border-radius: @cardRadius;
+  background: fade(@xlrAccent, 5%);
+}
+.empty-state i {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 28px;
+  color: @xlrAccent;
+}
+.empty-state strong {
+  display: block;
+  font-size: 16px;
+  color: @textColor;
+}
+.empty-state span {
+  font-size: 13px;
+}
+@media (max-width: 767px) {
+  .league-intro {
+    padding: 0 44px 0 0;
+    text-align: left;
+  }
+  .dataTables_info {
+    white-space: normal;
+  }
+}
+
+// side lists of the league page (Last seen, M.I.A.)
+.league-side .table {
+  overflow: hidden;
+  border: 0;
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+}
+.league-side .table thead th {
+  position: relative;
+  padding: 14px 14px 10px;
+  font-family: @headingsFontFamily;
+  font-size: 15px;
+  letter-spacing: .08em;
+  color: @textColor;
+  border-top: 3px solid @xlrAccent;
+}
+.league-side .table td {
+  padding: 8px 14px;
+}
+.league-side .table tfoot th,
+.league-side .table tfoot td {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+// award cards
+.award-card .table {
+  overflow: hidden;
+  border: 0;
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+  .transition(~"transform .15s ease, box-shadow .15s ease");
+}
+.award-card .table:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .28);
+}
+.award-card .table th {
+  padding: 12px 8px 10px;
+  font-family: @headingsFontFamily;
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-align: center;
+  color: @textColor;
+  border-top: 3px solid @xlrAccent;
+}
+.award-card .table td {
+  border-left: 0;
+  border-right: 0;
+}
+
+// table foot of the league table: one line, wraps nicely
+.table-bordered-v2 tfoot th > .pull-left,
+.table-bordered-v2 tfoot th > .pull-right {
+  float: none;
+  display: block;
+}
+@media (min-width: 768px) {
+  .table-bordered-v2 tfoot th {
+    display: table-cell;
+  }
+  .table-bordered-v2 tfoot th > .pull-right {
+    margin-top: 2px;
+  }
+}
+
+// pagination inside the box: never cut off
+.table-controls-bottom {
+  padding-right: 14px;
+}
+.dataTables_wrapper .dataTables_paginate ul {
+  margin: 0;
+}
+.table-controls-top,
+.table-controls-bottom {
+  box-sizing: border-box;
+  width: 100%;
+}
+.dataTables_wrapper > div.dataTables_paginate {
+  margin: 12px 14px;
+}
+
+// phones: the table scrolls sideways, the empty message and the foot text stay in view
+@media (max-width: 767px) {
+  .dataTables_wrapper td.dataTables_empty {
+    text-align: left;
+  }
+  .dataTables_wrapper td.dataTables_empty,
+  .table-bordered-v2 tfoot th > div {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 60px);
+    white-space: normal;
+  }
+  .table-bordered-v2 tfoot th > div {
+    left: 14px;
+  }
+  .table-bordered-v2 tfoot th {
+    white-space: normal;
+  }
+}
