@@ -390,3 +390,63 @@
     letter-spacing: .2em;
   }
 }
+
+// --------------------------------------------------
+// User menu (Howdy ...): "My Soldiers" sub menu
+// --------------------------------------------------
+.login-block .dropdown-menu {
+  min-width: 180px;
+}
+// open to the left of the menu instead of on top of it
+.login-block .dropdown-submenu.pull-left > .dropdown-menu {
+  top: -6px;
+  left: auto;
+  right: 100%;
+  margin: 0 4px 0 0;
+  border-radius: 6px;
+}
+.login-block .dropdown-submenu .nav-header {
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  white-space: nowrap;
+}
+// phone: no hover, and no room on the left: show the list inside the menu
+@media (max-width: 767px) {
+  .login-block .dropdown-submenu > a:after {
+    display: none;
+  }
+  .login-block .dropdown-submenu > .dropdown-menu,
+  .login-block .dropdown-submenu.pull-left > .dropdown-menu {
+    position: static;
+    display: block;
+    float: none;
+    margin: 0;
+    padding: 0 0 4px 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .login-block .dropdown-submenu:hover > a {
+    color: inherit;
+    background: transparent;
+  }
+}
+
+// Submit buttons without a class: same look as the other buttons
+input[type=submit]:not(.btn),
+button[type=submit]:not(.btn) {
+  padding: 6px 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #1f7ae0;
+  border: 1px solid #1a6cc7;
+  border-radius: 4px;
+  cursor: pointer;
+}
+input[type=submit]:not(.btn):hover,
+button[type=submit]:not(.btn):hover {
+  background: #1a6cc7;
+}

@@ -171,5 +171,5 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 			<?php echo $this->Html->link(__d('users', 'Change your password'), array('action' => 'change_password')); ?>
 		</p>
 	</fieldset>
-	<?php echo $this->Form->end(__d('users', 'Submit')); ?>
+	<?php echo $this->Form->end(array('label' => __d('users', 'Save'), 'class' => 'btn btn-primary')); ?>
 </div>

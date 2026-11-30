@@ -37,7 +37,11 @@
 
 		<ul class="dropdown-menu">
 			<li>
-				<?php if ($user['Group']['name'] == 'Super Admin' || $isAuthorized):?>
+				<?php
+				// only admins: regular users are members of a server group too, but have no dashboard access
+				$isDashboardUser = $user['Group']['name'] == 'Super Admin'
+					|| ($isAuthorized && in_array($user['Group']['name'], (array)Configure::read('globals.advanced.serverGroupAdmins'), true));
+				if ($isDashboardUser): ?>
 					<a href="<?php echo $this->request->base . '/dashboard' ?>">Dashboard</a>
 				<?php endif; ?>
 				<a href="<?php echo $this->request->base . '/users/edit' ?>">Profile</a>
