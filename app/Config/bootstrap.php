@@ -285,6 +285,11 @@ CakePlugin::load('Users', array('routes' => true));
 // Sender of the verification / password reset e-mails. Set App.defaultEmail in security.php,
 // otherwise noreply@<your site>: a sender on another domain (the old default was
 // noreply@xlrstats.com) fails SPF/DMARC checks and the mail is rejected or marked as spam.
+App::uses('MailSettings', 'Lib');
+if (MailSettings::sender()) {
+	// sender from Dashboard > Mail
+	Configure::write('App.defaultEmail', MailSettings::sender());
+}
 if (!Configure::read('App.defaultEmail')) {
 	$mailHost = parse_url((string)Configure::read('App.mailBaseUrl'), PHP_URL_HOST);
 	if (!$mailHost && isset($_SERVER['HTTP_HOST']) && preg_match('/^[a-z0-9.\-]+(:\d+)?$/i', $_SERVER['HTTP_HOST'])) {

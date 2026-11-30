@@ -235,7 +235,7 @@ Files that a theme does not have are taken from the default theme.
 
 ## Upgrading an old install (PHP 5/7)
 
-1. Back up `app/Config/database.php`, `email.php`, `security.php` and `install`, and both databases.
+1. Back up `app/Config/database.php`, `email.php`, `security.php`, `mail_settings.php` (if it exists) and `install`, and both databases.
 2. Replace the files with this version, then put those 4 files back.
 3. In `app/Config/database.php`, add `#[\AllowDynamicProperties]` on the line above
    `class DATABASE_CONFIG {` and add this line to the `$default` array:
@@ -258,14 +258,15 @@ on the next login.
   is not set. With nginx, check the `try_files` line.
 - **No statistics**: check the B3 database details in Dashboard → Servers, and check that the B3
   xlrstats plugin actually writes data (the `xlr_playerstats` table).
-- **The registration confirmation e-mail does not arrive**: PHP `mail()` does not work on the server
-  (the reason is written to `app/tmp/logs/error.log`). Install sendmail/postfix or configure SMTP in
-  `app/Config/email.php`. Also check the spam folder: the e-mails are sent from `noreply@<your site>`.
-  To use another sender address (it should be on your own domain, otherwise SPF/DMARC checks
-  fail), add to `app/Config/security.php`:
-  ```php
-  Configure::write('App.defaultEmail', 'stats@example.com');
-  ```
+- **The registration confirmation e-mail does not arrive**: open **Dashboard → Mail** (Super Admin),
+  choose a provider (Gmail, Brevo, Mailgun, SendGrid, Zoho, a cPanel mailbox or any SMTP server) and
+  click *Save and send test mail*. The page shows the error when sending fails. Many VPS / cloud
+  providers block outgoing port 25, so the server's own PHP `mail()` never delivers: use an SMTP
+  provider then. Errors are also written to `app/tmp/logs/error.log`. Check the spam folder, and use
+  a sender address on your own domain (or the provider's address, e.g. with Gmail), otherwise
+  SPF/DMARC checks fail. The settings are stored in `app/Config/mail_settings.php` (the SMTP password
+  encrypted). Without them, `app/Config/email.php` is used, and the sender can be set in
+  `app/Config/security.php` with `Configure::write('App.defaultEmail', 'stats@example.com');`.
 - **Error details**: `app/tmp/logs/error.log`. For temporary debugging set
   `Configure::write('debug', 1);` in `app/Config/core.php`, but **never** leave it on for a public site.
 

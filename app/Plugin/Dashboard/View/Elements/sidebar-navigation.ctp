@@ -43,7 +43,7 @@
 
 	<!-- Accordion Menu -->
 	<?php
-	$globalMenuItems = array ('Servers', 'ServerGroups', 'Users', 'Options', 'Maintenance');
+	$globalMenuItems = array ('Servers', 'ServerGroups', 'Users', 'Options', 'Maintenance', 'MailSettings');
 	//pr(array($this->name, $this->action));
 	if (!in_array($this->name, $globalMenuItems) || ($this->name == 'Servers' && $this->action == 'admin_edit')):
 	?>

@@ -267,6 +267,12 @@ unset($forceHttps, $isHttps, $host, $baseHost, $uri, $session);
 	Configure::write('Asset.timestamp', 'force');
 
 /**
+ * AES encryption (Security::encrypt(), the 'aes' cookie type) with OpenSSL.
+ * Without this CakePHP uses mcrypt, which was removed in PHP 7.2.
+ */
+	Configure::write('Security.useOpenSsl', true);
+
+/**
  * Compress CSS output by removing comments, whitespace, repeating tags, etc.
  * This requires a/var/cache directory to be writable by the web server for caching.
  * and /vendors/csspp/csspp.php

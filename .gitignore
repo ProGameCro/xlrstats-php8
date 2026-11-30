@@ -7,6 +7,7 @@ app/tmp/**
 /app/[Cc]onfig/email.php
 /app/[Cc]onfig/security.php
 /app/[Cc]onfig/install
+/app/[Cc]onfig/mail_settings.php
 
 !empty
 

@@ -720,6 +720,12 @@ class UsersController extends UsersAppController {
 			Router::fullBaseUrl(Configure::read('App.mailBaseUrl'));
 		}
 		App::uses('CakeEmail', 'Network/Email');
+		// provider set in Dashboard > Mail
+		App::uses('MailSettings', 'Lib');
+		$mailConfig = MailSettings::emailConfig();
+		if ($mailConfig) {
+			return new CakeEmail($mailConfig);
+		}
 		$emailConfig = Configure::read('Users.emailConfig');
 		if ($emailConfig) {
 			return new CakeEmail($emailConfig);
