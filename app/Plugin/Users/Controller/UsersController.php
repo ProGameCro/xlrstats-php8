@@ -598,14 +598,21 @@ class UsersController extends UsersAppController {
 		$options = array_merge($defaults, $options);
 
 		$Email = $this->_getMailInstance();
-		$Email->to($userData[$this->modelClass]['email'])
-			->from($options['from'])
-			->subject($options['subject'])
-			->template($options['template'], $options['layout'])
-			->viewVars(array(
-			'model' => $this->modelClass,
-				'user' => $userData))
-			->send();
+		try {
+			$Email->to($userData[$this->modelClass]['email'])
+				->from($options['from'])
+				->subject($options['subject'])
+				->template($options['template'], $options['layout'])
+				->viewVars(array(
+				'model' => $this->modelClass,
+					'user' => $userData))
+				->send();
+		} catch (Exception $e) {
+			// the account exists already: do not end in an error page, log why the mail failed
+			CakeLog::write('error', 'Verification e-mail to ' . $userData[$this->modelClass]['email'] . ' could not be sent: ' . $e->getMessage());
+			return false;
+		}
+		return true;
 	}
 
 /**
@@ -631,15 +638,21 @@ class UsersController extends UsersAppController {
 			if (!empty($user)) {
 
 				$Email = $this->_getMailInstance();
-				$Email->to($user[$this->modelClass]['email'])
-					->from($options['from'])
-					->subject($options['subject'])
-					->template($options['template'], $options['layout'])
-					->viewVars(array(
-					'model' => $this->modelClass,
-					'user' => $this->User->data,
-						'token' => $this->User->data[$this->modelClass]['password_token']))
-					->send();
+				try {
+					$Email->to($user[$this->modelClass]['email'])
+						->from($options['from'])
+						->subject($options['subject'])
+						->template($options['template'], $options['layout'])
+						->viewVars(array(
+						'model' => $this->modelClass,
+						'user' => $this->User->data,
+							'token' => $this->User->data[$this->modelClass]['password_token']))
+						->send();
+				} catch (Exception $e) {
+					CakeLog::write('error', 'Password reset e-mail to ' . $user[$this->modelClass]['email'] . ' could not be sent: ' . $e->getMessage());
+					$this->Session->setFlash(__d('users', 'The e-mail could not be sent. Please contact the site admin.'));
+					$this->redirect($admin ? array('action' => 'index', 'admin' => true) : array('action' => 'login'));
+				}
 
 				if ($admin) {
 					$this->Session->setFlash(sprintf(

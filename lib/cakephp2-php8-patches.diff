@@ -166,6 +166,15 @@ diff -ru '--exclude=Test' a/lib/Cake/Network/Email/MailTransport.php b/lib/Cake/
  		$this->_mail($to, $subject, $message, $headers, $params);
  
  		$headers .= $eol . 'Subject: ' . $subject;
+@@ -70,6 +70,8 @@
+  * @return void
+  */
+ 	protected function _mail($to, $subject, $message, $headers, $params = null) {
++		// so error_get_last() below reports the mail() error, not an older one
++		error_clear_last();
+ 		if (ini_get('safe_mode')) {
+ 			//@codingStandardsIgnoreStart
+ 			if (!@mail($to, $subject, $message, $headers)) {
 diff -ru '--exclude=Test' a/lib/Cake/Utility/Debugger.php b/lib/Cake/Utility/Debugger.php
 --- a/lib/Cake/Utility/Debugger.php
 +++ b/lib/Cake/Utility/Debugger.php

@@ -156,8 +156,11 @@ class AppUsersController extends UsersController {
 
 			$user = $this->User->register($this->request->data);
 			if ($user !== false) {
-				$this->_sendVerificationEmail($this->User->data);
-				$this->Session->setFlash(__d('users', 'Your account has been created. You should receive an e-mail shortly to authenticate your account. Once validated you will be able to login.'));
+				if ($this->_sendVerificationEmail($this->User->data)) {
+					$this->Session->setFlash(__d('users', 'Your account has been created. You should receive an e-mail shortly to authenticate your account. Once validated you will be able to login.'));
+				} else {
+					$this->Session->setFlash(__d('users', 'Your account has been created, but the verification e-mail could not be sent. Please contact the site admin.'));
+				}
 				$this->redirect(array('action' => 'login'));
 			} else {
 				unset($this->request->data[$this->modelClass]['password']);

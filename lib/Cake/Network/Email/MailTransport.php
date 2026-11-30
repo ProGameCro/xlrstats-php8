@@ -70,6 +70,8 @@ class MailTransport extends AbstractTransport {
  * @return void
  */
 	protected function _mail($to, $subject, $message, $headers, $params = null) {
+		// so error_get_last() below reports the mail() error, not an older one
+		error_clear_last();
 		if (ini_get('safe_mode')) {
 			//@codingStandardsIgnoreStart
 			if (!@mail($to, $subject, $message, $headers)) {

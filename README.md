@@ -258,8 +258,14 @@ on the next login.
   is not set. With nginx, check the `try_files` line.
 - **No statistics**: check the B3 database details in Dashboard → Servers, and check that the B3
   xlrstats plugin actually writes data (the `xlr_playerstats` table).
-- **The registration confirmation e-mail does not arrive**: PHP `mail()` does not work on the server.
-  Install sendmail/postfix or configure SMTP in `app/Config/email.php`.
+- **The registration confirmation e-mail does not arrive**: PHP `mail()` does not work on the server
+  (the reason is written to `app/tmp/logs/error.log`). Install sendmail/postfix or configure SMTP in
+  `app/Config/email.php`. Also check the spam folder: the e-mails are sent from `noreply@<your site>`.
+  To use another sender address (it should be on your own domain, otherwise SPF/DMARC checks
+  fail), add to `app/Config/security.php`:
+  ```php
+  Configure::write('App.defaultEmail', 'stats@example.com');
+  ```
 - **Error details**: `app/tmp/logs/error.log`. For temporary debugging set
   `Configure::write('debug', 1);` in `app/Config/core.php`, but **never** leave it on for a public site.
 

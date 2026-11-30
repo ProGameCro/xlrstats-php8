@@ -282,5 +282,16 @@ Configure::config('xlrstats', new PhpReader(APP . 'Config/xlrstats/'));
 Configure::write('Users.roles', array('admin' => 'Admin', 'registered' => 'Registered'));
 Configure::write('Users.emailConfig', 'default');
 CakePlugin::load('Users', array('routes' => true));
-Configure::write('App.defaultEmail', 'noreply@xlrstats.com');
+// Sender of the verification / password reset e-mails. Set App.defaultEmail in security.php,
+// otherwise noreply@<your site>: a sender on another domain (the old default was
+// noreply@xlrstats.com) fails SPF/DMARC checks and the mail is rejected or marked as spam.
+if (!Configure::read('App.defaultEmail')) {
+	$mailHost = parse_url((string)Configure::read('App.mailBaseUrl'), PHP_URL_HOST);
+	if (!$mailHost && isset($_SERVER['HTTP_HOST']) && preg_match('/^[a-z0-9.\-]+(:\d+)?$/i', $_SERVER['HTTP_HOST'])) {
+		$mailHost = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
+	}
+	$mailHost = preg_replace('/^www\./i', '', (string)$mailHost);
+	Configure::write('App.defaultEmail', 'noreply@' . ($mailHost && strpos($mailHost, '.') !== false ? $mailHost : 'localhost.localdomain'));
+	unset($mailHost);
+}
 
