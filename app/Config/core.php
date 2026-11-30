@@ -222,7 +222,8 @@ if (file_exists(APP . DS . 'Config' . DS . 'security.php')) {
  * Set to `true` to apply timestamps when debug > 0. Set to 'force' to always enable
  * timestamping regardless of debug value.
  */
-	//Configure::write('Asset.timestamp', true);
+	// Add the file time to css/js urls, so browsers load new versions after an update
+	Configure::write('Asset.timestamp', 'force');
 
 /**
  * Compress CSS output by removing comments, whitespace, repeating tags, etc.
