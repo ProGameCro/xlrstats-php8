@@ -1,0 +1,286 @@
+//
+// Dashboard, login and register pages for the "Dark" site theme
+// --------------------------------------------------
+// Compile from webroot/css:
+//   lessc --compress less/dashboard.dark.less > dashboard.dark.css
+// Loaded instead of dashboard.css when Options > theme is "Dark".
+//
+
+@import "dashboard.less";
+
+// Palette (same as the Dark site theme)
+@darkPage:     #0e1116;
+@darkBox:      #161a21;
+@darkPanel:    #1d222b;
+@darkPanel2:   #232934;
+@darkHover:    #2a313d;
+@darkBorder:   #2e3542;
+@darkText:     #c9d1dc;
+@darkMuted:    #8b96a8;
+@darkHeading:  #e8edf3;
+@accent:       #f5a711;
+@accentLink:   #4fb3ff;
+
+// Dashboard variables
+@sidebarBorderColor:      @darkBorder;
+@mainContainerColor:      @darkBox;
+@mainContentBackground:   @darkPanel;
+@footerBackground:        #0b0d11;
+@footerBorder:            @darkBorder;
+@sidebarMobileBackground: @darkBox;
+@loginBackgroundColor:    @darkPage;
+@loginBackgroundImage:    url("../../theme/Dark/img/background-topo.jpg");
+@loginBoxBackground:      @darkPanel;
+@loginInputBackground:    #0f1318;
+@loginInputColor:         @darkText;
+@logoBorder:              #000;
+@globalLinksBorder:       @darkBorder;
+
+// Bootstrap variables
+@bodyBackground:          @darkPage;
+@textColor:               @darkText;
+@grayDark:                @darkText;
+@gray:                    @darkMuted;
+@grayLight:               @darkMuted;
+@grayLighter:             @darkBorder;
+@linkColor:               @accentLink;
+@linkColorHover:          lighten(@accentLink, 12%);
+@headingsColor:           @darkHeading;
+@hrBorder:                @darkBorder;
+@tableBackground:         transparent;
+@tableBackgroundAccent:   @darkPanel2;
+@tableBackgroundHover:    @darkHover;
+@tableBorder:             @darkBorder;
+@btnBackground:           #2a313d;
+@btnBackgroundHighlight:  #222833;
+@btnBorder:               @darkBorder;
+@inputBackground:         #0f1318;
+@inputBorder:             @darkBorder;
+@inputDisabledBackground: @darkPanel2;
+@placeholderText:         #6c7686;
+@dropdownBackground:      @darkPanel;
+@dropdownBorder:          @darkBorder;
+@dropdownDividerTop:      @darkBorder;
+@dropdownDividerBottom:   @darkPanel;
+@dropdownLinkColor:       @darkText;
+@dropdownLinkColorHover:  #111;
+@dropdownLinkBackgroundHover: @accent;
+@wellBackground:          @darkPanel2;
+@heroUnitBackground:      @darkPanel2;
+@popoverBackground:       @darkPanel;
+@popoverArrowColor:       @darkPanel;
+@popoverTitleBackground:  @darkPanel2;
+@navbarInverseBackground:          #0b0d11;
+@navbarInverseBackgroundHighlight: #0b0d11;
+@navbarInverseBorder:              #000;
+@navbarInverseLinkColorActive:     @accent;
+@navbarInverseLinkBackgroundActive: transparent;
+@warningBackground:       #3a3017;
+@warningText:             #f0c674;
+@warningBorder:           #5a4a20;
+@errorBackground:         #3d1f22;
+@errorText:               #ff8a8a;
+@errorBorder:             #5c2b30;
+@successBackground:       #1d3324;
+@successText:             #8fd19e;
+@successBorder:           #2c4f37;
+@infoBackground:          #17303d;
+@infoText:                #8ccfee;
+@infoBorder:              #24475a;
+
+// --------------------------------------------------
+// Rules with fixed light colors
+// --------------------------------------------------
+body {
+  color: @darkText;
+}
+.main-content {
+  box-shadow: none;
+}
+.page-header,
+legend {
+  border-bottom-color: @darkBorder;
+}
+legend {
+  color: @darkHeading;
+}
+blockquote {
+  border-left-color: @darkBorder;
+}
+blockquote small {
+  color: @darkMuted;
+}
+.form-actions {
+  background-color: @darkPanel2;
+  border-top-color: @darkBorder;
+}
+input, select, textarea, .uneditable-input {
+  color: @darkText;
+}
+select {
+  background-color: #0f1318;
+  border-color: @darkBorder;
+}
+.btn {
+  color: @darkText;
+  text-shadow: none;
+}
+.btn:hover,
+.btn:focus {
+  color: @darkHeading;
+}
+.close {
+  color: @darkText;
+  text-shadow: none;
+}
+.table th {
+  color: @darkHeading;
+}
+.table-striped tbody > tr:nth-child(odd) > td,
+.table-striped tbody > tr:nth-child(odd) > th {
+  background-color: @darkPanel2;
+}
+.pagination ul > li > a,
+.pagination ul > li > span {
+  background-color: @darkPanel;
+  border-color: @darkBorder;
+}
+.pagination ul > li > a:hover,
+.pagination ul > .active > a,
+.pagination ul > .active > span {
+  background-color: @darkHover;
+}
+.pagination ul > .disabled > span,
+.pagination ul > .disabled > a {
+  color: @darkMuted;
+  background-color: @darkPanel;
+}
+.nav-tabs {
+  border-bottom-color: @darkBorder;
+}
+.nav-tabs > li > a:hover {
+  background-color: @darkHover;
+  border-color: @darkBorder;
+}
+.nav-tabs > .active > a,
+.nav-tabs > .active > a:hover {
+  color: @darkHeading;
+  background-color: @darkPanel;
+  border-color: @darkBorder @darkBorder transparent;
+}
+.well,
+.img-polaroid,
+.thumbnail {
+  background-color: @darkPanel2;
+  border-color: @darkBorder;
+}
+.modal {
+  background-color: @darkPanel;
+  border-color: @darkBorder;
+}
+.modal-header {
+  border-bottom-color: @darkBorder;
+}
+.modal-footer {
+  background-color: @darkPanel2;
+  border-top-color: @darkBorder;
+  box-shadow: none;
+}
+.alert {
+  text-shadow: none;
+}
+code, pre {
+  color: @darkText;
+  background-color: #0f1318;
+  border-color: @darkBorder;
+}
+
+// Sidebar
+.sidebar,
+.main-container {
+  color: @darkText;
+}
+.accordionMod .accordion-group {
+  border-color: @darkBorder;
+}
+.accordionMod a,
+.admin-option a {
+  color: @darkText;
+}
+.accordionMod .accordion-toggle:hover,
+.accordionMod .accordion-toggle.current {
+  color: @accent;
+  background-color: @darkHover;
+}
+.accordionMod .accordion-inner {
+  border-top-color: @darkBorder;
+}
+
+// Login / register box
+.login-box {
+  border: 1px solid @darkBorder;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
+}
+.login-box input[type=email],
+.login-box input[type=password],
+.login-box input[type=text] {
+  border-color: @darkBorder;
+  box-shadow: none;
+}
+.login-box input:focus {
+  border-color: @accent;
+}
+.login-box hr {
+  border-top-color: @darkBorder;
+  border-bottom-color: transparent;
+}
+.login-footer,
+.login-box h4 {
+  color: @darkMuted;
+}
+
+// DataTables
+.dataTables_info,
+.dataTables_filter,
+.dataTables_length {
+  color: @darkMuted;
+}
+
+// X-editable
+.editable-click,
+a.editable-click {
+  color: @accentLink;
+  border-bottom-color: @accentLink;
+}
+.editable-empty,
+.editable-empty:hover {
+  color: #d9534f;
+}
+.popover {
+  color: @darkText;
+}
+
+// Flat buttons like the main site
+.btn-primary {
+  color: #fff;
+  background: #1f7ae0;
+  border-color: #1a6cc7;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
+  color: #fff;
+  background: #1a6cc7;
+}
+.navbar-inverse .btn-navbar {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .15);
+  box-shadow: none;
+}
+.navbar-inverse .btn-navbar:hover,
+.navbar-inverse .btn-navbar:focus,
+.navbar-inverse .btn-navbar:active {
+  background: rgba(255, 255, 255, .06);
+  border-color: @accent;
+}

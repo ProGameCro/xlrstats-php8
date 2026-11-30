@@ -7,8 +7,13 @@
   .wrap {
     padding: 0 !important;
   }
+  // the Bootstrap 3 collapse script only toggles the "in" class (Bootstrap 2 css)
+  .nav-collapse.collapse.in {
+    height: auto;
+    overflow: visible;
+  }
   .sidebar {
-    background: #eeeeee;
+    background: @sidebarMobileBackground;
     border: 0;
     width:100%;
     position: relative;

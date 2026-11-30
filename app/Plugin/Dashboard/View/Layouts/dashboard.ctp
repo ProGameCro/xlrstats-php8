@@ -32,7 +32,8 @@
 		echo $this->Html->meta('Dashboard.icon');
 		echo $this->fetch('Dashboard.meta');
 		// Load CSS Files
-		echo $this->Html->css('Dashboard.dashboard');
+		// dark version for the "Dark" site theme (Dashboard > Options > theme)
+		echo $this->Html->css(strcasecmp((string)Configure::read('options.theme'), 'Dark') === 0 ? 'Dashboard.dashboard.dark' : 'Dashboard.dashboard');
 		echo $this->fetch('Dashboard.css');
 		// Load Scripts from core
 		echo $this->Html->script('jquery-3.7.1.min');

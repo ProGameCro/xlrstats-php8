@@ -34,7 +34,8 @@
 		echo $this->Html->script('jquery-migrate-3.4.1.min'); //jQuery
 	echo $this->Html->script('bootstrap.min'); //Twitter Bootstrap
 	// Load CSS Files
-	echo $this->Html->css('Dashboard.dashboard');
+	// dark version for the "Dark" site theme (Dashboard > Options > theme)
+	echo $this->Html->css(strcasecmp((string)Configure::read('options.theme'), 'Dark') === 0 ? 'Dashboard.dashboard.dark' : 'Dashboard.dashboard');
 	//To work with less files, uncomment two lines below and comment out the dashboard.css line above (echo $this->Html->css('Dashboard.dashboard');)
 	//echo $this->Html->css('Dashboard.less/dashboard.less?', 'stylesheet/less');
 	//echo $this->Html->script('less.min');

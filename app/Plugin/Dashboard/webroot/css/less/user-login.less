@@ -1,8 +1,8 @@
 .user-login {
-  background:#eee url("@{mainImgPath}/login-bg.png") repeat;
+  background: @loginBackgroundColor @loginBackgroundImage repeat;
 }
 .login-box {
-  background-color: #FFFFFF;
+  background-color: @loginBoxBackground;
   //border: 1px solid #E5E5E5;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   margin: 100px auto;
@@ -15,9 +15,9 @@
     padding: 7px;
     width: 95%;
     font-size:16px;
-    background: #FBFBFB;
+    background: @loginInputBackground;
     box-shadow: 1px 1px 2px rgba(200, 200, 200, 0.2) inset;
-    color:@gray;
+    color: @loginInputColor;
     height:22px;
   }
   input[type=submit] {

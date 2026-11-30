@@ -227,7 +227,14 @@ lessc less/responsive.less > xlrstats.responsive.css                 # phone / t
 cd ../../View/Themed/Dark/webroot/css
 lessc --compress less/xlrstats.dark.less > xlrstats.generic.css      # Dark theme
 lessc less/xlrstats.responsive.dark.less > xlrstats.responsive.css
+
+cd ../../../../../Plugin/Dashboard/webroot/css
+lessc --compress less/dashboard.less > dashboard.css                 # Dashboard, login, register
+lessc --compress less/dashboard.dark.less > dashboard.dark.css       # the same for the Dark theme
 ```
+
+The Dashboard and the login / register pages use the dark stylesheet automatically when the
+site theme is `Dark`.
 
 A new theme is a folder `app/View/Themed/<Name>/webroot` with its own `css/xlrstats.generic.css`
 (and optionally `css/xlrstats.responsive.css` and `js/highcharts-theme.js` for the chart colors).
