@@ -215,6 +215,47 @@ if (file_exists(APP . DS . 'Config' . DS . 'security.php')) {
 }
 
 /**
+ * HTTPS only: redirect http:// requests to https:// and send HSTS.
+ *
+ * On when App.forceHttps is true (set it in security.php), or, when App.forceHttps
+ * is not set, when App.mailBaseUrl (the site address) starts with https://.
+ * Configure::write('App.forceHttps', false); turns it off.
+ */
+$forceHttps = Configure::read('App.forceHttps');
+if ($forceHttps === null) {
+	$forceHttps = stripos((string)Configure::read('App.mailBaseUrl'), 'https://') === 0;
+}
+if ($forceHttps && PHP_SAPI !== 'cli') {
+	$isHttps = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+		|| (isset($_SERVER['SERVER_PORT']) && (string)$_SERVER['SERVER_PORT'] === '443')
+		|| (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+	if (!$isHttps) {
+		$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+		$baseHost = parse_url((string)Configure::read('App.mailBaseUrl'), PHP_URL_HOST);
+		// only trust the Host header when it is a plain host name (no header injection)
+		if (!preg_match('/^[a-z0-9.\-]+(:\d+)?$/i', $host)) {
+			$host = $baseHost;
+		}
+		if ($host) {
+			$host = preg_replace('/:\d+$/', '', $host);
+			$uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/';
+			if ($uri === '' || $uri[0] !== '/') {
+				$uri = '/';
+			}
+			header('Location: https://' . $host . $uri, true, 301);
+			exit;
+		}
+	} else {
+		header('Strict-Transport-Security: max-age=31536000');
+	}
+	// session cookie over HTTPS only
+	$session = Configure::read('Session');
+	$session['ini']['session.cookie_secure'] = 1;
+	Configure::write('Session', $session);
+}
+unset($forceHttps, $isHttps, $host, $baseHost, $uri, $session);
+
+/**
  * Apply timestamps with the last modified time to static assets (js, css, images).
  * Will append a querystring parameter containing the time the file was modified. This is
  * useful for invalidating browser caches.

@@ -161,6 +161,17 @@ server {
 Recommended, for example with Let's Encrypt (`certbot`). When the site runs on HTTPS, cookies are
 automatically sent over HTTPS only.
 
+To make the site **HTTPS only** (http:// requests are redirected to https://, and browsers are told
+with HSTS to always use https), add this to `app/Config/security.php`:
+
+```php
+Configure::write('App.forceHttps', true);
+```
+
+This is switched on automatically when `App.mailBaseUrl` in the same file starts with `https://`.
+`Configure::write('App.forceHttps', false);` switches it off. Get a working certificate first,
+because browsers remember the HSTS setting for a year.
+
 ### Connecting the B3 plugin to the website
 
 In `b3/extplugins/conf/plugin_xlrstats.ini` set:
