@@ -266,8 +266,10 @@ on the next login.
 - **No statistics**: check the B3 database details in Dashboard → Servers, and check that the B3
   xlrstats plugin actually writes data (the `xlr_playerstats` table).
 - **The registration confirmation e-mail does not arrive**: open **Dashboard → Mail** (Super Admin),
-  choose a provider (Gmail, Brevo, Mailgun, SendGrid, Zoho, a cPanel mailbox or any SMTP server) and
-  click *Save and send test mail*. The page shows the error when sending fails. Many VPS / cloud
+  choose a provider (Brevo API, Gmail, Brevo SMTP, Mailgun, SendGrid, Zoho, a cPanel mailbox or any
+  SMTP server) and click *Save and send test mail*. **Brevo API** sends over HTTPS (port 443) and also
+  works when the server blocks all SMTP ports: create a free brevo.com account, verify the sender
+  address or domain, create an API key and paste it there. The page shows the error when sending fails. Many VPS / cloud
   providers block outgoing port 25, so the server's own PHP `mail()` never delivers: use an SMTP
   provider then. Errors are also written to `app/tmp/logs/error.log`. Check the spam folder, and use
   a sender address on your own domain (or the provider's address, e.g. with Gmail), otherwise

@@ -67,19 +67,23 @@ $this->Form->unlockField('MailSetting.do');
 </fieldset>
 
 <fieldset id="MailSmtpFields">
-	<legend><?php echo __('SMTP server'); ?></legend>
+	<legend id="MailServerLegend"><?php echo __('SMTP server'); ?></legend>
+	<div id="MailSmtpOnly">
 	<?php
 	echo $this->Form->input('host', array('label' => array('class' => 'control-label', 'text' => __('Host')), 'placeholder' => 'smtp.example.com', 'after' => $fieldError('host') . '</div>'));
 	echo $this->Form->input('port', array('label' => array('class' => 'control-label', 'text' => __('Port')), 'type' => 'number', 'class' => 'input-small', 'after' => $fieldError('port') . '</div>'));
 	echo $this->Form->input('encryption', array('label' => array('class' => 'control-label', 'text' => __('Encryption')), 'options' => array('tls' => 'STARTTLS (port 587)', 'ssl' => 'SSL/TLS (port 465)', 'none' => __('None')), 'class' => 'input-large'));
 	echo $this->Form->input('username', array('label' => array('class' => 'control-label', 'text' => __('Username')), 'autocomplete' => 'off', 'after' => $fieldError('username') . '</div>'));
+	?>
+	</div>
+	<?php
 	echo $this->Form->input('password', array(
-		'label' => array('class' => 'control-label', 'text' => __('Password')),
+		'label' => array('class' => 'control-label', 'text' => __('Password'), 'id' => 'MailPasswordLabel'),
 		'type' => 'password',
 		'autocomplete' => 'new-password',
 		'value' => '',
 		'placeholder' => $hasPassword ? __('saved - leave empty to keep it') : '',
-		'after' => '<p class="help-block">' . __('Stored encrypted, never shown again.') . '</p></div>',
+		'after' => $fieldError('password') . '<p class="help-block">' . __('Stored encrypted, never shown again.') . '</p></div>',
 	));
 	?>
 </fieldset>
@@ -112,6 +116,9 @@ $this->Form->unlockField('MailSetting.do');
 			var p = providers[$provider.val()] || {};
 			$('#MailProviderHelp').text(p.help || '');
 			$('#MailSmtpFields').toggle($provider.val() !== 'phpmail');
+			$('#MailSmtpOnly').toggle(!p.api);
+			$('#MailServerLegend').text(p.api ? 'API' : 'SMTP server');
+			$('#MailPasswordLabel').text(p.api ? 'API key' : 'Password');
 			if (fill) {
 				if (p.host) { $('#MailSettingHost').val(p.host); }
 				if (p.port) { $('#MailSettingPort').val(p.port); }

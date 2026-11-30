@@ -113,6 +113,9 @@ class MailSettingsController extends DashboardAppController {
 		if ($settings['provider'] === 'phpmail') {
 			return array('ok' => true, 'message' => __('The mail was handed to the server\'s mail system. If it does not arrive (check the spam folder too), the server can not deliver mail: choose an SMTP provider.'));
 		}
+		if (!empty(MailSettings::$providers[$settings['provider']]['api'])) {
+			return array('ok' => true, 'message' => __('%s accepted the test mail for %s. Check the inbox (and the spam folder).', MailSettings::$providers[$settings['provider']]['name'], $to));
+		}
 		return array('ok' => true, 'message' => __('The SMTP server accepted the test mail for %s. Check the inbox (and the spam folder).', $to));
 	}
 

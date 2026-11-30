@@ -22,13 +22,18 @@ class MailSettings {
 			'name' => 'Server (PHP mail)',
 			'help' => 'Sends through the mail server on this machine. Many VPS / cloud providers block outgoing port 25, then the mail never arrives: use one of the SMTP providers.',
 		),
+		'brevo_api' => array(
+			'name' => 'Brevo API (recommended)',
+			'api' => true,
+			'help' => 'Sends over HTTPS (port 443), so it also works when the server blocks the SMTP ports. Free up to 300 mails per day. Create a free account on brevo.com, add and verify your sender address or domain (Senders, Domains & Dedicated IPs), then create an API key (SMTP & API > API keys) and paste it below. The From address must be a verified sender.',
+		),
 		'gmail' => array(
 			'name' => 'Gmail',
 			'host' => 'smtp.gmail.com', 'port' => 587, 'encryption' => 'tls',
 			'help' => 'Username: your full Gmail address. Password: an App password (Google account > Security > 2-Step Verification > App passwords), not your normal password. The sender must be the same Gmail address.',
 		),
 		'brevo' => array(
-			'name' => 'Brevo (free 300 mails/day)',
+			'name' => 'Brevo SMTP',
 			'host' => 'smtp-relay.brevo.com', 'port' => 587, 'encryption' => 'tls',
 			'help' => 'Username and password: Brevo > SMTP & API > SMTP. Add and verify your domain or sender address in Brevo first.',
 		),
@@ -134,7 +139,20 @@ class MailSettings {
 		if ($s['from_email'] !== '' && !filter_var($s['from_email'], FILTER_VALIDATE_EMAIL)) {
 			$errors['from_email'] = 'Not a valid e-mail address.';
 		}
-		if ($provider !== 'phpmail') {
+		if (!empty(static::$providers[$provider]['api'])) {
+			$password = isset($data['password']) && is_string($data['password']) ? trim($data['password']) : '';
+			if ($password !== '') {
+				$s['password'] = static::encrypt($password);
+			} elseif (!empty($old['password']) && isset($old['provider']) && $old['provider'] === $provider) {
+				$s['password'] = $old['password'];
+			} else {
+				$s['password'] = '';
+				$errors['password'] = 'Enter the API key.';
+			}
+			if ($s['from_email'] === '') {
+				$errors['from_email'] = 'Enter the sender address (verified in Brevo).';
+			}
+		} elseif ($provider !== 'phpmail') {
 			$s['host'] = $get('host');
 			$s['port'] = (int)$get('port');
 			$s['encryption'] = in_array($get('encryption'), array('none', 'tls', 'ssl'), true) ? $get('encryption') : 'tls';
@@ -151,7 +169,7 @@ class MailSettings {
 			$password = isset($data['password']) && is_string($data['password']) ? $data['password'] : '';
 			if ($password !== '') {
 				$s['password'] = static::encrypt($password);
-			} elseif (!empty($old['password']) && isset($old['provider']) && $old['provider'] !== 'phpmail') {
+			} elseif (!empty($old['password']) && isset($old['provider']) && $old['provider'] !== 'phpmail' && empty(static::$providers[$old['provider']]['api'])) {
 				$s['password'] = $old['password'];
 			} else {
 				$s['password'] = '';
@@ -175,6 +193,15 @@ class MailSettings {
 		}
 		if ($s['provider'] === 'phpmail') {
 			$config = array('transport' => 'Mail');
+		} elseif ($s['provider'] === 'brevo_api') {
+			$config = array(
+				'transport' => 'Brevo',
+				'apiKey' => static::decrypt(isset($s['password']) ? $s['password'] : ''),
+				'timeout' => 20,
+			);
+			if (Configure::read('Brevo.apiUrl')) {
+				$config['apiUrl'] = Configure::read('Brevo.apiUrl');
+			}
 		} else {
 			$host = (string)$s['host'];
 			$config = array(
