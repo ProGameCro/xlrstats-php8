@@ -60,6 +60,12 @@
 				$(document).on('ajaxComplete', function () {
 					$('table.table').not('.table-responsive-wrap table.table, .dataTables_wrapper table.table').wrap('<div class="table-responsive-wrap"></div>');
 				});
+				// menu button shows an X while the collapsed menu is open
+				$('.nav-collapse').on('show.bs.collapse hide.bs.collapse', function (e) {
+					if (e.target === this) {
+						$('.btn-navbar').toggleClass('is-open', e.type === 'show');
+					}
+				});
 				$('[rel=tooltip]').tooltip();
 				$('[rel=popover]').popover();
 
@@ -116,11 +122,22 @@
 				<div class="span4">
 					<span class="logo">
 						<?php
-						echo $this->Html->link($this->Html->image('logo.png', array(
-							'alt' => 'XLRstats', )),
-							'/', array(
-								'escape' => false
-						));
+						// App.logoText (security.php) replaces the logo image with text,
+						// the part from the first "|" on is shown in the accent color
+						$logoText = (string)Configure::read('App.logoText');
+						if ($logoText !== '') {
+							$cut = strpos($logoText, '|');
+							$logoHtml = '<span class="logo-text">' . h($cut === false ? $logoText : substr($logoText, 0, $cut))
+								. ($cut === false ? '' : '<span class="logo-text-accent">' . h(substr($logoText, $cut)) . '</span>')
+								. '</span><span class="logo-sub">Real Time Game Stats</span>';
+							echo $this->Html->link($logoHtml, '/', array('escape' => false, 'class' => 'logo-link', 'title' => $logoText));
+						} else {
+							echo $this->Html->link($this->Html->image('logo.png', array(
+								'alt' => 'XLRstats', )),
+								'/', array(
+									'escape' => false
+							));
+						}
 						?>
 					</span>
 				</div>

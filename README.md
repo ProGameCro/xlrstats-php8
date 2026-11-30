@@ -204,6 +204,16 @@ its own light design.
 The older themes `DefaultDark` and `10Tr` in `app/View/Themed` come from the original package;
 they have their own, non-responsive layouts.
 
+### Text logo
+
+To show your own name instead of the XLRstats logo image, add this to `app/Config/security.php`:
+
+```php
+Configure::write('App.logoText', 'MyClan|EU|');
+```
+
+The part from the first `|` on is shown in the accent color.
+
 ### Changing the styles
 
 The stylesheets are compiled from the [less](https://lesscss.org) sources in

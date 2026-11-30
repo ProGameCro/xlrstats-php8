@@ -193,32 +193,67 @@
   .navigation .navbar-inner {
     padding: 0;
   }
-  .navigation .navbar-inner > div {
-    min-height: 46px;
+  // no empty bar: the menu button sits in the header, next to the logo
+  .container.boxed {
+    position: relative;
   }
-  // hamburger
+  .navigation .navbar-inner,
+  .navigation .navbar-inner > div {
+    min-height: 0;
+  }
   .navigation .navbar .btn-navbar {
-    float: right;
-    margin: 7px 12px;
-    padding: 8px 10px;
+    position: absolute;
+    z-index: 20;
+    top: 20px;
+    right: 20px;
+    float: none;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+    padding: 12px 0 0;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, .15);
-    border-radius: 4px;
+    border: 0;
+    border-radius: 6px;
     box-shadow: none;
+    outline: 0;
   }
   .navigation .navbar .btn-navbar:hover,
   .navigation .navbar .btn-navbar:focus,
-  .navigation .navbar .btn-navbar[aria-expanded="true"] {
-    background: rgba(255, 255, 255, .06);
-    border-color: @xlrAccent;
+  .navigation .navbar .btn-navbar:active {
+    background: transparent;
   }
+  // three bars that turn into an X when the menu is open
   .navigation .navbar .btn-navbar .icon-bar {
-    width: 20px;
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 6px auto 0;
+    border-radius: 2px;
     box-shadow: none;
-    background-color: #e6e9ee;
+    background-color: @textColor;
+    .transition(~"transform .2s ease, opacity .2s ease, background-color .2s ease");
   }
-  .navigation .navbar .btn-navbar[aria-expanded="true"] .icon-bar {
+  .navigation .navbar .btn-navbar .icon-bar:first-child {
+    margin-top: 0;
+  }
+  .navigation .navbar .btn-navbar.is-open .icon-bar {
     background-color: @xlrAccent;
+  }
+  .navigation .navbar .btn-navbar.is-open .icon-bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .navigation .navbar .btn-navbar.is-open .icon-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .navigation .navbar .btn-navbar.is-open .icon-bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  // tablet: keep Login / Register clear of the button
+  .login-block {
+    margin-right: 56px;
+  }
+  .nav-collapse.collapse.in {
+    border-top: 1px solid rgba(255, 255, 255, .06);
   }
   // menu list: full width rows
   .navigation .nav-collapse {
@@ -304,5 +339,54 @@
   }
   .navigation .nav-collapse .divider-vertical {
     display: none;
+  }
+}
+
+// Text logo (App.logoText)
+.logo .logo-link {
+  display: inline-block;
+  text-decoration: none;
+}
+.logo .logo-text {
+  display: block;
+  font-family: @headingsFontFamily;
+  font-size: 40px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: @grayDarker;
+  white-space: nowrap;
+}
+.logo .logo-text-accent {
+  color: @xlrAccent;
+}
+.logo .logo-sub {
+  display: block;
+  margin-top: 2px;
+  font-family: @headingsFontFamily;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: @grayLight;
+}
+@media (max-width: 767px) {
+  .navigation .navbar .btn-navbar {
+    top: 10px;
+    right: 6px;
+  }
+  .login-block {
+    margin-right: 0;
+  }
+  .logo {
+    padding-right: 50px;
+  }
+  .logo .logo-text {
+    font-size: 32px;
+    line-height: 34px;
+  }
+  .logo .logo-sub {
+    font-size: 11px;
+    letter-spacing: .2em;
   }
 }
