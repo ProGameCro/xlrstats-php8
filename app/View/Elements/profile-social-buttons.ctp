@@ -18,7 +18,8 @@
 // test if there are any details for this user worth setting up the button for...
 $c = 0;
 foreach ($userDetails as $k => $v) {
-	if ($k != 'User.clan_tag' && $k != 'email' && $k != 'User.playertoken' && !empty($v)) {
+	// User.googleplus: Google+ was shut down in 2019, old values are ignored
+	if ($k != 'User.clan_tag' && $k != 'email' && $k != 'User.playertoken' && $k != 'User.googleplus' && !empty($v)) {
 		$c++;
 	}
 }
@@ -32,7 +33,7 @@ $icons['User.public_email'] = '<a href="mailto:%s"><i class="icon-fixed-width ic
 $icons['User.origin_account'] = '<a href="https://www.google.nl/search?q=site:battlefield.com+%s" target="_blank"><i class="icon-fixed-width icon-search"></i> Find me on Origin</a>';
 $icons['User.steam_account'] = '<a href="http://steamcommunity.com/id/%s/" target="_blank"><i class="icon-fixed-width icon-external-link"></i> Find me on Steam</a>';
 $icons['User.facebook'] = '<a href="https://www.facebook.com/%s" target="_blank"><i class="icon-fixed-width icon-facebook"></i> Facebook</a>';
-$icons['User.googleplus'] = '<a href="https://profiles.google.com/%s/about" target="_blank"><i class="icon-fixed-width icon-google-plus"></i> Google+</a>';
+$icons['User.discord'] = '';
 $icons['User.twitter'] = '<a href="https://twitter.com/%s" target="_blank"><i class="icon-fixed-width icon-twitter"></i> Twitter</a>';
 
 ?>
@@ -48,6 +49,12 @@ $icons['User.twitter'] = '<a href="https://twitter.com/%s" target="_blank"><i cl
 				$c++;
 				// user supplied value goes into an URL: encode it so it cannot break out of the href
 				$d = sprintf($icons[$k], h(rawurlencode((string)$v)));
+				if ($k == 'User.discord') {
+					// a numeric user ID has a profile link, a username can only be shown
+					$d = ctype_digit((string)$v)
+						? '<a href="https://discord.com/users/' . h((string)$v) . '" target="_blank" rel="noopener"><i class="icon-fixed-width icon-headphones"></i> Discord</a>'
+						: '<a href="#" onclick="return false;" title="Discord"><i class="icon-fixed-width icon-headphones"></i> Discord: ' . h((string)$v) . '</a>';
+				}
 				echo '<li>' . $d . '</li>';
 			}
 		}

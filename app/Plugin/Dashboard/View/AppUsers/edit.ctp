@@ -157,8 +157,9 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 		echo $this->Form->input('UserDetail.origin_account');
 		echo $this->Form->input('UserDetail.steam_account');
 		echo $this->Form->input('UserDetail.facebook');
-		echo $this->Form->input('UserDetail.googleplus', array(
-			'label' => 'Google+'
+		echo $this->Form->input('UserDetail.discord', array(
+			'label' => 'Discord',
+			'placeholder' => __('username or user ID'),
 		));
 		echo $this->Form->input('UserDetail.twitter');
 

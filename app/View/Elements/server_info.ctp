@@ -85,10 +85,21 @@ $playerNames = $this->requestAction('server_players');
 								))
 							?>
 						</span>
-						<?php $connectAddress = $serverInfo['Ip'] . ':' . $serverInfo['Port']; ?>
+						<?php
+						$connectAddress = $serverInfo['Ip'] . ':' . $serverInfo['Port'];
+						// Steam app ids: steam://run/<id>//+connect starts the game and joins the server
+						$steamApps = array('cod1' => 2620, 'cod2' => 2630, 'cod4' => 7940, 'cod5' => 10090, 'cod6' => 10190, 'cod7' => 42710);
+						$steamApp = isset($steamApps[$gameName]) ? $steamApps[$gameName] : null;
+						// only host name / IP characters and the port (the address comes from the game server status)
+						$steamAddress = preg_replace('/[^a-z0-9.\-:]/i', '', $connectAddress);
+						$connectUrl = $steamApp ? 'steam://run/' . $steamApp . '//+connect%20' . $steamAddress : '#';
+						$connectTitle = $steamApp
+							? __('Starts the game through Steam and joins %s. Without Steam: the "/connect" command is copied, paste it in the game console (~).', $connectAddress)
+							: __('Copy "/connect %s" and paste it in the game console', $connectAddress);
+						?>
 						<span class="btn-group">
-							<a class="btn btn-warning server-connect" href="#" data-connect="<?php echo h('/connect ' . $connectAddress) ?>"
-							   rel="tooltip" data-original-title="<?php echo h(__('Copy "/connect %s" and paste it in the game console', $connectAddress)) ?>">
+							<a class="btn btn-warning server-connect" href="<?php echo h($connectUrl) ?>" data-steam="<?php echo $steamApp ? '1' : '0' ?>" data-connect="<?php echo h('/connect ' . $connectAddress) ?>"
+							   rel="tooltip" data-original-title="<?php echo h($connectTitle) ?>">
 								<?php echo $this->Html->image('ico/icon_' . $gameName . '_64x64.png', array('alt' => '', 'class' => 'server-connect-icon')) ?>
 								<span class="server-connect-label"><?php echo __('Connect') ?></span>
 							</a>

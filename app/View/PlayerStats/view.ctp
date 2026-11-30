@@ -706,6 +706,6 @@ $myPage = false;
 <script
 	type="text/javascript">stLight.options({publisher: "ur-9437151c-3a80-da3e-7b31-23e9bc08b9ab", doNotHash: false, doNotCopy: false, hashAddressBar: false});</script>
 <script>
-	var options = { "publisher": "ur-9437151c-3a80-da3e-7b31-23e9bc08b9ab", "position": "left", "ad": { "visible": false, "openDelay": 5, "closeDelay": 0}, "chicklets": { "items": ["facebook", "googleplus", "linkedin", "twitter", "email"]}};
+	var options = { "publisher": "ur-9437151c-3a80-da3e-7b31-23e9bc08b9ab", "position": "left", "ad": { "visible": false, "openDelay": 5, "closeDelay": 0}, "chicklets": { "items": ["facebook", "linkedin", "twitter", "email"]}};
 	var st_hover_widget = new sharethis.widgets.hoverbuttons(options);
 </script>
