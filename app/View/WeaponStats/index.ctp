@@ -223,7 +223,7 @@ $lastChart = empty($charts) ? null : end($charts);
 	foreach($pieChart as $key => $value):
 		if($value['count'] > 0):
 			if($key != $lastChart):
-				$borderBottom = 'border-bottom: 1px solid #EEEDEC;';
+				$borderBottom = 'border-bottom: 1px solid rgba(128, 128, 128, .2);';
 			else:
 				$borderBottom = null;
 			endif;

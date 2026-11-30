@@ -1,0 +1,326 @@
+//
+// Polish: the look of the login page for the whole site (cards, tables, tabs, pagination)
+// Uses the theme variables, so it works for the default and the Dark theme.
+// --------------------------------------------------
+
+@cardRadius: 12px;
+@cardShadow: 0 10px 30px rgba(0, 0, 0, .18), 0 1px 3px rgba(0, 0, 0, .12);
+
+// ---- cards -------------------------------------------------------------
+.league,
+.server-info .server-info-box,
+.player-short-stats,
+.playerstats-tabs .tab-content,
+.bordered,
+.span4.bordered,
+.well,
+.thumbnail {
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+}
+.league,
+.player-short-stats,
+.playerstats-tabs .tab-content,
+.bordered {
+  overflow: hidden;
+}
+.player-info {
+  border-radius: @cardRadius;
+}
+
+// server header (name, icon, buttons)
+.server-info .server-name {
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+  margin-top: 16px;
+}
+.server-info .server-name-compact {
+  border-radius: 0;
+}
+
+// ---- server status boxes (home) ----------------------------------------
+.server-info .server-info-box {
+  position: relative;
+  height: auto;
+  min-height: 62px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  border-color: transparent;
+  .transition(~"transform .15s ease, box-shadow .15s ease");
+}
+.server-info .server-info-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .25), 0 1px 3px rgba(0, 0, 0, .12);
+}
+.server-info .server-info-box h5 {
+  margin: 2px 0 4px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: @textColor2;
+}
+.server-info .server-info-box .server-info-value {
+  font-size: 17px;
+  font-weight: 600;
+}
+.server-info .server-info-box i {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  float: none;
+  margin: -18px 0 0;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  line-height: 36px;
+  text-align: center;
+  color: @xlrAccent;
+  background: fade(@xlrAccent, 14%);
+  border-radius: 10px;
+}
+
+// ---- league boxes -------------------------------------------------------
+.league {
+  border-color: transparent;
+}
+.league .league-title {
+  position: relative;
+  height: auto;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid @defaultBorderColor;
+}
+.league .league-title:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, @xlrAccent, lighten(@xlrAccent, 15%));
+}
+.league .league-title h4 {
+  font-family: @headingsFontFamily;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.view-league-btn {
+  top: 0;
+}
+.subleague {
+  height: auto !important;
+  min-height: 120px;
+}
+
+// medals for the top 3 of the league tables (circle drawn as background of the cell)
+.league .table tbody tr td:first-child {
+  width: 34px;
+  text-align: center;
+}
+.league .table tbody tr:nth-child(-n+3) td:first-child {
+  font-weight: 700;
+  color: #111;
+}
+.league .table tbody tr:nth-child(1) td:first-child { background-image: radial-gradient(circle at 50% 50%, #f5c242 11px, transparent 11.5px); }
+.league .table tbody tr:nth-child(2) td:first-child { background-image: radial-gradient(circle at 50% 50%, #c8ced6 11px, transparent 11.5px); }
+.league .table tbody tr:nth-child(3) td:first-child { background-image: radial-gradient(circle at 50% 50%, #d99a5c 11px, transparent 11.5px); }
+
+// ---- tables -------------------------------------------------------------
+.table th,
+.table thead th,
+.dataTables_wrapper thead th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: @textColor2;
+}
+.table td {
+  vertical-align: middle;
+}
+.table-hover tbody tr {
+  .transition(~"background-color .1s ease");
+}
+.table-hover tbody tr:hover > td {
+  box-shadow: inset 3px 0 0 transparent;
+}
+.table-hover tbody tr:hover > td:first-child {
+  box-shadow: inset 3px 0 0 @xlrAccent;
+}
+.dataTables_wrapper {
+  border-radius: @cardRadius;
+  overflow: hidden;
+  box-shadow: @cardShadow;
+}
+.dataTables_wrapper .table {
+  margin-bottom: 0;
+  border: 0;
+}
+
+// ---- pagination ---------------------------------------------------------
+.pagination ul {
+  border-radius: 10px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.pagination ul > li > a,
+.pagination ul > li > span {
+  padding: 6px 14px;
+  line-height: 20px;
+  font-weight: 600;
+  .transition(~"background-color .15s ease, color .15s ease");
+}
+.pagination ul > li:first-child > a,
+.pagination ul > li:first-child > span {
+  border-radius: 10px 0 0 10px;
+}
+.pagination ul > li:last-child > a,
+.pagination ul > li:last-child > span {
+  border-radius: 0 10px 10px 0;
+}
+.pagination ul > .active > a,
+.pagination ul > .active > span,
+.pagination ul > .active > a:hover {
+  color: #111;
+  background: @xlrAccent;
+  border-color: @xlrAccent;
+}
+.pagination ul > li > a:hover {
+  color: @xlrAccent;
+}
+
+// ---- tabs (player page) -------------------------------------------------
+.playerstats-tabs .nav-tabs {
+  border-bottom: 0;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.playerstats-tabs .nav-tabs > li {
+  float: none;
+  margin-bottom: 0;
+}
+.playerstats-tabs .nav-tabs > li > a {
+  margin: 0;
+  padding: 8px 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: @textColor2;
+  border: 1px solid @defaultBorderColor;
+  border-radius: 999px;
+  .transition(~"background-color .15s ease, color .15s ease, border-color .15s ease");
+}
+.playerstats-tabs .nav-tabs > li > a:hover,
+.playerstats-tabs .nav-tabs > li > a:focus {
+  color: @xlrAccent;
+  border-color: @xlrAccent;
+  background: transparent;
+}
+.playerstats-tabs .nav-tabs > .active > a,
+.playerstats-tabs .nav-tabs > .active > a:hover,
+.playerstats-tabs .nav-tabs > .active > a:focus {
+  color: #111;
+  background: @xlrAccent;
+  border-color: @xlrAccent;
+}
+.playerstats-tabs .tab-content {
+  border-radius: @cardRadius;
+}
+
+// ---- player page --------------------------------------------------------
+.player-info .avatar img {
+  border-radius: 12px;
+}
+.player-short-stats {
+  border-color: transparent;
+}
+.player-short-stats h3 {
+  font-family: @headingsFontFamily;
+  font-weight: 700;
+}
+.player-short-stats h4 {
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.progress {
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.progress .bar {
+  border-radius: 999px;
+  background-image: none;
+  box-shadow: none;
+}
+// achievement panels
+#achievements .row-fluid .span6 > div,
+#achievements .bordered {
+  border-radius: @cardRadius;
+}
+
+// ---- charts ---------------------------------------------------------------
+.span4.bordered {
+  padding-top: 6px;
+  margin-bottom: 14px;
+  border-color: transparent;
+}
+
+// ---- small buttons (Awards, Contact ...) ---------------------------------
+.btn.btn-small,
+.btn.btn-mini {
+  border-radius: 8px;
+}
+
+// ---- headings of pages ------------------------------------------------------
+.page-header h1,
+.page-header h2 {
+  font-family: @headingsFontFamily;
+  font-weight: 700;
+}
+
+// DataTables header / footer: no light inset line (looked like a white border in the Dark theme)
+.table-bordered-v2 thead th,
+.table-bordered-v2 tfoot th {
+  box-shadow: none;
+}
+.dataTables_wrapper .table-bordered-v2 {
+  border-left: 0;
+  border-right: 0;
+}
+.dataTables_paginate {
+  margin: 12px 14px;
+}
+
+// room for the icon of the status boxes
+.server-info .server-info-box {
+  padding-left: 64px;
+}
+.server-info .server-info-box .server-info-value {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .server-info .server-info-box {
+    padding: 10px 10px 10px 46px;
+    min-height: 0;
+  }
+  .server-info .server-info-box i {
+    left: 10px;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    font-size: 14px;
+    line-height: 28px;
+    border-radius: 8px;
+  }
+  .server-info .server-info-box h5 {
+    font-size: 9px;
+    letter-spacing: .08em;
+  }
+  .server-info .server-info-box .server-info-value {
+    font-size: 14px;
+  }
+}
