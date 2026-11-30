@@ -42,10 +42,6 @@ $gameServerName = $this->requestAction('app/getservername/' . $serverID);
 
 //pr($serverInfo);
 
-$xfireGame = Configure::read('gamelaunchers.xfire.' . $gameName) ? Configure::read('gamelaunchers.xfire.' . $gameName) : false;
-$qtrackerGame = Configure::read('gamelaunchers.qtracker.' . $gameName) ? Configure::read('gamelaunchers.qtracker.' . $gameName) : false;
-$gscGame = Configure::read('gamelaunchers.gsc.' . $gameName) ? Configure::read('gamelaunchers.gsc.' . $gameName) : false;
-$hlswGame = Configure::read('gamelaunchers.hlsw.' . $gameName) ? Configure::read('gamelaunchers.hlsw.' . $gameName) : false;
 
 $playerNames = $this->requestAction('server_players');
 ?>
@@ -76,10 +72,6 @@ $playerNames = $this->requestAction('server_players');
 						<span class="btn-group">
 							<?php
 							$buttonContent = '<i class="icon-group"></i> <i class="icon-globe"></i> ';
-							if (!$xfireGame && !$xfireGame && !$gscGame && !$hlswGame) {
-								$buttonContent .= $this->Html->image('flags/' . $serverInfo['server_country_code'] . '.gif', array(
-									'style' => 'width:16px; height:11px; margin-bottom: 3px; margin-left: 3px'));
-							}
 							echo $this->Html->link($buttonContent, array(
 									'plugin' => null,
 									'controller' => 'server_players',
@@ -93,55 +85,14 @@ $playerNames = $this->requestAction('server_players');
 								))
 							?>
 						</span>
-						<?php if ($xfireGame || $xfireGame || $gscGame || $hlswGame) { ?>
+						<?php $connectAddress = $serverInfo['Ip'] . ':' . $serverInfo['Port']; ?>
 						<span class="btn-group">
-							<a class="btn btn-warning dropdown-toggle" data-toggle="dropdown" href="#"
-							   rel="tooltip" data-original-title="<?php echo __('Connect to this server.') ?>">
-									<i class="icon-refresh"></i> <?php echo $this->Html->image('flags/' . $serverInfo['server_country_code'] . '.gif', array(
-									'style' => 'width:16px; height:11px; margin-bottom: 3px; margin-left: 3px')) ?>
+							<a class="btn btn-warning server-connect" href="#" data-connect="<?php echo h('/connect ' . $connectAddress) ?>"
+							   rel="tooltip" data-original-title="<?php echo h(__('Copy "/connect %s" and paste it in the game console', $connectAddress)) ?>">
+								<?php echo $this->Html->image('ico/icon_' . $gameName . '_64x64.png', array('alt' => '', 'class' => 'server-connect-icon')) ?>
+								<span class="server-connect-label"><?php echo __('Connect') ?></span>
 							</a>
-							<span class="dropdown-menu pull-right">
-								<?php
-
-								if ($xfireGame) {
-								echo $this->Html->link($this->Html->image('icon_xfire.jpg'),
-									'xfire://join?game=' . $xfireGame . '&server=' . $serverInfo['Ip'] . ':' . $serverInfo['Port'], array(
-										'rel' => 'tooltip',
-										'data-original-title' => __('Connect with xfire'),
-										'escape' => false,
-										'class' => 'btn btn-small'
-									));
-								}
-								if ($qtrackerGame) {
-								echo $this->Html->link($this->Html->image('icon_qtracker.jpg'),
-									'qtracker://' . $serverInfo['Ip'] . ':' . $serverInfo['Port'] . '/?game=' . $qtrackerGame . '&action=join', array(
-										'rel' => 'tooltip',
-										'data-original-title' => __('Connect with qtracker '),
-										'escape' => false,
-										'class' => 'btn btn-small'
-									));
-								}
-								if ($gscGame) {
-								echo $this->Html->link($this->Html->image('icon_gsc.jpg'),
-									'gsc://joinGame:game=' . $gscGame . '&ip=' . $serverInfo['Ip'] . '&port=' . $serverInfo['Port'], array(
-										'rel' => 'tooltip',
-										'data-original-title' => __('Connect with gsc '),
-										'escape' => false,
-										'class' => 'btn btn-small'
-									));
-								}
-								if ($hlswGame) {
-								echo $this->Html->link($this->Html->image('icon_hlsw.jpg'),
-									'hlsw://' . $serverInfo['Ip'] . ':' . $serverInfo['Port'], array(
-										'rel' => 'tooltip',
-										'data-original-title' => __('Connect with hlsw '),
-										'escape' => false,
-										'class' => 'btn btn-small'
-									));
-								}
-								?>
-							</span>
-						<?php } ?>
+						</span>
 						<?php echo $this->element('donate_button') ?>
 					</div>
 					<?php } ?>

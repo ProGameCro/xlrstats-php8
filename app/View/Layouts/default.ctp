@@ -65,6 +65,25 @@
 				});
 				$('[rel=tooltip]').tooltip();
 				$('[rel=popover]').popover();
+
+				// "Connect" button: copy "/connect ip:port" for the game console
+				$(document).on('click', '.server-connect', function (e) {
+					e.preventDefault();
+					var $btn = $(this), text = $btn.attr('data-connect');
+					var done = function () {
+						var label = $btn.find('.server-connect-label'), old = label.text();
+						label.text('Copied!');
+						setTimeout(function () { label.text(old); }, 2000);
+					};
+					if (navigator.clipboard && window.isSecureContext) {
+						navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy:', text); });
+					} else {
+						var t = $('<textarea>').val(text).css({position: 'fixed', top: 0, opacity: 0}).appendTo('body');
+						t[0].select();
+						try { document.execCommand('copy') ? done() : window.prompt('Copy:', text); } catch (err) { window.prompt('Copy:', text); }
+						t.remove();
+					}
+				});
 			});
 		</script>
 	</head>
@@ -155,91 +174,13 @@
 			<?php echo $this->fetch('content'); ?>
 
 			<!-- Footer -->
-			<footer class="footer stretch">
+			<footer class="footer footer-slim stretch">
 				<div class="container">
-					<div class="row">
-						<div class="span3">
-							<h4>Origination</h4>
-							<ul class="icons-ul">
-								<li><i class="icon-li icon-ok"></i><?php echo $this->Html->link('Donate to the project', 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=donations%40bigbrotherbot.net', array('target' => '_blank')); ?></li>
-								<li><i class="icon-li icon-ok"></i><?php echo $this->Html->link('XLRstats', 'http://www.xlrstats.com', array('target' => '_blank')); ?></li>
-								<li><i class="icon-li icon-ok"></i><?php echo $this->Html->link('BigBrotherBot', 'http://www.bigbrotherbot.net', array('target' => '_blank')); ?></li>
-								<li><i class="icon-li icon-ok"></i><?php echo $this->Html->link('Echelon', 'http://www.bigbrotherbot.net/echelon/home', array('target' => '_blank')); ?></li>
-							</ul>
-						</div>
-						<div class="span3">
-							<h4>News</h4>
-							<ul class="icons-ul">
-								<li><i class="icon-li icon-external-link"></i><?php echo $this->Html->link('XLRstats/B3 News', array(
-										'plugin' => null,
-										'admin' => false,
-										'controller' => 'feeds',
-										'action' => 'index',
-										'server' => Configure::read('server_id')
-									)) ?></li>
-							</ul>
-						</div>
-						<div class="span3">
-							<h4>Community</h4>
-							<ul class="icons-ul">
-								<li><i class="icon-li icon-globe"></i>Our Community Site</li>
-								<li><i class="icon-li icon-globe"></i>Our Forums</li>
-								<li><i class="icon-li icon-globe"></i>Our Matches</li>
-							</ul>
-						</div>
-						<div class="span3">
-							<h4>About</h4>
-							<ul class="icons-ul">
-								<li><i class="icon-li icon-info-sign"></i><?php echo $this->Html->link('League Edition', array(
-										'plugin' => null,
-										'admin' => false,
-										'controller' => 'pages',
-										'action' => 'display',
-										'server' => Configure::read('server_id'),
-										'about', 'index'
-									)) ?></li>
-								<li><i class="icon-li icon-info-sign"></i><?php echo $this->Html->link('Terms of Service', array(
-										'plugin' => null,
-										'admin' => false,
-										'controller' => 'pages',
-										'action' => 'display',
-										'server' => Configure::read('server_id'),
-										'tos'
-									)) ?></li>
-								<li><i class="icon-li icon-info-sign"></i><?php echo $this->Html->link('Cookie Policy', array(
-										'plugin' => null,
-										'admin' => false,
-										'controller' => 'pages',
-										'action' => 'display',
-										'server' => Configure::read('server_id'),
-										'cookiepolicy'
-									)) ?></li>
-							</ul>
-						</div>
-					</div>
-					<div class="row">
-						<div class="span12">
-							<p class="text-center">
-								<?php echo $this->XlrFunctions->showLicenseIcon() ?>
-								<small>
-									<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank"><img
-											alt="Creative Commons License" style="border-width:0; vertical-align: text-bottom"
-											src="https://i.creativecommons.org/l/by-nc-sa/3.0/80x15.png"/></a> 2005-<?php echo max(2027, (int)date('Y')) ?>
-									<?php echo $this->Html->link('www.xlrstats.com', 'http://www.xlrstats.com', array('target' => '_blank')); ?>
-									<?php echo ' - ' . XLR_VERSION ?>
-									<?php echo ' - core v' . Configure::version() . ' -  ' ?>
-									<?php echo $this->Html->link('developed with PhpStorm', 'http://www.jetbrains.com/phpstorm/', array('target' => '_blank')); ?>
-									<?php echo ' and ';?>
-									<?php echo $this->Html->link($this->Html->image('logohighchartssm.png', array(
-											'alt' => 'Highcharts', )),
-										'http://www.highcharts.com', array(
-											'target' => '_blank',
-											'escape' => false
-										)) ?>
-								</small><br />
-								</p>
-						</div>
-					</div>
+					<p class="text-center">
+						<small>&copy; 2005-<?php echo max(2027, (int)date('Y')) ?>
+							<?php echo $this->Html->link('XLRstats', 'http://www.xlrstats.com', array('target' => '_blank', 'rel' => 'noopener')); ?>
+							&middot; <a rel="license noopener" href="http://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank">CC BY-NC-SA 3.0</a></small>
+					</p>
 				</div>
 			</footer>
 			<!-- /Footer End -->
