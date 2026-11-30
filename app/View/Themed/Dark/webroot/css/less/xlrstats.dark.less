@@ -93,6 +93,20 @@
 // --------------------------------------------------
 body {
   color: @darkText;
+  // topographic map lines with a soft orange / blue glow
+  background-color: @darkPage;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 12% 0%, fade(@accent, 13%), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 92% 18%, fade(@accentLink, 10%), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, fade(@accent, 7%), transparent 70%),
+    url("../img/background-topo.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-attachment: fixed;
+}
+// the page container floats above the background
+.container.boxed {
+  background-color: fade(@darkBox, 84%);
+  box-shadow: 0 0 0 1px fade(#fff, 4%), 0 20px 60px rgba(0, 0, 0, .55);
 }
 .player-short-stats,
 .player-info,
