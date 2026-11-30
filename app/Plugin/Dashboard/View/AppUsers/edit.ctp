@@ -132,7 +132,7 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 			'label' => __('Upload your own picture'),
 			'accept' => 'image/jpeg,image/png,image/gif,image/webp',
 			'required' => false,
-			'after' => '<span class="help-block">' . __('JPG, PNG, GIF or WebP, max. 3 MB. It is cut to a square.') . '</span>',
+			'after' => '<span class="help-block">' . __('JPG, PNG, GIF or WebP. It is cut to a square (photos are made smaller automatically).') . '</span>',
 		));
 		if ($hasOwnPicture) {
 			echo $this->Form->input('UserDetail.avatar_remove', array(
@@ -173,3 +173,49 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 	</fieldset>
 	<?php echo $this->Form->end(array('label' => __d('users', 'Save'), 'class' => 'btn btn-primary')); ?>
 </div>
+
+<script type="text/javascript">
+	// Profile picture: shrink the chosen photo in the browser (square, 512px JPEG) before it is
+	// uploaded. Phone photos are often larger than the upload limit of the server.
+	$(function () {
+		var input = document.getElementById('UserDetailAvatarUpload');
+		if (!input || !window.FileReader || !window.DataTransfer || !document.createElement('canvas').toBlob) {
+			return;
+		}
+		var preview = $('.profile-picture img').get(0);
+		$(input).on('change', function () {
+			var file = input.files && input.files[0];
+			if (!file || !/^image\//.test(file.type) || /gif$/i.test(file.type)) {
+				return; // GIF: keep as it is (animation), the server checks it
+			}
+			var url = URL.createObjectURL(file), img = new Image();
+			img.onload = function () {
+				var side = Math.min(img.naturalWidth, img.naturalHeight), size = Math.min(512, side);
+				var canvas = document.createElement('canvas');
+				canvas.width = canvas.height = size;
+				var ctx = canvas.getContext('2d');
+				ctx.fillStyle = '#2a313d';
+				ctx.fillRect(0, 0, size, size);
+				ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+				URL.revokeObjectURL(url);
+				canvas.toBlob(function (blob) {
+					if (!blob) {
+						return;
+					}
+					try {
+						var dt = new DataTransfer();
+						dt.items.add(new File([blob], 'avatar.jpg', {type: 'image/jpeg'}));
+						input.files = dt.files;
+					} catch (e) {
+						return; // old browser: the original file is uploaded
+					}
+					if (preview) {
+						preview.src = canvas.toDataURL('image/jpeg', 0.85);
+					}
+				}, 'image/jpeg', 0.9);
+			};
+			img.onerror = function () { URL.revokeObjectURL(url); };
+			img.src = url;
+		});
+	});
+</script>

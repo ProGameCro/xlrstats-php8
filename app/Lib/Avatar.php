@@ -15,6 +15,24 @@ class Avatar {
 /**
  * @return string
  */
+	public static function maxBytes() {
+		$limit = static::MAX_BYTES;
+		foreach (array('upload_max_filesize', 'post_max_size') as $key) {
+			$value = trim((string)ini_get($key));
+			if ($value === '' || !preg_match('/^(\d+)\s*([kmg]?)/i', $value, $m)) {
+				continue;
+			}
+			$bytes = (int)$m[1] * array('' => 1, 'k' => 1024, 'm' => 1048576, 'g' => 1073741824)[strtolower($m[2])];
+			if ($bytes > 0) {
+				$limit = min($limit, $bytes);
+			}
+		}
+		return $limit;
+	}
+
+/**
+ * @return string
+ */
 	public static function dir() {
 		return WWW_ROOT . 'img' . DS . 'avatars' . DS;
 	}
@@ -58,8 +76,8 @@ class Avatar {
 		if (!is_array($file) || !isset($file['error'], $file['tmp_name'], $file['size'])) {
 			return __('No file was uploaded.');
 		}
-		if ((int)$file['error'] === UPLOAD_ERR_INI_SIZE || (int)$file['error'] === UPLOAD_ERR_FORM_SIZE || (int)$file['size'] > static::MAX_BYTES) {
-			return __('The picture is too large (max. 3 MB).');
+		if ((int)$file['error'] === UPLOAD_ERR_INI_SIZE || (int)$file['error'] === UPLOAD_ERR_FORM_SIZE || (int)$file['size'] > static::maxBytes()) {
+			return __('The picture is too large (max. %s MB).', round(static::maxBytes() / 1048576, 1));
 		}
 		if ((int)$file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
 			return __('The upload failed, please try again.');
@@ -91,6 +109,20 @@ class Avatar {
 			$src = static::_open($file['tmp_name'], $info[2]);
 			if (!$src) {
 				return __('The picture could not be read.');
+			}
+			// photos taken in portrait mode: turn them as the camera says (EXIF orientation)
+			if ($info[2] === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
+				$exif = @exif_read_data($file['tmp_name']);
+				$angle = array(3 => 180, 6 => -90, 8 => 90);
+				if (!empty($exif['Orientation']) && isset($angle[(int)$exif['Orientation']])) {
+					$rotated = imagerotate($src, $angle[(int)$exif['Orientation']], 0);
+					if ($rotated) {
+						imagedestroy($src);
+						$src = $rotated;
+						$width = imagesx($src);
+						$height = imagesy($src);
+					}
+				}
 			}
 			// centred square, resized
 			$side = min($width, $height);
