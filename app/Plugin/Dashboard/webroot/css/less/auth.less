@@ -1,0 +1,270 @@
+//
+// Login, register and password pages (layout Dashboard.user)
+// --------------------------------------------------
+
+// the page itself scrolls (html / body have height 100% in the Dashboard css)
+body.user-login {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+.user-login .wrap > .container {
+  width: auto;
+  max-width: 440px;
+  padding: 56px 16px 32px;
+  margin: 0 auto;
+}
+.auth-card {
+  position: relative;
+  padding: 32px 32px 26px;
+  background: @loginBoxBackground;
+  border: 1px solid @authBorder;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .15);
+  overflow: hidden;
+}
+// accent line on top of the card
+.auth-card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, @authAccent, lighten(@authAccent, 15%));
+}
+.auth-brand {
+  margin-bottom: 22px;
+  text-align: center;
+}
+.auth-brand img {
+  max-width: 240px;
+}
+.auth-title {
+  margin: 0 0 6px;
+  font-family: @sansFontFamily;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  text-align: center;
+  color: @authHeading;
+}
+.auth-subtitle {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: @authMuted;
+}
+
+// fields
+.auth-form {
+  margin: 0;
+}
+.auth-form .input {
+  position: relative;
+  margin-bottom: 16px;
+}
+.auth-form label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: @authHeading;
+}
+.auth-form input[type=text],
+.auth-form input[type=email],
+.auth-form input[type=password] {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 24px;
+  color: @loginInputColor;
+  background: @loginInputBackground;
+  border: 1px solid @authInputBorder;
+  border-radius: 10px;
+  box-shadow: none;
+  box-sizing: border-box;
+  .transition(~"border-color .15s ease, box-shadow .15s ease");
+}
+.auth-form input[type=text]:focus,
+.auth-form input[type=email]:focus,
+.auth-form input[type=password]:focus {
+  outline: 0;
+  border-color: @authAccent;
+  box-shadow: 0 0 0 3px fade(@authAccent, 22%);
+}
+.auth-form input::placeholder {
+  color: lighten(@authMuted, 10%);
+}
+.auth-form .input.error input {
+  border-color: #d9534f;
+}
+.auth-error,
+.auth-form .error-message {
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 12px;
+  color: #e5534b;
+  background: none;
+  border: 0;
+}
+.auth-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: @authMuted;
+}
+.auth-forgot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+// show / hide password button (added by the layout script)
+.auth-pass {
+  position: relative;
+}
+.auth-pass input {
+  padding-right: 46px !important;
+}
+.auth-eye {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 46px;
+  color: @authMuted;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.auth-eye:hover,
+.auth-eye:focus {
+  color: @authAccent;
+  outline: 0;
+}
+
+// terms checkbox
+.auth-form .auth-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 10px;
+  margin: 4px 0 18px;
+  padding-left: 0;
+}
+.auth-form .auth-check input[type=checkbox] {
+  float: none;
+  margin-left: 0;
+}
+.auth-form .auth-check label {
+  flex: 1 1 0;
+  padding-left: 0;
+}
+.auth-form .auth-check .auth-error,
+.auth-form .auth-check .error-message {
+  flex: 0 0 100%;
+  margin-top: 0;
+}
+.auth-check input[type=checkbox] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: @authAccent;
+}
+.auth-check label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  color: @authMuted;
+}
+
+// button
+.auth-form .btn.auth-submit,
+.auth-form .btn.auth-submit:hover,
+.auth-form .btn.auth-submit:focus,
+.auth-form .btn.auth-submit:active {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 6px 0 0;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #111;
+  text-shadow: none;
+  background: @authAccent;
+  background-image: none;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px fade(@authAccent, 25%);
+  filter: none;
+  .transition(~"transform .1s ease, box-shadow .15s ease, background-color .15s ease");
+}
+.auth-form .btn.auth-submit:hover {
+  background: lighten(@authAccent, 6%);
+  box-shadow: 0 10px 26px fade(@authAccent, 35%);
+}
+.auth-form .btn.auth-submit:active {
+  transform: translateY(1px);
+}
+
+// Turnstile widget
+.auth-form .turnstile-box {
+  margin: 4px 0 14px;
+}
+
+// links under the form
+.auth-switch {
+  margin-top: 20px;
+  padding-top: 18px;
+  font-size: 14px;
+  text-align: center;
+  color: @authMuted;
+  border-top: 1px solid @authBorder;
+}
+.auth-switch a,
+.auth-forgot a {
+  font-weight: 600;
+  color: @authAccent;
+}
+.auth-back {
+  margin-top: 18px;
+  font-size: 13px;
+  text-align: center;
+}
+.auth-back a {
+  color: @authMuted;
+}
+.auth-back a:hover {
+  color: @authAccent;
+  text-decoration: none;
+}
+
+// messages above the card
+.user-login .alert {
+  margin: 0 0 16px;
+  border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+  .user-login .wrap > .container {
+    padding-top: 24px;
+  }
+  .auth-card {
+    padding: 26px 20px 22px;
+  }
+  .brand-large {
+    font-size: 32px;
+    line-height: 36px;
+  }
+}

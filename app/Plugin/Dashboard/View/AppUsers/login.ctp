@@ -8,52 +8,43 @@
  *
  * @link          http://www.xlrstats.com
  * @license       Creative Commons BY-NC-SA 3.0 License (http://creativecommons.org/licenses/by-nc-sa/3.0/)
- * @package       app.Plugin.Dashboard.View.Users
+ * @package       app.Plugin.Dashboard.View.AppUsers
  * @since         XLRstats v3.0
- * @version       0.1
  */
 
 $this->set('title_for_layout', __('Login • XLRstats'));
 ?>
 
-<div class="login-box clearfix">
-	<div class="login-logo">
-		<?php echo $this->element('Dashboard.brand', array('size' => 'large')); ?>
-	</div>
-	<hr>
-	<div class="users index">
-		<fieldset>
-			<?php
-				echo $this->Form->create($model, array(
-					'url' => array('plugin' => 'dashboard', 'controller' => 'app_users', 'action' => 'login'),
-					'id' => 'login-form'));
-
-				echo $this->Form->input('email', array(
-					'label' => __('E-mail')));
-
-				echo $this->Form->input('password', array(
-					'label' => __('Password')));
-
-				//echo '<p>' . $this->Form->input('remember_me', array('type' => 'checkbox', 'label' =>  __d('users', 'Remember Me'))) . '</p>';
-
-				echo $this->Form->hidden('AppUser.return_to', array(
-					'value' => $return_to));
-
-				echo $this->element('Dashboard.turnstile', array('form' => 'login'));
-
-				echo $this->Form->submit('Sign in', array(
-						'class' => 'btn btn-large'
-					)
-				);
-
-				echo $this->Form->end();
-			?>
-		</fieldset>
-	</div>
-	<hr>
-	<div class="login-footer">
-		<div class="register">Need an account? <?php echo $this->Html->link(__('Register Here'), '/register'); ?></div>
-		<div class="forgot-password"><?php echo $this->Html->link(__('I forgot my password'), array('action' => 'reset_password')); ?></div>
-		<div><?php echo $this->Html->link(__('Back to Stats Home'), '/'); ?></div>
-	</div>
+<div class="auth-card">
+	<div class="auth-brand"><?php echo $this->element('Dashboard.brand', array('size' => 'large')); ?></div>
+	<h1 class="auth-title"><?php echo __('Welcome back'); ?></h1>
+	<p class="auth-subtitle"><?php echo __('Sign in to follow your stats, ranks and awards.'); ?></p>
+	<?php
+	echo $this->Form->create($model, array(
+		'url' => array('plugin' => 'dashboard', 'controller' => 'app_users', 'action' => 'login'),
+		'id' => 'login-form',
+		'class' => 'auth-form',
+	));
+	echo $this->Form->input('email', array(
+		'label' => __('E-mail'),
+		'type' => 'email',
+		'placeholder' => 'you@example.com',
+		'autocomplete' => 'email',
+		'autofocus' => true,
+	));
+	echo $this->Form->input('password', array(
+		'label' => __('Password'),
+		'placeholder' => '••••••••',
+		'autocomplete' => 'current-password',
+		'after' => '<div class="auth-forgot">' . $this->Html->link(__('Forgot password?'), array('action' => 'reset_password')) . '</div>',
+	));
+	echo $this->Form->hidden('AppUser.return_to', array('value' => $return_to));
+	echo $this->element('Dashboard.turnstile', array('form' => 'login'));
+	echo $this->Form->submit(__('Sign in'), array('class' => 'btn auth-submit', 'div' => false));
+	echo $this->Form->end();
+	?>
+	<?php if (!isset($allowRegistration) || $allowRegistration): ?>
+	<div class="auth-switch"><?php echo __('No account yet?'); ?> <?php echo $this->Html->link(__('Create one'), '/register'); ?></div>
+	<?php endif; ?>
 </div>
+<div class="auth-back"><?php echo $this->Html->link('&larr; ' . __('Back to the stats'), '/', array('escape' => false)); ?></div>

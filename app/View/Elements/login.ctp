@@ -73,9 +73,9 @@
 
 	</div>
 	<?php else: ?>
-	<div>
-		<a href="<?php echo $this->request->base . '/login'; ?>">Login</a> |
-		<a href="<?php echo $this->request->base . '/register'; ?>">Register</a>
+	<div class="auth-buttons">
+		<a class="btn-auth btn-auth-ghost" href="<?php echo $this->request->base . '/login'; ?>"><i class="icon-signin"></i> <?php echo __('Login'); ?></a>
+		<a class="btn-auth btn-auth-primary" href="<?php echo $this->request->base . '/register'; ?>"><i class="icon-user"></i> <?php echo __('Register'); ?></a>
 	</div>
 	<?php endif; ?>
 </div>

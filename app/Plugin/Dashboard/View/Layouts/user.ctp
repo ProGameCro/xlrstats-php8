@@ -61,6 +61,25 @@
 
 </div>
 
+<script type="text/javascript">
+	// show / hide password button on the login, register and password forms
+	$(function () {
+		$('.auth-form input[type=password]').each(function () {
+			var $input = $(this);
+			$input.wrap('<div class="auth-pass"></div>');
+			var $btn = $('<button type="button" class="auth-eye" aria-label="Show password" title="Show password"><i class="icon-eye-open"></i></button>');
+			$btn.on('click', function () {
+				var show = $input.attr('type') === 'password';
+				$input.attr('type', show ? 'text' : 'password');
+				$btn.find('i').attr('class', show ? 'icon-eye-close' : 'icon-eye-open');
+				$btn.attr('title', show ? 'Hide password' : 'Show password');
+				$input.trigger('focus');
+			});
+			$input.after($btn);
+		});
+	});
+</script>
+
 </body>
 
 </html>
