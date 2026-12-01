@@ -35,6 +35,8 @@ if ((!file_exists(APP . 'Config' . DS . 'database.php') || !file_exists(APP . 'C
 	Router::connect('/', array('controller' => 'install'));
 	Router::connect('/:anything', array('controller' => 'install'), array('anything' => '(?!install).*'));
 } else {
+	// favicon / app icons drawn from the text logo (Lib/SiteIcon.php)
+	Router::connect('/site-icon/*', array('controller' => 'site_icon', 'action' => 'png'));
 	Router::connect('/:server', Configure::read('Route.default'), array('server' => $serverRegex));
 	Router::connect('/', Configure::read('Route.default'));
 }

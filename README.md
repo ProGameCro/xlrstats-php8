@@ -232,7 +232,9 @@ To show your own name instead of the XLRstats logo image, add this to `app/Confi
 Configure::write('App.logoText', 'MyClan|EU|');
 ```
 
-The part from the first `|` on is shown in the accent color.
+The part from the first `|` on is shown in the accent color. The favicon and the icon for phone
+home screens are drawn from it as well (first letter and an accent bar, needs the PHP `gd` extension
+with FreeType); without `App.logoText` the XLRstats favicon is used.
 
 ### Changing the styles
 

@@ -27,7 +27,7 @@
 
 	<?php
 	// Load Meta Files
-	echo $this->Html->meta('Dashboard.icon');
+	echo $this->element('favicon', array('fallback' => 'Dashboard.icon')); // favicon from the text logo
 	echo $this->fetch('Dashboard.meta');
 	// Load Scripts from core
 	echo $this->Html->script('jquery-3.7.1.min');

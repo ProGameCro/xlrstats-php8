@@ -26,7 +26,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title><?php echo h($title_for_layout); ?></title>
 		<?php
-		echo $this->Html->meta('icon');
+		echo $this->element('favicon', array('fallback' => 'icon')); // favicon from the text logo
 
 		echo $this->Html->css('xlrstats.generic');
 		echo $this->Html->css('xlrstats.responsive'); // tablet / phone layout (shared by all themes)

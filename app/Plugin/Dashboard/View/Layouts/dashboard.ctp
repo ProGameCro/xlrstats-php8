@@ -29,7 +29,7 @@
 
 		<?php
 		// Load Meta Files
-		echo $this->Html->meta('Dashboard.icon');
+		echo $this->element('favicon', array('fallback' => 'Dashboard.icon')); // favicon from the text logo
 		echo $this->fetch('Dashboard.meta');
 		// Load CSS Files
 		// dark version for the "Dark" site theme (Dashboard > Options > theme)
