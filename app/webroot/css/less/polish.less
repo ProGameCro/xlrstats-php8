@@ -114,17 +114,17 @@
 }
 
 // medals for the top 3 of the league tables (circle drawn as background of the cell)
-.league .table tbody tr td:first-child {
+.leagues .league .table tbody tr td:first-child {
   width: 34px;
   text-align: center;
 }
-.league .table tbody tr:nth-child(-n+3) td:first-child {
+.leagues .league .table tbody tr:nth-child(-n+3) td:first-child {
   font-weight: 700;
   color: #111;
 }
-.league .table tbody tr:nth-child(1) td:first-child { background-image: radial-gradient(circle at 50% 50%, #f5c242 11px, transparent 11.5px); }
-.league .table tbody tr:nth-child(2) td:first-child { background-image: radial-gradient(circle at 50% 50%, #c8ced6 11px, transparent 11.5px); }
-.league .table tbody tr:nth-child(3) td:first-child { background-image: radial-gradient(circle at 50% 50%, #d99a5c 11px, transparent 11.5px); }
+.leagues .league .table tbody tr:nth-child(1) td:first-child { background-image: radial-gradient(circle at 50% 50%, #f5c242 11px, transparent 11.5px); }
+.leagues .league .table tbody tr:nth-child(2) td:first-child { background-image: radial-gradient(circle at 50% 50%, #c8ced6 11px, transparent 11.5px); }
+.leagues .league .table tbody tr:nth-child(3) td:first-child { background-image: radial-gradient(circle at 50% 50%, #d99a5c 11px, transparent 11.5px); }
 
 // ---- tables -------------------------------------------------------------
 .table th,
@@ -888,3 +888,16 @@ table.table tbody td.sorting_1 {
 .tooltip.bottom .tooltip-arrow { border-bottom-color: #0b0d11; }
 .tooltip.left .tooltip-arrow { border-left-color: #0b0d11; }
 .tooltip.right .tooltip-arrow { border-right-color: #0b0d11; }
+
+span.icon-stack {
+  width: 1.6em;
+  height: 1.6em;
+  line-height: 1.6em;
+}
+span.icon-stack .icon-stack-base.icon-muted {
+  font-size: 1.6em;
+  color: fade(@textColor2, 25%);
+}
+span.icon-stack .icon-user {
+  color: @textColor2;
+}
