@@ -101,7 +101,7 @@ $playerNames = $this->requestAction('server_players');
 							$connectUrl = '#';
 						}
 						$connectTitle = $directJoin
-							? __('Starts the game and joins %s. Not working? The "/connect" command is copied as well: paste it in the game console (~).', $connectAddress)
+							? __('Join %s. The /connect command is copied too: paste it in the console (~) if the game does not start.', $connectAddress)
 							: __('Copy "/connect %s" and paste it in the game console', $connectAddress);
 						?>
 						<span class="btn-group">
