@@ -12,7 +12,6 @@
 
 		//echo $this->Html->script('jquery-3.7.1.min');
 		//echo $this->Html->script('jquery-migrate-3.4.1.min');
-		//echo $this->Html->script('jquery.ui.map.full.min.js'); //Google Maps jQuery plugin
 		//echo $this->Html->script('paging'); // bootstrap pagination plugin for dataTables
 		echo $this->Html->script('bootstrap.min'); //twitter bootstrap scripts
 		?>

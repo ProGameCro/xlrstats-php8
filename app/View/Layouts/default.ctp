@@ -46,9 +46,7 @@
 			echo $this->Html->script('jquery.cookiecuttr.js');
 		};
 
-		//To work with less files, uncomment two lines below and comment out the xlrstats.generic.css line above (echo $this->Html->css('xlrstats.generic');)
 		//echo $this->Html->css('less/xlrstats.generic.less?', 'stylesheet/less');
-		//echo $this->Html->script('less.min'); //Just for development
 
 		echo $this->fetch('script');
 		echo $this->Html->script('highcharts-theme'); // chart colors of the active theme (no-op by default)

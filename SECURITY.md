@@ -320,6 +320,44 @@ mode, seeded B3 + xlrstats data):
   actions are redirected or return 403/404.
 * Headers and the HTTPS redirect were checked with `curl`.
 
+## Review of CakePHP 2 and the bundled libraries (December 2026)
+
+**CakePHP 2.** CakePHP 2 is no longer maintained by the CakePHP team. This version uses the
+community fork [kamilwylegala/cakephp2-php8](https://github.com/kamilwylegala/cakephp2-php8) at
+its latest commit (`b024bc1`, 2.10.24), which keeps CakePHP 2 running on PHP 8.1 - 8.5. Its two
+security fixes are included:
+
+* CSRF protection could be skipped with a made up HTTP method (fork commit `c0fb45e`);
+* `Xml::build()` could read local files when it was given a `https://` looking string (`b024bc1`).
+
+There are no newer fixes in the fork. The fork only follows PHP; security problems of the
+application itself are fixed in this repository (the list above).
+
+**Application code review.** Searched again for the usual CakePHP 2 problems:
+
+| Check | Result |
+|---|---|
+| Raw SQL with request values | one raw query left, the id is cast to an integer, the conditions are built and quoted by CakePHP |
+| `unserialize()` on user data | only in the Utils plugin's SerializableBehavior, which is not used anywhere |
+| `eval`, `exec`, `system`, includes from request values | none |
+| Pagination / sorting from the URL | all tables go through DataTableComponent: sort columns whitelisted, search values bound |
+
+**JavaScript libraries.**
+
+| Library | Version | Note |
+|---|---|---|
+| jQuery | 3.7.1 (+ migrate 3.4.1) | current |
+| Bootstrap JS | 3.4.1 | last 3.x release, fixes the known Bootstrap XSS issues |
+| DataTables | 1.10.12 | not affected by the old DataTables XSS (fixed in 1.10.10) |
+| Leaflet | 1.9.4 | current |
+| Highcharts | 4.2.7 | old, has published XSS issues for unescaped chart texts. All chart texts here (weapon, map and player names) are HTML escaped before they are passed to Highcharts, so they can not be used. Upgrading means rewriting every chart; not done. |
+| X-editable | 1.5.0 | unmaintained, only used in the Dashboard (admins); values are escaped. |
+
+**Removed:** `less.min.js` (only for developing styles in the browser), `jquery.ui.map.full.min.js`
+and `markerclusterer.js` (left over from Google Maps, replaced by Leaflet). They were not loaded
+by any page, only mentioned in commented out lines, which were removed too. Less files are
+compiled with `lessc` (see the README).
+
 ## Still your responsibility
 
 * The code is CakePHP 2 (fork [kamilwylegala/cakephp2-php8](https://github.com/kamilwylegala/cakephp2-php8)).
@@ -328,7 +366,8 @@ mode, seeded B3 + xlrstats data):
   is done.
 * Give XLRstats a MySQL user with **read only** (`SELECT`) access to the B3 database.
 * Use HTTPS and set `App.mailBaseUrl` to your real `https://` address.
-* Never leave `debug` above `0` on a public site.
+* Never leave `debug` above `0` on a public site, and keep PHP's `display_errors` off.
+* Keep PHP and MySQL / MariaDB updated, and back up both databases and `app/Config` regularly.
 
 ## Reporting a problem
 
