@@ -73,7 +73,7 @@ class XlrfunctionsHelper extends Helper {
 	}
 
 /**
- * Player name for tables: round initial "avatar" in a color made from the name, then the name.
+ * Player name for tables: small round profile picture, then the name.
  * The name is escaped here.
  *
  * @param string $name full name
@@ -86,19 +86,87 @@ class XlrfunctionsHelper extends Helper {
 		$short = $truncate > 0 && (function_exists('mb_strlen') ? mb_strlen($name) : strlen($name)) > $truncate
 			? (function_exists('mb_substr') ? mb_substr($name, 0, $truncate) : substr($name, 0, $truncate)) . '...'
 			: $name;
-		$letter = preg_replace('/[^\p{L}\p{N}]/u', '', $name);
-		$letter = $letter !== '' && $letter !== null ? (function_exists('mb_substr') ? mb_strtoupper(mb_substr($letter, 0, 1)) : strtoupper(substr($letter, 0, 1))) : '?';
-		$hue = hexdec(substr(md5($name), 0, 4)) % 360;
 		$attributes = array('class' => 'player-link', 'escape' => false);
 		if ($short !== $name) {
 			$attributes += array('rel' => 'tooltip', 'data-original-title' => $name);
 		}
-		$html = '<span class="player-ava" style="--h:' . $hue . '">' . h($letter) . '</span><span class="player-name">' . h($short) . '</span>';
+		$html = $this->playerAvatar(is_array($url) ? $this->_playerIdFromUrl($url) : null) . '<span class="player-name">' . h($short) . '</span>';
 		if ($url === null) {
 			// no stats page (not registered yet)
 			return '<span class="player-link player-link-none"' . ($short !== $name ? ' rel="tooltip" data-original-title="' . h($name) . '"' : '') . '>' . $html . '</span>';
 		}
 		return $this->Html->link($html, $url, $attributes);
+	}
+
+/**
+ * Small round profile picture of a player: the picture the linked user uploaded, otherwise their
+ * Gravatar; players without a user account get a neutral silhouette.
+ *
+ * @param mixed $playerstatsId
+ * @return string
+ */
+	public function playerAvatar($playerstatsId) {
+		$map = $this->_soldierUsers();
+		$playerstatsId = (string)$playerstatsId;
+		if ($playerstatsId === '' || !isset($map[$playerstatsId])) {
+			return '<span class="player-ava player-ava-none"><i class="icon-user"></i></span>';
+		}
+		App::uses('Avatar', 'Lib');
+		list($userId, $email) = $map[$playerstatsId];
+		$path = Avatar::path($userId);
+		$src = $path
+			? $this->Html->assetUrl($path, array('pathPrefix' => IMAGES_URL))
+			: 'https://www.gravatar.com/avatar/' . md5(strtolower(trim((string)$email))) . '?s=64&r=g&d=mm';
+		// the silhouette stays underneath when the picture cannot be loaded
+		return '<span class="player-ava player-ava-none"><i class="icon-user"></i><img src="' . h($src) . '" alt="" loading="lazy" width="28" height="28" onerror="this.parentNode.removeChild(this)"></span>';
+	}
+
+/**
+ * playerstats id => array(user id, email) of the players linked to a user on this server
+ * (one query per request).
+ *
+ * @return array
+ */
+	protected function _soldierUsers() {
+		static $cache = array();
+		$serverId = (string)Configure::read('server_id');
+		if (isset($cache[$serverId])) {
+			return $cache[$serverId];
+		}
+		$map = array();
+		try {
+			$model = ClassRegistry::init('UserSoldier');
+			$model->unbindModel(array('belongsTo' => array('Server', 'PlayerStat')));
+			$rows = $model->find('all', array(
+				'conditions' => array('UserSoldier.server_id' => $serverId),
+				'fields' => array('UserSoldier.playerstats_id', 'AppUser.id', 'AppUser.email'),
+				'recursive' => 0,
+			));
+			foreach ($rows as $row) {
+				if (!empty($row['AppUser']['id'])) {
+					$map[(string)$row['UserSoldier']['playerstats_id']] = array($row['AppUser']['id'], $row['AppUser']['email']);
+				}
+			}
+		} catch (Exception $e) {
+			$map = array();
+		}
+		return $cache[$serverId] = $map;
+	}
+
+/**
+ * The player id of a player_stats/view url array (its last numeric pass value)
+ *
+ * @param array $url
+ * @return string|null
+ */
+	protected function _playerIdFromUrl($url) {
+		$id = null;
+		foreach ($url as $key => $value) {
+			if (is_int($key) && is_scalar($value) && ctype_digit((string)$value)) {
+				$id = (string)$value;
+			}
+		}
+		return $id;
 	}
 
 /**

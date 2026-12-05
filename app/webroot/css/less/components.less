@@ -60,11 +60,11 @@ select:focus-visible {
 .rank-tier-6 { @rk: #f5a711; color: @rk; background: fade(@rk, 14%); box-shadow: inset 0 0 0 1px fade(@rk, 32%); }
 .rank-tier-7 { @rk: #e5534b; color: @rk; background: fade(@rk, 16%); box-shadow: inset 0 0 0 1px fade(@rk, 40%); }
 
-// Player name with a round initial in a color made from the name (--h: hue)
+// Player name with a small round profile picture
 .player-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   max-width: 100%;
   vertical-align: middle;
   font-weight: 600;
@@ -83,16 +83,30 @@ a.player-link:focus {
   justify-content: center;
   width: 28px;
   height: 28px;
-  font-family: @headingsFontFamily;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-  color: #fff;
+  overflow: hidden;
   border-radius: 50%;
-  background: #5a6372;
-  background: ~"linear-gradient(135deg, hsl(var(--h, 35), 70%, 55%), hsl(calc(var(--h, 35) + 40), 60%, 38%))";
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
+  background: @chipBg;
+  box-shadow: inset 0 0 0 1px fade(@textColor2, 25%);
+  .transition(box-shadow .15s ease);
+}
+.player-ava {
+  position: relative;
+}
+.player-ava img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.player-ava-none i {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: @textColor2;
 }
 a.player-link:hover .player-ava {
   box-shadow: 0 0 0 2px @xlrAccent;
