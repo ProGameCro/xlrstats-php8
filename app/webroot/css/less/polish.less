@@ -198,6 +198,10 @@
   flex-wrap: wrap;
   gap: 6px;
 }
+.playerstats-tabs .nav-tabs:before,
+.playerstats-tabs .nav-tabs:after {
+  display: none;
+}
 .playerstats-tabs .nav-tabs > li {
   float: none;
   margin-bottom: 0;
@@ -226,7 +230,44 @@
   border-color: @xlrAccent;
 }
 .playerstats-tabs .tab-content {
+  margin-top: 0;
+  border-top: 1px solid @defaultBorderColor;
   border-radius: @cardRadius;
+}
+// phones: tabs wrap in even rows, no indent
+@media (max-width: 767px) {
+  .playerstats-tabs .nav-tabs {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+  }
+  .playerstats-tabs .nav-tabs > li {
+    margin: 0;
+  }
+  .playerstats-tabs .nav-tabs > li > a {
+    padding: 7px 14px;
+    white-space: nowrap;
+  }
+}
+
+// rank progress: current rank, kills needed, next rank in one even row
+.rank-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 2px auto 0;
+}
+.rank-next small {
+  text-align: center;
+  white-space: nowrap;
+  color: @textColor2;
+}
+.rank-next .img-rank-small {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 // ---- player page --------------------------------------------------------

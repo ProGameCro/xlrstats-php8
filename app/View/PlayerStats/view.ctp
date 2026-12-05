@@ -154,15 +154,15 @@ $myPage = false;
 				<div class="progress progress-striped active rank-progress">
 					<div class="bar" style="width: <?php echo $this->Number->toPercentage($playerStats['PlayerStat']['rank_progress']['progress'], 2); ?>"></div>
 				</div>
-				<div style="margin-right:13px;">
+				<div class="rank-next">
 					<?php echo $this->Html->image('ranks/' . Configure::read('rank.' . $playerStats['PlayerStat']['rank'] . '.2'), array(
-					'class' => 'img-rank-small pull-left',
+					'class' => 'img-rank-small',
 					'rel' => 'tooltip',
 					'data-original-title' => __(Configure::read('rank.' . $playerStats['PlayerStat']['rank'] . '.0')),
 				));?>
 					<small><?php echo __('%s Kills needed', $playerStats['PlayerStat']['rank_progress']['kills_needed']); ?></small>
 					<?php echo $this->Html->image('ranks/' . Configure::read('rank.' . ($playerStats['PlayerStat']['rank'] + 1) . '.2'), array(
-					'class' => 'img-rank-small pull-right',
+					'class' => 'img-rank-small',
 					'rel' => 'tooltip',
 					'data-original-title' => __(Configure::read('rank.' . ($playerStats['PlayerStat']['rank'] + 1) . '.0')),
 				));?>
