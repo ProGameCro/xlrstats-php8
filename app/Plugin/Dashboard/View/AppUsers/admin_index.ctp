@@ -73,7 +73,7 @@ $this->set('title_for_layout', __('Users • XLRstats'));
 	} );
 </script>
 <div class="page-header">
-	<h1>Users <small>- All registered XLRstats users</small></h1>
+	<h1>Users <small><?php echo __('All registered XLRstats users'); ?></small></h1>
 </div>
 
 <div><blockquote>

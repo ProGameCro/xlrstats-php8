@@ -22,13 +22,10 @@ $this->set('title_for_layout', __('Server Options • %s • XLRstats', $serverN
 	$.fn.editable.defaults.mode = 'inline';
 </script>
 
-<div>
-	<h2><?php echo h($serverName); ?></h2>
-	<blockquote><?php
-		echo __('Server specific options to alter the behavior of your XLRstats installation.<br /><i><strong>Click to Change</strong></i> your server options below');
-		?>
-	</blockquote>
+<div class="page-header">
+	<h1><?php echo h($serverName); ?> <small><?php echo __('Server options'); ?></small></h1>
 </div>
+<blockquote><?php echo __('Server specific options to alter the behavior of your XLRstats installation. <strong>Click a value to change it.</strong>'); ?></blockquote>
 
 <div class="server-option-tabs">
 

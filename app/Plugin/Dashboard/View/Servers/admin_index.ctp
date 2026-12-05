@@ -70,7 +70,7 @@ $this->set('title_for_layout', __('Servers • XLRstats'));
 	} );
 </script>
 <div class="page-header">
-	<h1>Servers <small>- All available servers</small></h1>
+	<h1>Servers <small><?php echo __('All available servers'); ?></small></h1>
 </div>
 <div>
 	<blockquote><?php

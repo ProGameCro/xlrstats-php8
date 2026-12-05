@@ -23,9 +23,9 @@ for ($i = 0; $i < $dataLength; $i++) {
 		// Active
 		if ($k == 1) {
 			if ($v == 1) {
-				$v = '<span style="height: 7px; position: relative; top: 3px; " class="label label-success">&nbsp;</span>';
+				$v = '<span class="status-dot status-on" title="' . __('Yes') . '"></span>';
 			} else {
-				$v = '<span style="height: 7px; position: relative; top: 3px; " class="label label-important">&nbsp;</span>';
+				$v = '<span class="status-dot status-off" title="' . __('No') . '"></span>';
 			}
 		}
 		// Game Name
@@ -58,7 +58,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 				),
 				array(
 					'class' => 'btn btn-mini btn-success',
-					'style' => 'margin-right:2px;',
+					
 					'escape' => false,
 					'rel' => 'tooltip',
 					'data-original-title' => __('View'),
@@ -72,7 +72,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 				),
 				array(
 					'class' => 'btn btn-mini',
-					'style' => 'margin-right:2px;',
+					
 					'escape' => false,
 					'rel' => 'tooltip',
 					'data-original-title' => __('Settings'),
@@ -86,7 +86,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 				),
 				array(
 					'class' => 'btn btn-mini',
-					'style' => 'margin-right:2px;',
+					
 					'escape' => false,
 					'rel' => 'tooltip',
 					'data-original-title' => __('Options'),
@@ -97,7 +97,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 				),
 				array(
 					'class' => 'btn btn-mini btn-danger',
-					'style' => 'margin-right:2px;',
+					
 					'escape' => false,
 					'rel' => 'tooltip',
 					'data-original-title' => __('Delete'),

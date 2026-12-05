@@ -17,32 +17,27 @@ $this->set('title_for_layout', __('Maintenance • XLRstats'));
 ?>
 
 <div class="page-header">
-	<h1>Maintenance</h1>
+	<h1><?php echo __('Maintenance'); ?> <small><?php echo __('Tasks that can resolve issues where XLRstats might behave strangely'); ?></small></h1>
 </div>
 
-<div>
-	<blockquote><?php
-		echo '<i>';
-		echo __('Maintenance tasks can resolve issues where XLRstats might behave strangely.');
-		echo '</i>';
+<div class="dash-grid">
+	<div class="dash-card">
+		<span class="dash-card-icon"><i class="icon-refresh"></i></span>
+		<h3><?php echo __('Clear cache'); ?></h3>
+		<p><?php echo __('Clearing the cache may help to solve errors after changes or updates to the XLRstats installation.'); ?></p>
+		<?php
+		// POST (with the CSRF token of the Security component) instead of a plain link
+		echo $this->Form->postLink(
+			'<i class="icon-trash"></i> ' . __('Clear cache'),
+			array(
+				'controller' => 'maintenance',
+				'action' => 'admin_clearcache'
+			),
+			array(
+				'class' => 'btn btn-primary',
+				'escape' => false
+			)
+		);
 		?>
-</blockquote>
-</div>
-
-<div><blockquote>
-		Clearing the cache may help to solve errors after changes or updates to the XLRstats installation.
-</blockquote><?php
-
-	// POST (with the CSRF token of the Security component) instead of a plain link
-	echo $this->Form->postLink(
-		'Clear Cache',
-		array(
-			'controller' => 'maintenance',
-			'action' => 'admin_clearcache'
-		),
-		array(
-			'class' => 'btn btn-info btn-small'
-		)
-	);
-	?>
+	</div>
 </div>

@@ -15,7 +15,7 @@
 
 $this->set('title_for_layout', __('Add New User • XLRstats'));
 ?>
-<div class="users form" style="width: 200px">
+<div class="users form">
 	<?php echo $this->Form->create($model); ?>
 	<fieldset>
 		<legend><?php echo __('Add a New User'); ?></legend>
@@ -81,12 +81,6 @@ $this->set('title_for_layout', __('Add New User • XLRstats'));
 	echo $this->Form->end();
 	?>
 </div>
-<hr>
-<div>
-	<?php
-	echo $this->Html->link(__('Back to XLRstats Users'), array(
-			'action' => 'index'
-		)
-	);
-	?>
+<div class="form-links">
+	<?php echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('Back to XLRstats Users'), array('action' => 'index'), array('class' => 'btn', 'escape' => false)); ?>
 </div>

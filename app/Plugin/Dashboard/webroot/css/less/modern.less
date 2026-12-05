@@ -1,0 +1,1173 @@
+//
+// Modern Dashboard: navigation, sidebar, cards, tables, forms and buttons
+// Colors are the @dash* tokens of variables.less (light) and dashboard.dark.less (dark).
+// Everything is scoped to the Dashboard layout, the login pages have auth.less.
+// --------------------------------------------------
+
+@dashRadius: 12px;
+@dashSuccess: #2ea44f;
+@dashDanger:  #e5534b;
+@dashWarning: #d29922;
+@dashInfo:    #3b8eea;
+
+// --------------------------------------------------
+// Page
+// --------------------------------------------------
+.main-container {
+  background: @dashSidebar;
+}
+.main-content {
+  padding: 28px 32px 40px;
+  color: @dashText;
+  background: @dashPage;
+  border-left: 1px solid @dashBorder;
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 21px;
+}
+footer {
+  height: auto;
+  background: @dashPage;
+  border-top: 1px solid @dashBorder;
+}
+.footer-content {
+  padding: 14px 10px;
+  font-size: 12px;
+  color: @dashMuted;
+}
+
+// --------------------------------------------------
+// Top navigation
+// --------------------------------------------------
+.top-navigation .navbar-inner {
+  min-height: 56px;
+  padding: 0;
+  background: @dashNav;
+  background-image: none;
+  filter: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  box-shadow: none;
+}
+.top-navigation .logo {
+  display: flex;
+  width: 200px;
+  margin-left: -20px;
+  padding-left: 20px;
+  align-items: center;
+  height: 56px;
+  padding-top: 0;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(255, 255, 255, .06);
+}
+.top-navigation .global-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 56px;
+  flex: 1 1 auto;
+  margin: 0 0 0 12px;
+  border-left: 0;
+}
+.top-navigation .global-links > li {
+  float: none;
+}
+.navbar-inverse .global-links > li > a {
+  margin: 0 2px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #aab4c3;
+  text-shadow: none;
+  border-radius: 8px;
+  transition: background .15s, color .15s;
+}
+.navbar-inverse .global-links > li > a:hover,
+.navbar-inverse .global-links > li > a:focus {
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+}
+.navbar-inverse .global-links > .active > a,
+.navbar-inverse .global-links > .active > a:hover,
+.navbar-inverse .global-links > .active > a:focus {
+  color: @dashAccent;
+  background: fade(@dashAccent, 14%);
+  box-shadow: inset 0 0 0 1px fade(@dashAccent, 25%);
+}
+.navbar-inverse .global-links > li > a [class^="icon-"] {
+  margin-right: 3px;
+}
+// "Visit site" at the far right
+.top-navigation .global-links > li:last-child {
+  margin-left: auto;
+  margin-right: 14px;
+}
+.top-navigation .global-links-mini {
+  margin-top: 8px;
+}
+.top-navigation .btn-navbar {
+  margin-top: 12px;
+}
+
+// --------------------------------------------------
+// Sidebar
+// --------------------------------------------------
+.sidebar {
+  border-right: 0;
+}
+.sidebar-content {
+  padding: 18px 14px;
+}
+.admin-info {
+  display: flex;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 12px;
+  background: @dashPanel2;
+  border: 1px solid @dashBorder;
+  border-radius: @dashRadius;
+}
+.admin-avatar.img-polaroid {
+  float: none;
+  flex: 0 0 auto;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.admin-avatar a {
+  display: block;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: fade(@dashAccent, 20%);
+  box-shadow: 0 0 0 2px @dashPanel2, 0 0 0 3px fade(@dashAccent, 60%);
+}
+.admin-avatar img {
+  width: 44px;
+  height: 44px;
+  font-size: 0;  // no alt text when the picture can not load
+  border-radius: 50%;
+}
+.admin-meta {
+  float: none;
+  min-width: 0;
+  margin-left: 12px;
+  ul {
+    margin: 0;
+  }
+  li {
+    line-height: 18px;
+  }
+}
+.admin-name {
+  overflow: hidden;
+  font-size: 14px;
+  color: @dashHeading;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.admin-group {
+  font-size: 12px;
+  color: @dashMuted;
+}
+.admin-option {
+  margin-top: 3px;
+  font-size: 12px;
+  a {
+    color: @dashMuted;
+  }
+  i {
+    color: @dashMuted;
+  }
+  a:hover {
+    color: @dashDanger;
+    text-decoration: none;
+  }
+}
+
+.sidebar .accordionMod {
+  margin: 0;
+}
+.sidebar .accordionMod li {
+  line-height: 20px;
+}
+.sidebar .accordionMod .accordion-group {
+  margin: 0 0 4px;
+  border: 0;
+  background: transparent;
+}
+.sidebar .accordionMod .accordion-heading .accordion-toggle,
+.sidebar .accordionMod .accordion-toggle {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: @dashText;
+  border-radius: 10px;
+  transition: background .15s, color .15s;
+}
+.sidebar .accordionMod .accordion-toggle i {
+  width: 20px;
+  font-size: 15px;
+  text-align: center;
+  color: @dashMuted;
+}
+.sidebar .accordionMod .menu-title {
+  padding-left: 10px;
+}
+.sidebar .accordionMod .accordion-toggle:hover {
+  color: @dashHeading;
+  background: @dashHover;
+}
+.sidebar .accordionMod .accordion-toggle.current,
+.sidebar .accordionMod .accordion-toggle.current:hover {
+  color: @dashAccent;
+  background: fade(@dashAccent, 12%);
+}
+.sidebar .accordionMod .accordion-toggle.current i,
+.sidebar .accordionMod .accordion-toggle:hover i {
+  color: @dashAccent;
+}
+.sidebar .accordionMod .accordion-toggle .icon {
+  display: none;
+}
+
+// --------------------------------------------------
+// Headings, intro boxes, wells
+// --------------------------------------------------
+.main-content .page-header {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.main-content .page-header h1,
+.main-content > h2:first-child,
+.main-content > div:first-child > h2:first-child,
+.main-content .form > h2:first-child {
+  margin: 0 0 14px;
+  font-family: @headingsFontFamily;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 700;
+  color: @dashHeading;
+}
+.main-content .page-header h1 small {
+  display: block;
+  margin-top: 4px;
+  font-family: @sansFontFamily;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: @dashMuted;
+}
+.main-content h3,
+.main-content h4 {
+  color: @dashHeading;
+}
+.main-content blockquote {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 21px;
+  color: @dashText;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-left: 3px solid @dashAccent;
+  border-radius: 10px;
+  box-shadow: @dashShadow;
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  i,
+  em {
+    font-style: normal;
+  }
+  small {
+    color: @dashMuted;
+  }
+  .btn {
+    margin: 0 0 0 6px;
+    vertical-align: baseline;
+  }
+}
+.main-content .well {
+  padding: 18px 20px;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: @dashRadius;
+  box-shadow: @dashShadow;
+}
+.main-content hr {
+  margin: 22px 0;
+  border-top: 1px solid @dashBorder;
+  border-bottom: 0;
+}
+
+// --------------------------------------------------
+// Buttons
+// --------------------------------------------------
+.main-content .btn,
+.main-content input[type=submit].btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: @dashText;
+  text-shadow: none;
+  background: @dashPanel;
+  background-image: none;
+  filter: none;
+  border: 1px solid @dashInputBorder;
+  border-radius: 9px;
+  box-shadow: none;
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+.main-content .btn:hover,
+.main-content .btn:focus {
+  color: @dashHeading;
+  background: @dashHover;
+  border-color: @dashMuted;
+}
+.main-content .btn:active {
+  transform: translateY(1px);
+}
+.main-content .btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.main-content .btn-primary,
+.main-content input[type=submit].btn-primary {
+  color: #15110a;
+  background: @dashAccent;
+  border-color: @dashAccent;
+}
+.main-content .btn-primary:hover,
+.main-content .btn-primary:focus {
+  color: #15110a;
+  background: lighten(@dashAccent, 6%);
+  border-color: lighten(@dashAccent, 6%);
+  box-shadow: 0 4px 14px fade(@dashAccent, 30%);
+}
+.btn-solid(@color) {
+  color: #fff;
+  background: @color;
+  border-color: @color;
+  &:hover,
+  &:focus {
+    color: #fff;
+    background: lighten(@color, 5%);
+    border-color: lighten(@color, 5%);
+  }
+}
+.main-content .btn-success { .btn-solid(@dashSuccess); }
+.main-content .btn-danger  { .btn-solid(@dashDanger); }
+.main-content .btn-info    { .btn-solid(@dashInfo); }
+.main-content .btn-warning { .btn-solid(@dashWarning); }
+
+// Small icon buttons in tables: tinted, filled on hover
+.btn-tint(@color) {
+  color: @color;
+  background: fade(@color, 13%);
+  border-color: fade(@color, 28%);
+  &:hover,
+  &:focus {
+    color: #fff;
+    background: @color;
+    border-color: @color;
+  }
+}
+.main-content .btn-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 1px 2px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 8px;
+  box-sizing: border-box;
+  vertical-align: middle;
+  .btn-tint(@dashMuted);
+}
+.main-content .btn-mini [class^="icon-"] {
+  margin: 0;
+  font-size: 13px;
+}
+.main-content .btn-mini.btn-success { .btn-tint(@dashSuccess); }
+.main-content .btn-mini.btn-danger  { .btn-tint(@dashDanger); }
+.main-content .btn-mini.btn-primary { .btn-tint(@dashInfo); }
+.main-content .btn-mini.btn-info    { .btn-tint(@dashInfo); }
+.main-content .btn-mini.btn-warning { .btn-tint(@dashAccent); }
+
+// --------------------------------------------------
+// Labels and status dots
+// --------------------------------------------------
+.label-tint(@color) {
+  color: @color;
+  background: fade(@color, 14%);
+  box-shadow: inset 0 0 0 1px fade(@color, 28%);
+}
+.main-content .label,
+.main-content .badge {
+  padding: 3px 9px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  text-shadow: none;
+  border-radius: 999px;
+  vertical-align: middle;
+  .label-tint(@dashMuted);
+}
+.main-content .label-important { .label-tint(@dashDanger); }
+.main-content .label-success   { .label-tint(@dashSuccess); }
+.main-content .label-info      { .label-tint(@dashInfo); }
+.main-content .label-warning   { .label-tint(@dashAccent); }
+
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.status-on {
+  background: #3ecf6e;
+  box-shadow: 0 0 0 3px fade(#3ecf6e, 18%);
+}
+.status-off {
+  background: @dashDanger;
+  box-shadow: 0 0 0 3px fade(@dashDanger, 18%);
+}
+
+// --------------------------------------------------
+// Tables: one rounded card, no vertical lines, small caps heads
+// --------------------------------------------------
+.main-content .table {
+  margin-bottom: 18px;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: @dashRadius;
+  box-shadow: @dashShadow;
+}
+.main-content .table th,
+.main-content .table td {
+  padding: 12px 14px;
+  line-height: 20px;
+  vertical-align: middle;
+  border-top: 1px solid @dashBorder;
+  border-left: 0;
+}
+.main-content .table thead th,
+.main-content .table thead:first-child tr:first-child th,
+.main-content .table > tbody:first-child > tr:first-child > td,
+.main-content .table > tbody:first-child > tr:first-child > th {
+  border-top: 0;
+}
+.main-content .table thead th {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: @dashMuted;
+  background: @dashPanel2;
+  border-bottom: 1px solid @dashBorder;
+}
+.main-content .table thead th a {
+  color: @dashMuted;
+}
+.main-content .table thead tr th:first-child {
+  border-top-left-radius: @dashRadius - 1;
+}
+.main-content .table thead tr th:last-child {
+  border-top-right-radius: @dashRadius - 1;
+}
+.main-content .table thead + tbody tr:first-child td {
+  border-top: 0;
+}
+.main-content .table tfoot th,
+.main-content .table tfoot td {
+  font-weight: 400;
+  color: @dashMuted;
+  background: transparent;
+}
+.main-content .table tfoot small {
+  font-size: 12px;
+}
+.main-content .table-bordered {
+  border-left: 1px solid @dashBorder;
+}
+.main-content .table-striped tbody > tr:nth-child(odd) > td,
+.main-content .table-striped tbody > tr:nth-child(odd) > th {
+  background-color: transparent;
+}
+.main-content .table-hover tbody tr:hover > td,
+.main-content .table-hover tbody tr:hover > th {
+  background-color: @dashHover;
+}
+.main-content .table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: @dashRadius - 1;
+}
+.main-content .table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: @dashRadius - 1;
+}
+.main-content .table td img[src*="ico/icon_"] {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+.main-content .table .dataTables_empty {
+  padding: 28px 14px;
+  text-align: center;
+  color: @dashMuted;
+}
+
+// DataTables controls
+.main-content .dataTables_wrapper .table-controls-top {
+  margin-bottom: 12px;
+}
+.main-content .dataTables_filter {
+  float: right;
+}
+.main-content .dataTables_filter label {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 0;  // hide "Search:", the field has a placeholder and an icon
+  color: @dashMuted;
+}
+.main-content .dataTables_filter input {
+  width: 260px;
+  max-width: 100%;
+  height: 38px;
+  margin: 0;
+  padding: 0 12px 0 36px;
+  font-size: 14px;
+  background: @dashInputBg url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b96a8' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center;
+  box-sizing: border-box;
+}
+.main-content .dataTables_info {
+  padding-top: 8px;
+  font-size: 13px;
+  color: @dashMuted;
+}
+.main-content .dataTables_paginate {
+  text-align: right;
+}
+.main-content .dataTables_processing {
+  padding: 8px 14px;
+  color: @dashText;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: 10px;
+}
+
+// --------------------------------------------------
+// Pagination (DataTables and Cake paging)
+// --------------------------------------------------
+.main-content .pagination {
+  margin: 0;
+}
+.main-content .pagination ul {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  box-shadow: none;
+}
+.main-content .pagination ul > li > a,
+.main-content .pagination ul > li > span {
+  float: none;
+  display: block;
+  min-width: 18px;
+  padding: 6px 11px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+  color: @dashText;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: 8px !important;
+}
+.main-content .pagination ul > li > a:hover {
+  color: @dashHeading;
+  background: @dashHover;
+}
+.main-content .pagination ul > .active > a,
+.main-content .pagination ul > .active > span {
+  color: #15110a;
+  background: @dashAccent;
+  border-color: @dashAccent;
+}
+.main-content .pagination ul > .disabled > a,
+.main-content .pagination ul > .disabled > span {
+  color: @dashMuted;
+  background: @dashPanel;
+  opacity: .5;
+}
+
+// --------------------------------------------------
+// Tabs as a segmented control
+// --------------------------------------------------
+.main-content .nav-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: 11px;
+}
+.main-content .nav-tabs:before,
+.main-content .nav-tabs:after {
+  display: none;
+}
+.main-content .nav-tabs > li {
+  float: none;
+  margin: 0;
+}
+.main-content .nav-tabs > li > a {
+  margin: 0;
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: @dashMuted;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+.main-content .nav-tabs > li > a:hover {
+  color: @dashHeading;
+  background: @dashHover;
+  border: 0;
+}
+.main-content .nav-tabs > .active > a,
+.main-content .nav-tabs > .active > a:hover,
+.main-content .nav-tabs > .active > a:focus {
+  color: #15110a;
+  background: @dashAccent;
+  border: 0;
+}
+
+// --------------------------------------------------
+// Forms
+// --------------------------------------------------
+.main-content input[type=text],
+.main-content input[type=password],
+.main-content input[type=email],
+.main-content input[type=number],
+.main-content input[type=url],
+.main-content input[type=search],
+.main-content input[type=datetime-local],
+.main-content input[type=date],
+.main-content textarea,
+.main-content select {
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: @dashText;
+  background-color: @dashInputBg;
+  border: 1px solid @dashInputBorder;
+  border-radius: 9px;
+  box-shadow: none;
+  box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s;
+}
+.main-content input[type=text],
+.main-content input[type=password],
+.main-content input[type=email],
+.main-content input[type=number],
+.main-content input[type=url],
+.main-content input[type=search],
+.main-content input[type=datetime-local],
+.main-content input[type=date] {
+  height: 38px;
+}
+.main-content select[multiple] {
+  height: auto;
+  padding: 6px;
+}
+.main-content select[multiple] option {
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.main-content input:focus,
+.main-content textarea:focus,
+.main-content select:focus {
+  border-color: @dashAccent;
+  outline: 0;
+  box-shadow: 0 0 0 3px fade(@dashAccent, 22%);
+}
+.main-content input::placeholder,
+.main-content textarea::placeholder {
+  color: @dashMuted;
+  opacity: .8;
+}
+.main-content input[type=checkbox],
+.main-content input[type=radio] {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  vertical-align: -3px;
+  accent-color: @dashAccent;
+}
+.main-content label {
+  font-size: 13px;
+  font-weight: 600;
+  color: @dashHeading;
+}
+.main-content label.checkbox,
+.main-content label.radio {
+  font-weight: 500;
+  color: @dashText;
+}
+.main-content .help-block,
+.main-content .help-inline {
+  font-size: 13px;
+  color: @dashMuted;
+}
+.main-content .text-error,
+.main-content .error-message {
+  color: @dashDanger;
+}
+.main-content legend {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: @dashHeading;
+  border-bottom: 1px solid @dashBorder;
+}
+
+// Simple (stacked) forms: a card
+.main-content div.form > form,
+.main-content form.form-card {
+  max-width: 560px;
+  padding: 24px 26px;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: 14px;
+  box-shadow: @dashShadow;
+}
+.main-content div.form > form .input {
+  margin-bottom: 14px;
+}
+.main-content div.form > form .input.checkbox {
+  display: flex;
+  align-items: center;
+}
+.main-content div.form > form .input.checkbox label {
+  margin: 0;
+}
+.main-content div.form > form label {
+  margin-bottom: 6px;
+}
+.main-content div.form > form input[type=text],
+.main-content div.form > form input[type=password],
+.main-content div.form > form input[type=email],
+.main-content div.form > form input[type=number],
+.main-content div.form > form input[type=url],
+.main-content div.form > form select,
+.main-content div.form > form textarea {
+  width: 100%;
+  margin: 0;
+}
+.main-content div.form > form .submit {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid @dashBorder;
+}
+.main-content div.form > form .alert {
+  margin: 6px 0 0;
+}
+
+// Horizontal settings forms (Mail, Anti-bot): sections in one card
+.main-content form.form-horizontal {
+  padding: 8px 26px 4px;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: 14px;
+  box-shadow: @dashShadow;
+}
+.main-content form.form-horizontal legend,
+.main-content form.form-horizontal h3 {
+  margin-top: 18px;
+}
+.main-content .form-horizontal .control-label {
+  padding-top: 9px;
+  font-weight: 600;
+}
+.main-content .form-actions {
+  margin: 10px -26px 0;
+  padding: 18px 26px 18px 206px;
+  background: @dashPanel2;
+  border-top: 1px solid @dashBorder;
+  border-radius: 0 0 13px 13px;
+}
+.main-content form:not(.form-horizontal) .form-actions,
+.main-content > .form-actions {
+  margin: 18px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.main-content .form-actions .btn + .btn {
+  margin-left: 6px;
+}
+
+// Links under a form (delete / back)
+.main-content .form-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.main-content .form-links form {
+  margin: 0;
+}
+
+// --------------------------------------------------
+// Alerts (flash messages)
+// --------------------------------------------------
+.main-content .alert {
+  padding: 12px 38px 12px 16px;
+  font-size: 14px;
+  text-shadow: none;
+  border-width: 1px 1px 1px 3px;
+  border-radius: 10px;
+}
+.main-content .alert .close {
+  top: 0;
+  right: -24px;
+  opacity: .6;
+}
+
+// --------------------------------------------------
+// Inline editors (options)
+// --------------------------------------------------
+.main-content .editable-click,
+.main-content a.editable-click,
+.main-content a.editable-click:hover {
+  font-weight: 600;
+  border-bottom: 1px dashed fade(@dashAccent, 70%);
+}
+.main-content .editable-click {
+  color: @dashHeading;
+}
+.main-content .editable-click:hover {
+  color: @dashAccent;
+  text-decoration: none;
+}
+.main-content .editable-empty,
+.main-content .editable-empty:hover {
+  font-weight: 400;
+  font-style: italic;
+  color: @dashMuted;
+}
+.main-content .editableform .control-group {
+  margin: 0;
+}
+.main-content .editable-input input,
+.main-content .editable-input select {
+  min-height: 34px;
+  height: 34px;
+  padding: 6px 10px;
+}
+.main-content .editable-buttons .btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.popover {
+  border-radius: 12px;
+}
+
+// Option tables: description, value, lock
+.main-content .option-tabs .table td:first-child > b:first-child,
+.main-content .server-option-tabs .table td:first-child > b:first-child {
+  margin-right: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: @dashMuted;
+  background: @dashPanel2;
+  border: 1px solid @dashBorder;
+  border-radius: 6px;
+}
+
+// --------------------------------------------------
+// Empty state, info cards
+// --------------------------------------------------
+.main-content .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 20px;
+  text-align: center;
+  color: @dashMuted;
+  background: @dashPanel;
+  border: 1px dashed @dashBorder;
+  border-radius: 14px;
+  > i {
+    margin-bottom: 10px;
+    font-size: 30px;
+    color: @dashAccent;
+  }
+  strong {
+    margin-bottom: 4px;
+    font-size: 16px;
+    color: @dashHeading;
+  }
+}
+.main-content .dash-card {
+  margin-bottom: 18px;
+  padding: 20px 22px;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: 14px;
+  box-shadow: @dashShadow;
+  > h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    line-height: 22px;
+  }
+  > p {
+    color: @dashMuted;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+.main-content .dash-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: @dashAccent;
+  background: fade(@dashAccent, 14%);
+  border-radius: 10px;
+}
+.main-content .dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.main-content .dl-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 10px 16px;
+  margin: 0;
+  dt {
+    font-weight: 600;
+    color: @dashMuted;
+  }
+  dd {
+    margin: 0;
+    color: @dashHeading;
+  }
+}
+
+// --------------------------------------------------
+// Phones and tablets
+// --------------------------------------------------
+@media (max-width: 979px) {
+  .main-content {
+    padding: 20px 16px 32px;
+    border-left: 0;
+  }
+  .sidebar {
+    border-bottom: 1px solid @dashBorder;
+  }
+  .sidebar-content {
+    padding: 12px 16px;
+  }
+  .top-navigation .global-links {
+    margin-left: 0;
+  }
+  .navbar-inverse .global-links > li > a {
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 767px) {
+  .top-navigation .navbar-inner {
+    min-height: 52px;
+  }
+  .top-navigation .logo {
+    height: 52px;
+    border-right: 0;
+  }
+  .main-content .page-header h1,
+  .main-content > h2:first-child,
+  .main-content > div:first-child > h2:first-child,
+  .main-content .form > h2:first-child {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .main-content .dataTables_filter {
+    float: none;
+  }
+  .main-content .dataTables_filter input {
+    width: 100%;
+  }
+  .main-content .dataTables_info,
+  .main-content .dataTables_paginate {
+    float: none;
+    text-align: center;
+  }
+  .main-content .form-actions {
+    padding-left: 26px;
+  }
+  .main-content form.form-horizontal {
+    padding: 4px 16px;
+  }
+  .main-content form.form-horizontal .form-actions {
+    margin: 10px -16px 0;
+    padding: 16px;
+  }
+  .main-content div.form > form {
+    padding: 18px 16px;
+  }
+  // stacked option tables are cards too
+  .main-content .table.table-stack {
+    border-radius: @dashRadius;
+  }
+  .main-content .table.table-stack tr {
+    border-bottom: 1px solid @dashBorder;
+  }
+  .main-content .table.table-stack tr:last-child {
+    border-bottom: 0;
+  }
+  .main-content .table.table-stack td,
+  .main-content .table.table-stack th {
+    border-top: 0;
+    border-radius: 0 !important;
+  }
+  .main-content .table-stack tbody tr:nth-child(odd) {
+    background-color: transparent;
+  }
+  .main-content .dl-card {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    dd {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+// Cake paging under a table
+.main-content .paging-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: @dashMuted;
+}
+.main-content pre.file-list {
+  max-height: 240px;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: @dashPanel2;
+  border: 1px solid @dashBorder;
+  border-radius: 8px;
+}
+
+// Options: normal row height, locked options tinted
+.main-content #options td {
+  line-height: 20px;
+}
+.main-content .table tr.warning > td {
+  background: fade(@dashAccent, 6%);
+}
+.main-content .table td:last-child {
+  white-space: nowrap;
+}
+.main-content div.form > form .input.checkbox,
+.main-content label.checkbox,
+.main-content label.radio {
+  min-height: 0;
+  padding-left: 0;
+}
+.main-content label.checkbox input[type=checkbox],
+.main-content label.radio input[type=radio] {
+  float: none;
+  margin-left: 0;
+}
+.main-content .form-horizontal .controls input[type=text],
+.main-content .form-horizontal .controls input[type=password],
+.main-content .form-horizontal .controls input[type=email],
+.main-content .form-horizontal .controls input[type=url],
+.main-content .form-horizontal .controls textarea,
+.main-content .form-horizontal .controls select {
+  width: 100%;
+  max-width: 420px;
+}
+.main-content .form-horizontal .controls input.input-small {
+  max-width: 120px;
+}
+
+.top-navigation .global-links {
+  float: none;
+}
+.main-content .moderation-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.main-content .moderation-current .clearfix {
+  display: none;
+}
+.main-content .moderation-avatar {
+  width: 48px;
+  height: 48px;
+  margin-right: 8px;
+  font-size: 0;
+  border-radius: 50%;
+}
+.main-content form.form-card .form-actions {
+  margin-top: 18px;
+}
+.main-content label.radio {
+  margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+  .main-content .dataTables_filter label {
+    width: 100%;
+  }
+  .main-content .pagination ul {
+    justify-content: center;
+  }
+}
+@media (max-width: 767px) {
+  .top-navigation .logo {
+    width: auto;
+    margin-left: 0;
+    padding-left: 16px;
+  }
+  .top-navigation .btn-navbar {
+    margin-right: 12px;
+  }
+}

@@ -22,66 +22,67 @@ if (isset($this->request->data['UserDetail']['playertoken'])) {
 	$profile = true;
 }
 
-echo $this->TwitterBootstrap->page_header('Player Profile Page');
 ?>
+<div class="profile-page">
+<div class="profile-head">
+	<?php echo $this->XlrFunctions->avatar($user['AppUser']['id'], $user['AppUser']['email'], 72, array('class' => 'profile-head-avatar')); ?>
+	<div>
+		<h1><?php echo h($user['AppUser']['username']); ?></h1>
+		<span><?php echo __('Your profile'); ?> &middot; <?php echo $this->Html->link(__d('users', 'Change your password'), array('action' => 'change_password')); ?></span>
+	</div>
+</div>
 
-<div class="row">
-    <div class="span6">
-        <blockquote>
-            <h3>Player Identification</h3>
-			Your 'Player Identifier Token' is:&nbsp;
-			<?php echo $this->Html->link('<span class="label label-important">' . $token . '</span>', '#tokenHelp', array(
+<div class="profile-grid">
+	<div class="profile-card">
+		<h3><i class="icon-key"></i> <?php echo __('Player identification'); ?></h3>
+		<p><?php echo __('Your Player Identifier Token:'); ?></p>
+		<?php echo $this->Html->link('<span class="profile-token">' . h($token) . '</span>', '#tokenHelp', array(
 			'data-toggle' => 'modal',
 			'rel' => 'tooltip',
 			'data-original-title' => __('Click for help on how to use your Token'),
 			'escape' => false
 		)) ?>
-        </blockquote>
-    </div>
-	<div class="span5 pull-right">
-
-			<?php //Todo: Need to add playername to my soldiers list in profile page
-			$mySoldiers = $this->requestAction('user_soldiers/listing/' . $user['AppUser']['id']);
-			if (empty($mySoldiers)) {
-				echo '<h3>' . __('You have no Identified Soldiers (yet)') . '</h3>';
-				echo '<p>';
-				echo __('Want to know how to get identified? Click the red \'Player Identifier Token\' on the left.');
-				echo '</p>';
-			} else {
-				echo '<h3>' . __('Identified Soldiers') . '</h3>';
-				echo '<ul>';
-				foreach ($mySoldiers as $soldier) {
-					//pr($soldier);
-					$gameIcon = $this->Html->image('ico/icon_' . $soldier['Server']['gamename'] . '.gif');
-					echo '<li>';
-					echo $this->Html->link($gameIcon . ' ' . h($soldier['Server']['servername']), array(
-							'plugin' => null,
-							'controller' => 'player_stats',
-							'action' => 'view',
-							$soldier['UserSoldier']['playerstats_id'],
-							'server' => $soldier['UserSoldier']['server_id']), array(
-							'escape' => false
-						)
-					);
-					echo ' - ';
-					echo $this->Form->postLink(' <i class="icon-trash"></i> ', array(
+		<p class="profile-muted"><?php echo __('Type %s in the game chat to link your player to this account.', '<code>!xlrid ' . h($token) . '</code>'); ?></p>
+	</div>
+	<div class="profile-card">
+		<?php
+		$mySoldiers = $this->requestAction('user_soldiers/listing/' . $user['AppUser']['id']);
+		if (empty($mySoldiers)) {
+			echo '<h3><i class="icon-user"></i> ' . __('No identified soldiers yet') . '</h3>';
+			echo '<p class="profile-muted">' . __('Want to know how to get identified? Click your token on the left.') . '</p>';
+		} else {
+			echo '<h3><i class="icon-user"></i> ' . __('Identified soldiers') . '</h3>';
+			echo '<ul class="profile-soldiers">';
+			foreach ($mySoldiers as $soldier) {
+				$gameIcon = $this->Html->image('ico/icon_' . $soldier['Server']['gamename'] . '.gif');
+				echo '<li>';
+				echo $this->Html->link($gameIcon . ' <span>' . h($soldier['Server']['servername']) . '</span>', array(
 						'plugin' => null,
-						'controller' => 'user_soldiers',
-						'action' => 'delete',
-						$soldier['UserSoldier']['id']
-					), array(
-						'escape' => false,
-						'rel' => 'tooltip',
-						'data-original-title' => __('Delete')
-						), __('Are you sure you want to delete your soldier at %s?', $soldier['Server']['servername']));
-					echo '</li>';
-				}
-				echo '</ul>';
+						'controller' => 'player_stats',
+						'action' => 'view',
+						$soldier['UserSoldier']['playerstats_id'],
+						'server' => $soldier['UserSoldier']['server_id']), array(
+						'escape' => false
+					)
+				);
+				echo $this->Form->postLink('<i class="icon-trash"></i>', array(
+					'plugin' => null,
+					'controller' => 'user_soldiers',
+					'action' => 'delete',
+					$soldier['UserSoldier']['id']
+				), array(
+					'escape' => false,
+					'class' => 'profile-soldier-delete',
+					'rel' => 'tooltip',
+					'data-original-title' => __('Delete')
+					), __('Are you sure you want to delete your soldier at %s?', $soldier['Server']['servername']));
+				echo '</li>';
 			}
-			?>
+			echo '</ul>';
+		}
+		?>
 	</div>
 </div>
-
 
 <!-- Modal -->
 <div id="tokenHelp" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="tokenHelpLabel" aria-hidden="true">
@@ -108,19 +109,17 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 <!-- /Modal -->
 
 
-<div class="users form">
+<div class="users form profile-card profile-form">
 	<?php echo $this->Form->create($model, array(
 			'url' => array('plugin' => 'dashboard', 'controller' => 'app_users', 'action' => 'edit'),
 			'type' => 'file',
 		)
 	); ?>
 	<fieldset>
-		<legend><?php echo __d('users', 'Edit Public Profile'); ?></legend>
-		<blockquote class="text-warning">These profile settings are public and make it easy for others to find or
-			contact you.
-		</blockquote>
+		<legend><?php echo __d('users', 'Edit public profile'); ?></legend>
+		<p class="profile-muted"><?php echo __('These profile settings are public and make it easy for others to find or contact you.'); ?></p>
 		<?php
-		echo '<p>' . __('Profile picture') . '</p>';
+		echo '<h4 class="profile-section">' . __('Profile picture') . '</h4>';
 		$gravatarLink = $this->Html->link('Gravatar', 'https://gravatar.com', array('target' => '_blank', 'rel' => 'noopener'));
 		App::uses('Avatar', 'Lib');
 		$hasOwnPicture = (bool)Avatar::path($user['AppUser']['id']);
@@ -141,7 +140,8 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 			));
 		}
 		echo '</div></div>';
-		echo '<small>' . __('Without an own picture your %s is shown.', $gravatarLink) . '</small><hr>';
+		echo '<small class="profile-muted">' . __('Without an own picture your %s is shown.', $gravatarLink) . '</small>';
+		echo '<h4 class="profile-section">' . __('Contact') . '</h4>';
 
 		echo $this->Form->input('UserDetail.clan_tag', array(
 			'class' => 'input-mini',
@@ -152,7 +152,8 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 		echo $this->Form->input('UserDetail.public_email', array(
 			'type' => 'email'
 		));
-		echo '<small>This email address can be different from your registration email</small><hr>';
+		echo '<small class="profile-muted">' . __('This email address can be different from your registration email') . '</small>';
+		echo '<h4 class="profile-section">' . __('Game and social accounts') . '</h4>';
 		echo $this->Form->input('UserDetail.origin_account');
 		echo $this->Form->input('UserDetail.steam_account');
 		echo $this->Form->input('UserDetail.facebook');
@@ -167,11 +168,9 @@ echo $this->TwitterBootstrap->page_header('Player Profile Page');
 			'label' => 'Player Identifier Token'
 		));
 		?>
-		<p>
-			<?php echo $this->Html->link(__d('users', 'Change your password'), array('action' => 'change_password')); ?>
-		</p>
 	</fieldset>
 	<?php echo $this->Form->end(array('label' => __d('users', 'Save'), 'class' => 'btn btn-primary')); ?>
+</div>
 </div>
 
 <script type="text/javascript">

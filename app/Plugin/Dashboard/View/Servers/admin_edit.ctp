@@ -18,12 +18,11 @@ $serverName = $this->XlrFunctions->stripColors($serverName);
 $this->set('title_for_layout', __('Server Settings • %s • XLRstats', $serverName));
 ?>
 
+<div class="page-header">
+	<h1><?php echo h($serverName); ?> <small><?php echo __('Server settings'); ?></small></h1>
+</div>
+<blockquote><?php echo __('Change the connection settings for this server. Used to connect to the B3 database where the stats are stored.'); ?></blockquote>
 <div class="servers form">
-	<h2><?php echo h($serverName); ?></h2>
-	<blockquote><?php
-		echo __('Change the connection settings for this server.<br />Used to connect to the B3 database where the stats are stored.');
-		?>
-	</blockquote>
 	<?php echo $this->Form->create('Server'); ?>
 	<fieldset>
 	<?php
@@ -49,18 +48,15 @@ $this->set('title_for_layout', __('Server Settings • %s • XLRstats', $server
 	echo $this->Form->end();
 	?>
 </div>
-<hr>
-<div>
-	<div>
-		<?php
-		echo $this->Form->postLink(__('Delete'), array(
-				'action' => 'delete',
-				$this->Form->value('Server.id')
-			),
-			null,
-			__('Are you sure you want to delete # %s?', $this->Form->value('Server.id'))
-		);
-		?>
-	</div>
-	<div><?php echo $this->Html->link(__('Back to Server List'), array('action' => 'index')); ?></div>
+<div class="form-links">
+	<?php echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('Back to Server List'), array('action' => 'index'), array('class' => 'btn', 'escape' => false)); ?>
+	<?php
+	echo $this->Form->postLink('<i class="icon-trash"></i> ' . __('Delete server'), array(
+			'action' => 'delete',
+			$this->Form->value('Server.id')
+		),
+		array('class' => 'btn btn-danger', 'escape' => false),
+		__('Are you sure you want to delete # %s?', $this->Form->value('Server.id'))
+	);
+	?>
 </div>

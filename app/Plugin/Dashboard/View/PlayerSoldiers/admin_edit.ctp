@@ -13,25 +13,22 @@
  * @version       0.1
  */
 ?>
-
+<div class="page-header">
+	<h1><?php echo __('Edit Player Soldier'); ?></h1>
+</div>
 <div class="playerSoldiers form">
 <?php echo $this->Form->create('PlayerSoldier'); ?>
-	<fieldset>
-		<legend><?php echo __('Admin Edit Player Soldier'); ?></legend>
 	<?php
 		echo $this->Form->input('id');
-		echo $this->Form->input('user_id');
-		echo $this->Form->input('server_id');
-		echo $this->Form->input('playerstats_id');
+		echo $this->Form->input('user_id', array('label' => __('User')));
+		echo $this->Form->input('server_id', array('label' => __('Server')));
+		echo $this->Form->input('playerstats_id', array('label' => __('Player stats id')));
 	?>
-	</fieldset>
-<?php echo $this->Form->end(__('Submit')); ?>
+<?php echo $this->Form->end(array('label' => __('Save'), 'class' => 'btn btn-primary')); ?>
 </div>
-<div class="actions">
-	<h3><?php echo __('Actions'); ?></h3>
-	<ul>
-
-		<li><?php echo $this->Form->postLink(__('Delete'), array('action' => 'delete', $this->Form->value('PlayerSoldier.id')), null, __('Are you sure you want to delete # %s?', $this->Form->value('PlayerSoldier.id'))); ?></li>
-		<li><?php echo $this->Html->link(__('List Player Soldiers'), array('action' => 'index')); ?></li>
-	</ul>
+<div class="form-links">
+	<?php
+	echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('List Player Soldiers'), array('action' => 'index'), array('class' => 'btn', 'escape' => false));
+	echo $this->Form->postLink('<i class="icon-trash"></i> ' . __('Delete'), array('action' => 'delete', $this->Form->value('PlayerSoldier.id')), array('class' => 'btn btn-danger', 'escape' => false), __('Are you sure you want to delete # %s?', $this->Form->value('PlayerSoldier.id')));
+	?>
 </div>

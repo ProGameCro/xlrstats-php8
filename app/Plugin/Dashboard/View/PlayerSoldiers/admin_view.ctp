@@ -13,38 +13,24 @@
  * @version       0.1
  */
 ?>
-
-<div class="playerSoldiers view">
-<h2><?php  echo __('Player Soldier'); ?></h2>
-	<dl>
-		<dt><?php echo __('Id'); ?></dt>
-		<dd>
-			<?php echo h($playerSoldier['PlayerSoldier']['id']); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('User Id'); ?></dt>
-		<dd>
-			<?php echo h($playerSoldier['AppUser']['username']); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Server Id'); ?></dt>
-		<dd>
-			<?php echo h($playerSoldier['Server']['servername']); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Playerstats Id'); ?></dt>
-		<dd>
-			<?php echo h($playerSoldier['PlayerStat']['Player']['name']); ?>
-			&nbsp;
-		</dd>
+<?php $id = $playerSoldier['PlayerSoldier']['id']; ?>
+<div class="page-header">
+	<h1><?php echo __('Player Soldier'); ?> <small>#<?php echo h($id); ?></small></h1>
+</div>
+<div class="dash-card">
+	<dl class="dl-card">
+		<dt><?php echo __('User'); ?></dt>
+		<dd><?php echo h($playerSoldier['AppUser']['username']); ?></dd>
+		<dt><?php echo __('Server'); ?></dt>
+		<dd><?php echo h($this->XlrFunctions->stripColors((string)$playerSoldier['Server']['servername'])); ?></dd>
+		<dt><?php echo __('Player'); ?></dt>
+		<dd><?php echo h($playerSoldier['PlayerStat']['Player']['name']); ?></dd>
 	</dl>
 </div>
-<div class="actions">
-	<h3><?php echo __('Actions'); ?></h3>
-	<ul>
-		<li><?php echo $this->Html->link(__('Edit Player Soldier'), array('action' => 'edit', $playerSoldier['PlayerSoldier']['id'])); ?> </li>
-		<li><?php echo $this->Form->postLink(__('Delete Player Soldier'), array('action' => 'delete', $playerSoldier['PlayerSoldier']['id']), null, __('Are you sure you want to delete # %s?', $playerSoldier['PlayerSoldier']['id'])); ?> </li>
-		<li><?php echo $this->Html->link(__('List Player Soldiers'), array('action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New Player Soldier'), array('action' => 'add')); ?> </li>
-	</ul>
+<div class="form-links">
+	<?php
+	echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('List Player Soldiers'), array('action' => 'index'), array('class' => 'btn', 'escape' => false));
+	echo $this->Html->link('<i class="icon-pencil"></i> ' . __('Edit'), array('action' => 'edit', $id), array('class' => 'btn btn-primary', 'escape' => false));
+	echo $this->Form->postLink('<i class="icon-trash"></i> ' . __('Delete'), array('action' => 'delete', $id), array('class' => 'btn btn-danger', 'escape' => false), __('Are you sure you want to delete # %s?', $id));
+	?>
 </div>

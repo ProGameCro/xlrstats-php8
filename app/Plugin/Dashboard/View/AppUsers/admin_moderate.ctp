@@ -24,7 +24,7 @@ $labels = array('banned' => 'label-important', 'locked' => 'label-warning', 'sus
 </div>
 
 <div class="well moderation-current">
-	<?php echo $this->XlrFunctions->avatar($target['AppUser']['id'], $target['AppUser']['email'], 48, array('class' => 'img-polaroid pull-left', 'style' => 'margin-right:12px;')); ?>
+	<?php echo $this->XlrFunctions->avatar($target['AppUser']['id'], $target['AppUser']['email'], 48, array('class' => 'moderation-avatar pull-left')); ?>
 	<strong><?php echo h($name); ?></strong> &middot; <?php echo h($target['AppUser']['email']); ?> &middot; <?php echo h($target['Group']['name']); ?><br>
 	<?php if ($restriction): ?>
 		<span class="label <?php echo $labels[$restriction['status']]; ?>"><?php echo h(UserModeration::$statuses[$restriction['status']]); ?></span>
@@ -39,6 +39,7 @@ $labels = array('banned' => 'label-important', 'locked' => 'label-warning', 'sus
 
 <?php echo $this->Form->create('Moderation', array(
 	'url' => array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'app_users', 'action' => 'moderate', $target['AppUser']['id']),
+	'class' => 'form-card',
 )); ?>
 <fieldset>
 	<legend><?php echo __('Action'); ?></legend>

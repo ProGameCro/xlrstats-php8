@@ -18,32 +18,25 @@ $serverName = $this->XlrFunctions->stripColors($serverInfo['sv_hostname']);
 $this->set('title_for_layout', __('%s • XLRstats', $serverName));
 ?>
 
-<div>
-	<h2><?php echo h($serverName); ?></h2>
-	<blockquote><?php
-		echo __('This information is retrieved from the status of the server.<br />Use the menu on the left to modify the server connection settings and XLRstats options.');
-		?>
-	</blockquote>
-	<?php
-	//pr($serverInfo);
-	$dataLength = count($serverInfo);
-	$half = $dataLength / 2;
-	$counter = 0;
-	?>
+<div class="page-header">
+	<h1><?php echo h($serverName); ?> <small><?php echo __('Live server status'); ?></small></h1>
 </div>
+<blockquote><?php echo __('This information is retrieved from the status of the server. Use the menu on the left to modify the server connection settings and XLRstats options.'); ?></blockquote>
 
-<div class="row">
-	<div class="span5 pull-left">
-		<?php
-		ksort($serverInfo);
-		foreach ($serverInfo as $k => $v) {
-			$counter++;
-			if ($counter == round($half)) {
-				echo '</div>';
-				echo '<div class="span5 pull-right">';
-			}
-			echo $counter . ': <strong>' . $k . '</strong>: ' . $v . '<br />';
-		}
-		?>
+<?php ksort($serverInfo); ?>
+<?php if (empty($serverInfo)): ?>
+	<div class="empty-state">
+		<i class="icon-signal"></i>
+		<strong><?php echo __('No status available'); ?></strong>
+		<span><?php echo __('The server did not answer. Check the status url in the server settings.'); ?></span>
 	</div>
+<?php else: ?>
+<div class="dash-card">
+	<dl class="dl-card">
+		<?php foreach ($serverInfo as $k => $v): ?>
+		<dt><?php echo h($k); ?></dt>
+		<dd><?php echo is_scalar($v) ? h($this->XlrFunctions->stripColors((string)$v)) : h(json_encode($v)); ?></dd>
+		<?php endforeach; ?>
+	</dl>
 </div>
+<?php endif; ?>

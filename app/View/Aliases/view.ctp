@@ -66,7 +66,7 @@
 </script>
 
 <div class="playerstats">
-	<h3><?php echo __('My Aliases') ?></h3>
+	<h3 class="tab-title"><?php echo __('My Aliases'); ?> <small><?php echo __('Names you played with on this server'); ?></small></h3>
 	<table class="table table-hover" id="aliases">
 		<thead>
 		<?php
@@ -81,15 +81,8 @@
 		</thead>
 		<tbody>
 		<tr>
-			<td colspan="8" class="dataTables_empty">Loading data from server</td>
+			<td colspan="4" class="dataTables_empty"><?php echo __('Loading...'); ?></td>
 		</tr>
 		</tbody>
-		<tfoot>
-		<tr>
-			<th colspan="8">
-				<i class="icon-info-sign" style="margin-right: 5px;"></i>
-			</th>
-		</tr>
-		</tfoot>
 	</table>
 </div>

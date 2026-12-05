@@ -13,23 +13,20 @@
  * @version       0.1
  */
 ?>
-
+<div class="page-header">
+	<h1><?php echo __('New Player Soldier'); ?></h1>
+</div>
 <div class="playerSoldiers form">
 <?php echo $this->Form->create('PlayerSoldier'); ?>
-	<fieldset>
-		<legend><?php echo __('Admin Add Player Soldier'); ?></legend>
 	<?php
-		echo $this->Form->input('user_id');
-		echo $this->Form->input('server_id');
-		echo $this->Form->input('playerstats_id');
+		echo $this->Form->input('user_id', array('label' => __('User')));
+		echo $this->Form->input('server_id', array('label' => __('Server')));
+		echo $this->Form->input('playerstats_id', array('label' => __('Player stats id')));
 	?>
-	</fieldset>
-<?php echo $this->Form->end(__('Submit')); ?>
+<?php echo $this->Form->end(array('label' => __('Save'), 'class' => 'btn btn-primary')); ?>
 </div>
-<div class="actions">
-	<h3><?php echo __('Actions'); ?></h3>
-	<ul>
-
-		<li><?php echo $this->Html->link(__('List Player Soldiers'), array('action' => 'index')); ?></li>
-	</ul>
+<div class="form-links">
+	<?php
+	echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('List Player Soldiers'), array('action' => 'index'), array('class' => 'btn', 'escape' => false));
+	?>
 </div>

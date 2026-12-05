@@ -16,7 +16,7 @@
 $this->set('title_for_layout', __('Add Server Group • XLRstats'));
 ?>
 
-<div class="serverGroups form" style="width: 200px;">
+<div class="serverGroups form">
 	<?php echo $this->Form->create('ServerGroup'); ?>
 	<fieldset>
 		<legend><?php echo __('Add Server Group'); ?></legend>
@@ -42,12 +42,6 @@ $this->set('title_for_layout', __('Add Server Group • XLRstats'));
 	echo $this->Form->end();
 	?>
 </div>
-<hr>
-<div>
-	<?php
-	echo $this->Html->link(__('Back to Server Groups'), array(
-			'action' => 'index'
-		)
-	);
-	?>
+<div class="form-links">
+	<?php echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('Back to Server Groups'), array('action' => 'index'), array('class' => 'btn', 'escape' => false)); ?>
 </div>

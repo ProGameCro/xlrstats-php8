@@ -53,17 +53,17 @@ for ($i = 0; $i < $dataLength; $i++) {
 		//Email Verified
 		if ($k == 4) {
 			if ($v == 1) {
-				$v = '<span style="height: 7px; position: relative; top: 3px; " class="label label-success">&nbsp;</span>';
+				$v = '<span class="status-dot status-on" title="' . __('Yes') . '"></span>';
 			} else {
-				$v = '<span style="height: 7px; position: relative; top: 3px; " class="label label-important">&nbsp;</span>';
+				$v = '<span class="status-dot status-off" title="' . __('No') . '"></span>';
 			}
 		}
 		//Active
 		if ($k == 5) {
 			if ($v == 1) {
-				$v = '<span style="height: 7px; position: relative; top: 3px; " class="label label-success">&nbsp;</span>';
+				$v = '<span class="status-dot status-on" title="' . __('Yes') . '"></span>';
 			} else {
-				$v = '<span style="height: 7px; position: relative; top: 3px; " class="label label-important">&nbsp;</span>';
+				$v = '<span class="status-dot status-off" title="' . __('No') . '"></span>';
 			}
 		}
 		// Action Buttons
@@ -74,7 +74,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 				),
 				array(
 					'class' => 'btn btn-mini btn-primary',
-					'style' => 'margin-right:2px;',
+					
 					'escape' => false,
 					'rel' => 'tooltip',
 					'data-original-title' => __('Edit'),
@@ -86,7 +86,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 				),
 				array(
 					'class' => 'btn btn-mini btn-warning',
-					'style' => 'margin-right:2px;',
+					
 					'escape' => false,
 					'rel' => 'tooltip',
 					'data-original-title' => __('Ban / lock / suspend'),
@@ -99,7 +99,7 @@ for ($i = 0; $i < $dataLength; $i++) {
 				),
 				array(
 					'class' => 'btn btn-mini btn-danger',
-					'style' => 'margin-right:2px;',
+					
 					'escape' => false,
 					'rel' => 'tooltip',
 					'data-original-title' => __('Delete'),

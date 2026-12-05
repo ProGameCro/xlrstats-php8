@@ -69,7 +69,7 @@
 </script>
 
 <div class="playerstats">
-	<h3><?php echo __('My IP\'s') ?></h3>
+	<h3 class="tab-title"><?php echo __('My IP\'s'); ?> <small><?php echo __('Addresses you connected from (only you can see these)'); ?></small></h3>
 	<table class="table table-hover" id="ipaliases">
 		<thead>
 		<?php
@@ -85,15 +85,8 @@
 		</thead>
 		<tbody>
 		<tr>
-			<td colspan="4" class="dataTables_empty">Loading data from server</td>
+			<td colspan="4" class="dataTables_empty"><?php echo __('Loading...'); ?></td>
 		</tr>
 		</tbody>
-		<tfoot>
-		<tr>
-			<th colspan="4">
-				<i class="icon-info-sign" style="margin-right: 5px;"></i>
-			</th>
-		</tr>
-		</tfoot>
 	</table>
 </div>

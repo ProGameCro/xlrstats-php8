@@ -18,10 +18,12 @@ $opponents = $opponents['0'];
 $nameTruncation = 30;
 //pr($opponents);
 
-echo '<table class="table table-hover table-bordered-v2">';
-echo '<thead>';
-echo $this->Html->tableHeaders(array(__('You can also compare ') . h($opponents['0']['Killer']['Player']['name']) . __(' to:')));
-echo '</thead>';
+if (empty($opponents)) {
+	return;
+}
+echo '<div class="detail-card vs-shortlist">';
+echo '<div class="detail-card-title"><i class="icon-bar-chart"></i>' . __('Also compare %s to', h($opponents['0']['Killer']['Player']['name'])) . '</div>';
+echo '<table class="table table-hover detail-table">';
 foreach ($opponents as $k => $v) {
 
 	$trunkedName = $this->Text->truncate($v['Target']['Player']['name'],
@@ -59,4 +61,4 @@ foreach ($opponents as $k => $v) {
 
 	echo $this->Html->tableCells(array(array($namelink)));
 }
-echo '</table>';
+echo '</table></div>';

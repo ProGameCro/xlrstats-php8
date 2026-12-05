@@ -21,7 +21,6 @@
 	<?php
 		echo $this->Form->input('servername');
 		echo $this->Form->input('active');
-		echo '<hr>';
 		echo $this->Form->input('gamename', array(
 			'type' => 'select',
 			'options' => Configure::read('games'),
@@ -45,12 +44,6 @@
 	echo $this->Form->end();
 	?>
 </div>
-<hr>
-<div>
-	<?php
-	echo $this->Html->link(__('Back to Server List'), array(
-			'action' => 'index'
-		)
-	);
-	?>
+<div class="form-links">
+	<?php echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('Back to Server List'), array('action' => 'index'), array('class' => 'btn', 'escape' => false)); ?>
 </div>

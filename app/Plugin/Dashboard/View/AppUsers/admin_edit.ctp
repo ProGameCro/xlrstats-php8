@@ -49,3 +49,6 @@ $this->set('title_for_layout', __('Edit User • XLRstats'));
 		echo $this->Form->end();
 		?>
 	</div>
+	<div class="form-links">
+		<?php echo $this->Html->link('<i class="icon-arrow-left"></i> ' . __('Back to XLRstats Users'), array('action' => 'index'), array('class' => 'btn', 'escape' => false)); ?>
+	</div>
