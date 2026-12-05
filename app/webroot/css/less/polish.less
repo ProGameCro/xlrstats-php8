@@ -948,3 +948,153 @@ span.icon-stack .icon-stack-base.icon-muted {
 span.icon-stack .icon-user {
   color: @textColor2;
 }
+
+// ---- player page header -------------------------------------------------
+.player-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border: 1px solid @defaultBorderColor;
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+}
+.ph-avatar {
+  flex: 0 0 auto;
+  position: relative;
+}
+.ph-avatar img {
+  display: block;
+  width: 96px !important;
+  height: 96px !important;
+  max-width: none;
+  object-fit: cover;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px fade(@xlrAccent, 85%), 0 8px 24px rgba(0, 0, 0, .25);
+}
+.ph-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ph-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ph-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: @headingsFontFamily;
+  font-size: 34px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ph-clan {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  font-family: @headingsFontFamily;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: @xlrAccent;
+  background: fade(@xlrAccent, 14%);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px fade(@xlrAccent, 40%);
+}
+.ph-title .flag-chip {
+  width: 24px;
+  height: auto;
+}
+.ph-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ph-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: @textColor;
+  background: @chipBg;
+  border-radius: 999px;
+}
+.ph-pill i {
+  color: @textColor2;
+}
+.ph-pill-danger {
+  color: #e5534b;
+  background: fade(#e5534b, 14%);
+}
+.ph-pill-danger i {
+  color: #e5534b;
+}
+.ph-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: @textColor2;
+}
+.ph-meta i {
+  margin-right: 4px;
+}
+.ph-meta strong {
+  color: @textColor;
+  font-weight: 600;
+}
+.ph-actions {
+  flex: 0 0 auto;
+  align-self: flex-start;
+}
+.ph-claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: @textColor2;
+  border: 1px dashed @defaultBorderColor;
+  border-radius: 999px;
+  cursor: help;
+}
+.ph-claim:hover {
+  color: @xlrAccent;
+  border-color: @xlrAccent;
+}
+@media (max-width: 767px) {
+  .player-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+    padding: 20px 16px;
+  }
+  .ph-title,
+  .ph-badges,
+  .ph-meta {
+    justify-content: center;
+  }
+  .ph-name {
+    font-size: 26px;
+    line-height: 30px;
+    white-space: normal;
+  }
+  .ph-actions {
+    align-self: center;
+  }
+}

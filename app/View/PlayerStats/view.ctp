@@ -29,54 +29,37 @@ $myPage = false;
 
 <!-- Player Info -->
 <!--nocache-->
-<div class="player-info">
-	<div class="row">
-		<div class="span12">
-			<div class="avatar pull-left">
-				<?php
-				echo $this->XlrFunctions->avatar(
-					isset($playerStats['UserDetails']['user_id']) ? $playerStats['UserDetails']['user_id'] : null,
-					$playerStats['UserDetails']['email'], 75, array('class' => 'img-polaroid')
-				);
-				?>
-			</div>
-			<div class="player-name">
-				<?php
-				if (!empty($playerStats['UserDetails']['User.clan_tag'])) {
-					echo '<small>[' . h($playerStats['UserDetails']['User.clan_tag']) . ']</small> ';
-				}
-				echo $playerName;
-				?>
-				<span class="player-flag"><?php echo $this->Html->image('flags/' . $playerStats['Player']['flag'][0] . '.gif', array(
-					'style' => 'margin-top:-15px;',
-					'rel' => 'tooltip',
-					'data-original-title' => $playerStats['Player']['flag'][1], )); ?>
-				</span>
-				<span class="pull-right"> <?php echo $this->element('profile-social-buttons', array(
-						'userDetails' => $playerStats['UserDetails']
-					)); ?></span>
-			</div>
-			<div class="player-level">
-				<?php
-				echo $playerStats['Player']['level']['name'];
-				if ((gmdate('U') - $playerStats['Player']['time_edit']) / 86400 >= Configure::read('options.max_days') && (Configure::read('options.max_days') > 0) && Configure::read('options.showMIA')) {
-					echo '<span class="label label-important" style="margin-left: 10px">' . __('Missing In Action') . '</span>';
-				}
-				?>
-			</div>
-			<small>
-				<?php
-				echo __('Registered on %s, last seen playing on %s, connected %s times.',
-					array(
-						$this->Time->format('F jS, Y h:i A', $playerStats['Player']['time_add'], null),
-						$this->Time->format('F jS, Y h:i A', $playerStats['Player']['time_edit'], null),
-						$playerStats['Player']['connections']
-					)
-				);
-				?>
-			</small>
-			<div class="pull-right">
-				<?php
+<div class="player-info player-hero">
+	<div class="ph-avatar">
+		<?php
+		echo $this->XlrFunctions->avatar(
+			isset($playerStats['UserDetails']['user_id']) ? $playerStats['UserDetails']['user_id'] : null,
+			$playerStats['UserDetails']['email'], 192, array('class' => 'ph-avatar-img')
+		);
+		?>
+	</div>
+	<div class="ph-main">
+		<div class="ph-title">
+			<?php if (!empty($playerStats['UserDetails']['User.clan_tag'])): ?>
+				<span class="ph-clan"><?php echo h($playerStats['UserDetails']['User.clan_tag']); ?></span>
+			<?php endif; ?>
+			<h1 class="ph-name"><?php echo $playerName; ?></h1>
+			<?php echo $this->XlrFunctions->flagChip($playerStats['Player']['flag']); ?>
+		</div>
+		<div class="ph-badges">
+			<span class="ph-pill"><i class="icon-user"></i> <?php echo h($playerStats['Player']['level']['name']); ?></span>
+			<?php if ((gmdate('U') - $playerStats['Player']['time_edit']) / 86400 >= Configure::read('options.max_days') && (Configure::read('options.max_days') > 0) && Configure::read('options.showMIA')): ?>
+				<span class="ph-pill ph-pill-danger"><i class="icon-warning-sign"></i> <?php echo __('Missing In Action'); ?></span>
+			<?php endif; ?>
+		</div>
+		<div class="ph-meta">
+			<span><i class="icon-calendar"></i> <?php echo __('Registered'); ?> <strong><?php echo $this->Time->format('M jS, Y', $playerStats['Player']['time_add'], null); ?></strong></span>
+			<span><i class="icon-time"></i> <?php echo __('Last seen'); ?> <strong><?php echo $this->Time->format('M jS, Y H:i', $playerStats['Player']['time_edit'], null); ?></strong></span>
+			<span><i class="icon-signin"></i> <strong><?php echo (int)$playerStats['Player']['connections']; ?></strong> <?php echo __('connections'); ?></span>
+		</div>
+	</div>
+	<div class="ph-actions">
+		<?php
 				/** This needs to become a Form that saves Field: 'Server.<nr>' and Value: '<player_id>' in the user_details table */
 				if (array_key_exists('id_token', $playerStats['PlayerStat']) && $playerStats['PlayerStat']['id_token'] == substr(md5((string)AuthComponent::user('email')), 0, 8)) {
 					$myPage = true;
@@ -103,27 +86,12 @@ $myPage = false;
 							'style' => 'display: inline;'
 						);
 						echo $this->Form->end($options);
-					} else {
-						//echo '<span class="a2a_dd label label-info" style="cursor:pointer;"><i class="icon-plus"></i> ' . __('Share this') . '</span>
-						//<script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>';
-						echo '<!-- AddToAny BEGIN -->
-							<span class="a2a_kit a2a_default_style">
-							<a class="a2a_button_facebook"></a>
-							<a class="a2a_button_twitter"></a>
-							<a class="a2a_button_google_plus"></a>
-							<a class="a2a_button_email"></a>
-							<a class="a2a_dd" href="http://www.addtoany.com/share_save"></a>
-							</span>
-							<script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
-							<!-- AddToAny END -->';
 					}
 				} else {
-					echo '<i class="icon-info-sign" rel="popover" data-trigger="hover" data-placement="left" data-original-title="' . __('Is this you?') . '"
-					data-content="' . __('Register and collect your \'Player Identification Token\' in your profile page.') . '"></i>';
+					echo '<span class="ph-claim" rel="popover" data-trigger="hover" data-placement="left" data-original-title="' . __('Is this you?') . '"
+					data-content="' . __('Register and collect your \'Player Identification Token\' in your profile page.') . '"><i class="icon-question-sign"></i> ' . __('Is this you?') . '</span>';
 				}
-				?>
-			</div>
-		</div>
+		?>
 	</div>
 </div>
 <!--/nocache-->
@@ -698,11 +666,4 @@ $myPage = false;
 		});
 		$('#playerstats a:first').tab("show"); // Load and display content for first tab
 	});
-</script>
-
-<script
-	type="text/javascript">stLight.options({publisher: "ur-9437151c-3a80-da3e-7b31-23e9bc08b9ab", doNotHash: false, doNotCopy: false, hashAddressBar: false});</script>
-<script>
-	var options = { "publisher": "ur-9437151c-3a80-da3e-7b31-23e9bc08b9ab", "position": "left", "ad": { "visible": false, "openDelay": 5, "closeDelay": 0}, "chicklets": { "items": ["facebook", "linkedin", "twitter", "email"]}};
-	var st_hover_widget = new sharethis.widgets.hoverbuttons(options);
 </script>
