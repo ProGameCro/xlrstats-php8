@@ -22,7 +22,7 @@
 </script>
 
 <div class="row">
-	<div class="span9">
+	<div class="span9 opp-main">
 		<div class="playerstats">
 			<table class="table table-hover" id="opponents">
 			<thead>
@@ -58,18 +58,10 @@
 					));
 
 				/* Flag image and tooltip --------------------------------------------------------------------------------*/
-				$flag = $this->Html->image('flags/' . $v['Target']['flag'][0] . '.gif', array(
-					'rel' => 'tooltip',
-					'data-original-title' => $v['Target']['flag'][1],
-					'style' => 'cursor:pointer; margin:2px 5px 0px; 0px;',
-				));
+				$flag = $this->XlrFunctions->flagChip($v['Target']['flag']);
 
 				/* Rank image --------------------------------------------------------------------------------------------*/
-				$rank = $this->Html->image('ranks/' . Configure::read('rank.' . $v['Target']['rank'] . '.2'), array(
-					'rel' => 'tooltip',
-					'data-original-title' => __(Configure::read('rank.' . $v['Target']['rank'] . '.0')),
-					'style' => 'cursor:pointer; width:20px; height:20px;',
-				));
+				$rank = $this->XlrFunctions->rankChip($v['Target']['rank']);
 
 				/* Level as PieChart -------------------------------------------------------------------------------------*/
 				$level = $this->Html->tag('span', $this->XlrFunctions->levelSparklinePieChart($v['Target']['level']['level'],
@@ -220,28 +212,21 @@
 			</table>
 		</div>
 	</div>
-	<div class="span2">
-		<?php
-		foreach ($analytics as $k => $v) {
-			?>
-            <div class="span2">
-                <table class="table table-bordered">
-                    <tr><td style="text-align: center"><strong><?php echo __($v[3]) ?></strong></td></tr>
-                    <tr><td style="text-align: center"><?php echo $this->Html->image('medals/silhouettes/' . $v[5], array(
-						'width' => '50px',
-						'class' => 'center'
-					)) ?></td></tr>
-                    <tr><td style="text-align: center"><?php
-						echo $this->Html->link($v[0], array(
-							'controller' => 'player_stats',
-							'action' => 'view',
-							'server' => Configure::read('server_id'),
-							$v[1],
-						))
-						?><br /> <small><?php echo __($v[4]) ?></small></td></tr>
-                </table>
-            </div>
-		<?php
-		} ?>
+	<div class="span3 opp-awards">
+		<?php foreach ($analytics as $k => $v): ?>
+		<div class="award-tile award-tile-row">
+			<div class="award-medal"><?php echo $this->Html->image('medals/silhouettes/' . $v[5], array('alt' => '')); ?></div>
+			<div class="award-body">
+				<div class="award-title"><?php echo h(__($v[3])); ?></div>
+				<div class="award-winner"><?php echo $this->Html->link($this->XlrFunctions->stripColors($v[0]), array(
+					'controller' => 'player_stats',
+					'action' => 'view',
+					'server' => Configure::read('server_id'),
+					$v[1],
+				)); ?></div>
+				<div class="award-value"><?php echo h(__($v[4])); ?></div>
+			</div>
+		</div>
+		<?php endforeach; ?>
 	</div>
 </div>

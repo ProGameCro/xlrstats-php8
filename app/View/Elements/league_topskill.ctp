@@ -70,18 +70,10 @@ if ($playersArray[1] == 0) {
 				?>
 			</td>
 			<td>
-				<?php echo $this->Html->image('flags/' . $player['League']['flag'][0] . '.gif', array(
-				'rel' => 'tooltip',
-				'data-original-title' => $player['League']['flag'][1],
-				'style' => 'cursor:pointer',
-				)); ?>
+				<?php echo $this->XlrFunctions->flagChip($player['League']['flag']); ?>
 			</td>
 			<td>
-				<?php echo $this->Html->image('ranks/' . Configure::read('rank.' . $player['League']['rank'] . '.2'), array(
-				'rel' => 'tooltip',
-				'data-original-title' => Configure::read('rank.' . $player['League']['rank'] . '.0'),
-				'style' => 'cursor:pointer; width:20px; height:20px;',
-				)); ?>
+				<?php echo $this->XlrFunctions->rankChip($player['League']['rank']); ?>
 			</td>
 			<td><?php
 				$name = $this->Text->truncate($player['Player']['name'],

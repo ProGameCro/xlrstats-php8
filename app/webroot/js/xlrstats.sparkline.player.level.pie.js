@@ -1,6 +1,6 @@
 $(function() {
     //$('.ratiosparkline').sparkline('html', { type:'bullet', width:'100px', performanceColor:'#262626', targetColor:'red', rangeColors:['lightgreen', 'green', 'maroon']});
-    $('.levelsparkline').sparkline('html', { type:'pie', chartRangeMax:100, offset:-90, disableTooltips:true, sliceColors:['orange', '#ddd']});
+    $('.levelsparkline').sparkline('html', { type:'pie', chartRangeMax:100, offset:-90, disableTooltips:true, sliceColors:['#f5a711', 'rgba(139,150,168,.3)']});
 });
 
 /**

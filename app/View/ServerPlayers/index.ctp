@@ -111,7 +111,7 @@ foreach ($playerPositions as $marker) {
 if (empty($serverPlayers)) { ?>
 	<div class="row">
 		<div class="span12">
-			<h2><?php echo __('No players online!') ?></h2>
+			<div class="empty-state"><i class="icon-group"></i><strong><?php echo __('Nobody is playing right now'); ?></strong><span><?php echo __('Join the server and be the first!'); ?></span></div>
 		</div>
 	</div>
 
@@ -154,24 +154,16 @@ if (empty($serverPlayers)) { ?>
 					)) . ')</small>';
 			}
 			if (isset($v['ServerPlayer']['rank'])) {
-				$positionBadge = '<span class="badge badge-success">' . $position . '</span>';
-				$rank = $this->Html->image('ranks/' . Configure::read('rank.' . $v['ServerPlayer']['rank'] . '.2'), array(
-					'rel' => 'tooltip',
-					'data-original-title' => Configure::read('rank.' . $v['ServerPlayer']['rank'] . '.0'),
-					'style' => 'cursor:pointer; width:20px; height:20px;',
-				));
+				$positionBadge = '<span class="pos-chip">' . $position . '</span>';
+				$rank = $this->XlrFunctions->rankChip($v['ServerPlayer']['rank']);
 			} else {
-				$rank = '<span class="icon-stack" rel="tooltip" title="' . __('Unregistered player') . '"><i class="icon-circle icon-stack-base icon-muted"></i><i class="icon-user"></i></span>';
-				$positionBadge = '<span class="badge">' . $position . '</span>';
+				$rank = '<span class="rank-chip rank-chip-none" rel="tooltip" data-original-title="' . h(__('Unregistered player')) . '"><i class="icon-user"></i></span>';
+				$positionBadge = '<span class="pos-chip pos-chip-muted">' . $position . '</span>';
 			}
 			if (isset($v['ServerPlayer']['flag'])) {
-				$flag = $this->Html->image('flags/' . $v['ServerPlayer']['flag'][0] . '.gif', array(
-					'rel' => 'tooltip',
-					'data-original-title' => $v['ServerPlayer']['flag'][1],
-					'style' => 'cursor:pointer',
-				));
+				$flag = $this->XlrFunctions->flagChip($v['ServerPlayer']['flag']);
 			} else {
-				$flag = $this->Html->image('flags/unknown.gif');
+				$flag = $this->XlrFunctions->flagChip(array('unknown', ''));
 			}
 
 			$trunkedName = $this->Text->truncate($v['ServerPlayer']['Name'],

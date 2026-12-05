@@ -32,6 +32,41 @@ class XlrfunctionsHelper extends Helper {
 	//-------------------------------------------------------------------
 
 /**
+ * Rank as a small rounded badge with the rank image (tooltip: rank name)
+ *
+ * @param int $rank rank number (config rank.N)
+ * @return string
+ */
+	public function rankChip($rank) {
+		$file = Configure::read('rank.' . (int)$rank . '.2');
+		if (!$file) {
+			return '';
+		}
+		$name = __((string)Configure::read('rank.' . (int)$rank . '.0'));
+		return '<span class="rank-chip" rel="tooltip" data-original-title="' . h($name) . '">'
+			. $this->Html->image('ranks/' . $file, array('alt' => $name)) . '</span>';
+	}
+
+/**
+ * Country flag with rounded corners (tooltip: country name)
+ *
+ * @param array $flag array(code, name)
+ * @return string
+ */
+	public function flagChip($flag) {
+		$code = isset($flag[0]) && preg_match('/^[a-z0-9_\-]+$/i', (string)$flag[0]) ? strtolower($flag[0]) : 'unknown';
+		$name = isset($flag[1]) ? (string)$flag[1] : '';
+		return $this->Html->image('flags/' . $code . '.gif', array(
+			'class' => 'flag-chip',
+			'alt' => $name,
+			'rel' => 'tooltip',
+			'data-original-title' => $name,
+		));
+	}
+
+	//-------------------------------------------------------------------
+
+/**
  * Profile picture: the picture the user uploaded on the Profile page, otherwise Gravatar.
  *
  * @param mixed $userId
@@ -423,7 +458,20 @@ class XlrfunctionsHelper extends Helper {
 		$bodyPartsArray = Configure::read('body_parts');
 
 		if (!$bodyPartsArray) {
-			return array('fixed_name' => null, 'body_part_name' => $bodyPart);
+			// games without a body part list in their config (e.g. CoD4): B3 stores these names
+			$known = array(
+				'helmet' => __('Helmet'), 'head' => __('Head'), 'neck' => __('Neck'),
+				'torso_upper' => __('Upper torso'), 'torso_lower' => __('Lower torso'),
+				'left_arm_upper' => __('Left upper arm'), 'left_arm_lower' => __('Left forearm'), 'left_hand' => __('Left hand'),
+				'right_arm_upper' => __('Right upper arm'), 'right_arm_lower' => __('Right forearm'), 'right_hand' => __('Right hand'),
+				'left_leg_upper' => __('Left thigh'), 'left_leg_lower' => __('Left shin'), 'left_foot' => __('Left foot'),
+				'right_leg_upper' => __('Right thigh'), 'right_leg_lower' => __('Right shin'), 'right_foot' => __('Right foot'),
+				'groin' => __('Groin'), 'butt' => __('Butt'), 'none' => __('Other'),
+			);
+			if (isset($known[$bodyPart])) {
+				return array('fixed_name' => $bodyPart, 'body_part_name' => $known[$bodyPart]);
+			}
+			return array('fixed_name' => null, 'body_part_name' => ucfirst(str_replace('_', ' ', $bodyPart)));
 		}
 
 		$fixedName = null;

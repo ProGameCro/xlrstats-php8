@@ -69,31 +69,20 @@ if (!$awards[0][0]) {
 
 	?>
 
-	<div class="row">
-
-		<?php
-		/* Deal with that array */
-		foreach ($result as $k => $v) {
-		?>
-			<div class="span2 award-card">
-				<table class="table table-bordered">
-					<tr><td style="text-align: center"><strong><?php echo ucwords($k) ?> Award</strong></td></tr>
-					<tr><td style="text-align: center"><?php echo $this->Html->image('medals/silhouettes/xlr_pro_default.png', array(
-						'width' => '50px',
-						'class' => 'center'
-					)) ?></td></tr>
-					<tr><td style="text-align: center">
-							<?php echo $this->Html->link($v[0], array(
-							'controller' => 'player_stats',
-							'action' => 'view',
-							'server' => Configure::read('server_id'),
-							$v[1],
-						))
-						?><br /> <small>(<?php echo getAwardDescription($k) . ': ' . $this->Number->precision($v[2], 0) ?>)</small></td></tr>
-				</table>
-			</div>
-		<?php
-		} ?>
+	<div class="award-grid">
+		<?php foreach ($result as $k => $v): ?>
+		<div class="award-tile">
+			<div class="award-medal"><?php echo $this->Html->image('medals/silhouettes/xlr_pro_default.png', array('alt' => '')); ?></div>
+			<div class="award-title"><?php echo h(__('%s Award', ucwords($k))); ?></div>
+			<div class="award-winner"><?php echo $this->Html->link($this->XlrFunctions->stripColors($v[0]), array(
+				'controller' => 'player_stats',
+				'action' => 'view',
+				'server' => Configure::read('server_id'),
+				$v[1],
+			)); ?></div>
+			<div class="award-value"><?php echo h(getAwardDescription($k)) . ': ' . $this->Number->precision($v[2], 0); ?></div>
+		</div>
+		<?php endforeach; ?>
 	</div>
 
 <?php

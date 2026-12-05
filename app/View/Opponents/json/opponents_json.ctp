@@ -37,18 +37,10 @@ foreach ($opponents as $k => $v) {
 		));
 
 	/* Flag image and tooltip --------------------------------------------------------------------------------*/
-	$flag = $this->Html->image('flags/' . $v['Target']['flag'][0] . '.gif', array(
-		'rel' => 'tooltip',
-		'data-original-title' => $v['Target']['flag'][1],
-		'style' => 'cursor:pointer; margin:2px 5px 0px; 0px;',
-	));
+	$flag = $this->XlrFunctions->flagChip($v['Target']['flag']);
 
 	/* Rank image --------------------------------------------------------------------------------------------*/
-	$rank = $this->Html->image('ranks/' . Configure::read('rank.' . $v['Target']['rank'] . '.2'), array(
-		'rel' => 'tooltip',
-		'data-original-title' => __(Configure::read('rank.' . $v['Target']['rank'] . '.0')),
-		'style' => 'cursor:pointer; width:20px; height:20px;',
-	));
+	$rank = $this->XlrFunctions->rankChip($v['Target']['rank']);
 
 	/* Level as PieChart -------------------------------------------------------------------------------------*/
 	$level = $this->Html->tag('span', $this->XlrFunctions->levelSparklinePieChart($v['Target']['level']['level'],

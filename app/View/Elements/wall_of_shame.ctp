@@ -19,28 +19,18 @@ $nameTruncation = 30;
 //pr($data);
 //if (empty($data)) return null;
 ?>
-<div class="row">
-<?php
-		foreach ($data as $k => $v) {
-			?>
-			<div class="span2">
-				<table class="table table-bordered">
-					<tr><td style="text-align: center"><strong><?php echo 'Most ' . ucwords($k) ?></strong></td></tr>
-					<tr><td style="text-align: center"><?php echo $this->Html->image('medals/silhouettes/xlr_shame_deaths.png', array(
-								'width' => '50px',
-								'class' => 'center'
-							)) ?></td></tr>
-					<tr><td style="text-align: center">
-							<?php
-							if (array_key_exists('Player', $v)) {
-								echo h($v['Player']['name']);
-								echo '<br /> <small>(' . $k . ': ' . $this->Number->precision($v[0]['penalties'], 0) . ')</small>';
-							} else {
-								echo '-<br />-';
-							} ?>
-							</td></tr>
-				</table>
-			</div>
-		<?php
-		} ?>
+<div class="award-grid">
+<?php foreach ($data as $k => $v): $has = array_key_exists('Player', $v); ?>
+	<div class="award-tile award-shame<?php echo $has ? '' : ' award-empty'; ?>">
+		<div class="award-medal"><?php echo $this->Html->image('medals/silhouettes/xlr_shame_deaths.png', array('alt' => '')); ?></div>
+		<div class="award-title"><?php echo h(__('Most %s', ucwords($k))); ?></div>
+		<?php if ($has): ?>
+			<div class="award-winner"><?php echo h($this->XlrFunctions->stripColors($v['Player']['name'])); ?></div>
+			<div class="award-value"><?php echo h($k) . ': ' . $this->Number->precision($v[0]['penalties'], 0); ?></div>
+		<?php else: ?>
+			<div class="award-winner"><?php echo __('Nobody yet'); ?></div>
+			<div class="award-value"><?php echo __('clean server so far'); ?></div>
+		<?php endif; ?>
+	</div>
+<?php endforeach; ?>
 </div>

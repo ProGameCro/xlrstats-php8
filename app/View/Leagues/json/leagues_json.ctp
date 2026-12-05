@@ -59,17 +59,9 @@ for ($i = 0; $i < $count; $i++) {
 					));
 			};
 
-			$flag = $this->Html->image('flags/' . $xlrLeague['aaData'][$i][18][0] . '.gif', array(
-				'rel' => 'tooltip',
-				'data-original-title' => $xlrLeague['aaData'][$i][18][1],
-				'style' => 'cursor:pointer; margin:2px 5px 0px; 0px;',
-			));
+			$flag = $this->XlrFunctions->flagChip($xlrLeague['aaData'][$i][18]);
 
-			$rank = $this->Html->image('ranks/' . Configure::read('rank.' . $xlrLeague['aaData'][$i][16] . '.2'), array(
-				'rel' => 'tooltip',
-				'data-original-title' => __(Configure::read('rank.' . $xlrLeague['aaData'][$i][16] . '.0')),
-				'style' => 'cursor:pointer; width:20px; height:20px;',
-			));
+			$rank = $this->XlrFunctions->rankChip($xlrLeague['aaData'][$i][16]);
 
 			$level = $this->Html->tag('span', $this->XlrFunctions->levelSparklinePieChart($xlrLeague['aaData'][$i][19]['level'],
 					array(

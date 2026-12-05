@@ -146,18 +146,10 @@ $this->set('title_for_layout', __('XLRstats • %s', $serverName));
 								?></td>
 								<td><?php
 									//Rank Image
-									echo $this->Html->image('ranks/' . Configure::read('rank.' . $player[16] . '.2'), array(
-										'rel' => 'tooltip',
-										'data-original-title' => Configure::read('rank.' . $player[16] . '.0'),
-										'style' => 'cursor:pointer; width:20px; height:20px;',
-									));
+									echo $this->XlrFunctions->rankChip($player[16]);
 									echo '&nbsp;';
 									//Flag Image
-									echo $this->Html->image('flags/' . $player[18][0] . '.gif', array(
-										'rel' => 'tooltip',
-										'data-original-title' => $player[18][1],
-										'style' => 'cursor:pointer',
-									));
+									echo $this->XlrFunctions->flagChip($player[18]);
 
 								?></td>
 								<td style="text-align:right; padding-right:15px;

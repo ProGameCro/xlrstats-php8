@@ -1,0 +1,741 @@
+//
+// Components: rank / flag chips, live player count, DataTables controls, achievements,
+// hit zones, award tiles, focus rings. Works for every theme (uses the theme variables).
+// --------------------------------------------------
+
+@chipBg: fade(@textColor2, 12%);
+
+// ---- focus: no white browser outline on click, accent ring for keyboard users ----------------
+a:focus,
+button:focus,
+.btn:focus,
+.nav-tabs > li > a:focus,
+.nav-pills > li > a:focus {
+  outline: 0;
+}
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid @xlrAccent;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+// ---- rank / flag / position chips ---------------------------------------------------------------
+.rank-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: @chipBg;
+  border: 1px solid fade(@textColor2, 18%);
+  border-radius: 8px;
+  cursor: help;
+}
+.rank-chip img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  max-width: none;
+  object-fit: contain;
+}
+.rank-chip-none {
+  font-size: 12px;
+  color: @textColor2;
+}
+.flag-chip {
+  width: 20px;
+  height: 14px;
+  max-width: none;
+  vertical-align: middle;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
+  cursor: help;
+}
+.pos-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111;
+  background: @xlrAccent;
+  border-radius: 999px;
+  box-sizing: border-box;
+}
+.pos-chip-muted {
+  color: @textColor2;
+  background: @chipBg;
+}
+
+// ---- live player count (home) ------------------------------------------------------------------
+.live-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: @textColor;
+}
+.live-count .live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: @textColor2;
+  opacity: .5;
+}
+.live-count.live-on .live-dot {
+  background: #3ecf6e;
+  opacity: 1;
+  box-shadow: 0 0 0 0 fade(#3ecf6e, 60%);
+  animation: live-pulse 1.8s infinite;
+}
+.live-count.live-full .live-dot {
+  background: #e5534b;
+  opacity: 1;
+}
+a .live-count,
+a:hover .live-count {
+  color: @textColor;
+  text-decoration: none;
+}
+@keyframes live-pulse {
+  0%   { box-shadow: 0 0 0 0 fade(#3ecf6e, 55%); }
+  70%  { box-shadow: 0 0 0 8px fade(#3ecf6e, 0%); }
+  100% { box-shadow: 0 0 0 0 fade(#3ecf6e, 0%); }
+}
+
+// ---- DataTables: controls, processing, layout of the default "lfrtip" -------------------------------
+.dataTables_wrapper {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.dataTables_wrapper > table,
+.dataTables_wrapper > .row-fluid,
+.dataTables_wrapper > .table-responsive-wrap {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+.dataTables_wrapper > .dataTables_length {
+  order: 1;
+  flex: 1 1 auto;
+}
+.dataTables_wrapper > .dataTables_filter {
+  order: 2;
+}
+.dataTables_wrapper > table {
+  order: 3;
+}
+.dataTables_wrapper > .dataTables_info {
+  order: 4;
+  flex: 1 1 auto;
+}
+.dataTables_wrapper > .dataTables_paginate {
+  order: 5;
+}
+.dataTables_wrapper > .dataTables_length,
+.dataTables_wrapper > .dataTables_filter,
+.dataTables_wrapper > .dataTables_info {
+  padding: 12px 14px;
+}
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  float: none;
+  margin: 0;
+  font-size: 13px;
+  color: @textColor2;
+}
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: @textColor2;
+}
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+  height: 34px;
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: @textColor;
+  background-color: fade(@textColor2, 8%);
+  border: 1px solid @defaultBorderColor;
+  border-radius: 8px;
+  box-shadow: none;
+  box-sizing: border-box;
+  .transition(~"border-color .15s ease, box-shadow .15s ease");
+}
+.dataTables_wrapper .dataTables_length select {
+  width: auto;
+  padding-right: 26px;
+}
+.dataTables_wrapper .dataTables_filter input {
+  width: 200px;
+  padding-left: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b96a8' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 10px 50%;
+}
+.dataTables_wrapper .dataTables_length select:focus,
+.dataTables_wrapper .dataTables_filter input:focus {
+  outline: 0;
+  border-color: @xlrAccent;
+  box-shadow: 0 0 0 3px fade(@xlrAccent, 22%);
+}
+.dataTables_wrapper .dataTables_processing,
+.dataTables_processing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: auto;
+  height: auto;
+  margin: -22px 0 0 -90px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: @textColor;
+  background: @leagueBackground;
+  background-image: none;
+  border: 1px solid @defaultBorderColor;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
+}
+.dataTables_processing:before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: -2px 10px 0 0;
+  vertical-align: middle;
+  border: 2px solid fade(@xlrAccent, 25%);
+  border-top-color: @xlrAccent;
+  border-radius: 50%;
+  animation: xlr-spin .8s linear infinite;
+}
+@keyframes xlr-spin {
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 767px) {
+  .dataTables_wrapper .dataTables_filter input {
+    width: 150px;
+  }
+}
+
+// ---- achievements ------------------------------------------------------------------------------------
+.ach-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, fade(@xlrAccent, 14%), fade(@xlrAccent, 3%));
+  border: 1px solid fade(@xlrAccent, 30%);
+  border-radius: @cardRadius;
+}
+.ach-hero-main {
+  flex: 1 1 320px;
+}
+.ach-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: @xlrAccent;
+}
+.ach-hero-title {
+  margin: 4px 0 12px;
+  font-family: @headingsFontFamily;
+  font-size: 30px;
+  line-height: 34px;
+  font-weight: 700;
+}
+.ach-hero-title small {
+  font-size: 18px;
+  color: @textColor2;
+}
+.ach-hero-chips {
+  display: flex;
+  gap: 8px;
+}
+.ach-hero-chips .ach-chip {
+  padding: 10px 14px;
+  font-size: 18px;
+}
+.ach-meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: @textColor2;
+}
+.ach-meta strong {
+  color: @textColor;
+}
+.ach-help {
+  margin: 10px 2px 18px;
+  font-size: 12px;
+  color: @textColor2;
+}
+.ach-progress {
+  height: 8px;
+  overflow: hidden;
+  background: fade(@textColor2, 15%);
+  border-radius: 999px;
+}
+.ach-progress span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: linear-gradient(90deg, @xlrAccent, lighten(@xlrAccent, 15%));
+  border-radius: 999px;
+}
+.ach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: @textColor;
+  background: @chipBg;
+  border-radius: 8px;
+}
+.ach-chip i {
+  color: @textColor2;
+}
+.ach-chip-trophy i {
+  color: @xlrAccent;
+}
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.ach-card {
+  padding: 14px 16px;
+  background: fade(@textColor2, 5%);
+  border: 1px solid @defaultBorderColor;
+  border-radius: @cardRadius;
+}
+.ach-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ach-place {
+  font-size: 12px;
+  font-weight: 700;
+  color: @textColor2;
+}
+.ach-card-title {
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-family: @headingsFontFamily;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ach-card-kills {
+  font-weight: 700;
+}
+.ach-card-kills small,
+.ach-row-kills small {
+  font-weight: 400;
+  color: @textColor2;
+}
+.ach-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.ach-card-pct {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: @textColor2;
+}
+.ach-card-empty {
+  opacity: .6;
+}
+.ach-more-btn {
+  margin: 16px 0 10px;
+}
+.ach-list {
+  overflow: hidden;
+  border: 1px solid @defaultBorderColor;
+  border-radius: @cardRadius;
+}
+.ach-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid @defaultBorderColor;
+}
+.ach-row:first-child {
+  border-top: 0;
+}
+.ach-row-name {
+  flex: 1 1 140px;
+  font-weight: 600;
+}
+.ach-row-chips {
+  display: flex;
+  gap: 6px;
+}
+
+// ---- hit zones --------------------------------------------------------------------------------------------
+.hz-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+.hz-table {
+  flex: 1 1 380px;
+}
+.hz-num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+.hz-num small {
+  margin-left: 4px;
+  color: @textColor2;
+}
+.hz-name {
+  display: block;
+  font-weight: 600;
+}
+.hz-bar {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: fade(@textColor2, 15%);
+  border-radius: 999px;
+}
+.hz-bar span {
+  display: block;
+  height: 100%;
+  background: @xlrAccent;
+  border-radius: 999px;
+}
+.hz-model {
+  flex: 0 0 485px;
+  max-width: 100%;
+  text-align: center;
+}
+.hz-model .hit-zones-bg {
+  margin: 0 auto;
+  background-color: fade(@textColor2, 6%);
+  border: 1px solid @defaultBorderColor;
+  border-radius: @cardRadius;
+  box-sizing: content-box;
+}
+.hz-model .hit-zones {
+  border: 2px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, .15), 0 0 14px rgba(229, 83, 75, .6);
+  .transition(~"transform .15s ease");
+}
+.hz-model .hit-zones:hover {
+  transform: scale(1.4);
+}
+.hz-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: @textColor2;
+}
+@media (max-width: 520px) {
+  .hz-model {
+    flex-basis: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 440px;
+    overflow: hidden;
+  }
+  .hz-model .hit-zones-bg {
+    flex: 0 0 auto;
+    margin: 0 0 0 ~"calc((100% - 485px) / 2)";
+    align-self: flex-start;
+  }
+  .hz-model .hit-zones-bg {
+    transform: scale(.68);
+    transform-origin: top center;
+  }
+  .hz-hint {
+    display: none;
+  }
+}
+
+// ---- award tiles (leagues, wall of shame) ----------------------------------------------------------------
+.award-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.award-tile {
+  position: relative;
+  padding: 18px 12px 16px;
+  text-align: center;
+  background: @leagueBackground;
+  border: 1px solid transparent;
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+  overflow: hidden;
+  .transition(~"transform .15s ease, box-shadow .15s ease, border-color .15s ease");
+}
+.award-tile:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, @xlrAccent, lighten(@xlrAccent, 15%));
+}
+.award-tile:hover {
+  transform: translateY(-3px);
+  border-color: fade(@xlrAccent, 45%);
+}
+.award-medal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 10px;
+  background: radial-gradient(circle, fade(@xlrAccent, 20%), transparent 70%);
+  border-radius: 50%;
+}
+.award-medal img {
+  width: 46px;
+  max-width: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+}
+.award-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: @textColor2;
+}
+.award-winner {
+  margin-top: 6px;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.award-value {
+  margin-top: 2px;
+  font-size: 12px;
+  color: @textColor2;
+}
+.award-empty .award-medal img {
+  opacity: .35;
+  filter: grayscale(1);
+}
+.award-empty .award-winner {
+  color: @textColor2;
+  font-weight: 600;
+}
+.award-shame:before {
+  background: linear-gradient(90deg, #e5534b, lighten(#e5534b, 12%));
+}
+
+// award tile laid out in a row (opponents tab)
+.award-tile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.award-tile-row .award-medal {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+}
+.award-tile-row .award-medal img {
+  width: 36px;
+}
+.award-tile-row .award-body {
+  min-width: 0;
+}
+.award-tile-row .award-winner {
+  margin-top: 2px;
+}
+
+// opponents tab: table + awards side by side
+.row:has(> .opp-awards) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-left: 0;
+}
+.row > .opp-main,
+.row > .opp-awards {
+  float: none;
+  margin-left: 0;
+}
+.row > .opp-main {
+  flex: 1 1 560px;
+  width: auto;
+  min-width: 0;
+}
+.row > .opp-awards {
+  flex: 0 0 240px;
+  width: 240px;
+}
+@media (max-width: 860px) {
+  .row > .opp-awards {
+    flex-basis: 100%;
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .row > .opp-awards .award-tile-row {
+    margin: 0;
+  }
+}
+
+// weapon / map detail page
+.detail-page {
+  padding: 6px 0 10px;
+}
+.detail-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 20px;
+  padding: 22px;
+  background: linear-gradient(135deg, fade(@xlrAccent, 12%), fade(@xlrAccent, 2%));
+  border: 1px solid fade(@xlrAccent, 28%);
+  border-radius: @cardRadius;
+}
+.detail-media img,
+.detail-image {
+  max-width: 260px;
+  max-height: 160px;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+}
+.detail-head {
+  flex: 1 1 280px;
+}
+.detail-kind {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: @xlrAccent;
+}
+.detail-title {
+  margin: 4px 0 14px;
+  font-family: @headingsFontFamily;
+  font-size: 34px;
+  line-height: 38px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.detail-stat {
+  min-width: 96px;
+  padding: 10px 14px;
+  background: @chipBg;
+  border-radius: 10px;
+}
+.detail-stat strong {
+  display: block;
+  font-size: 20px;
+  line-height: 24px;
+}
+.detail-stat small {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: @textColor2;
+}
+.detail-card {
+  overflow: hidden;
+  background: @leagueBackground;
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+}
+.detail-card-title {
+  position: relative;
+  padding: 14px 16px 12px;
+  font-family: @headingsFontFamily;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-top: 3px solid @xlrAccent;
+  border-bottom: 1px solid @defaultBorderColor;
+}
+.detail-card-title i {
+  margin-right: 6px;
+  color: @xlrAccent;
+}
+.detail-table {
+  margin: 0;
+}
+.detail-table .detail-pos {
+  width: 46px;
+  padding-left: 16px;
+}
+.detail-card .empty-state {
+  margin: 16px;
+}
+
+// player page: rank progress in the accent color, kill / death icons softer
+.player-short-stats .progress .bar,
+.rank-progress .bar {
+  background: linear-gradient(90deg, @xlrAccent, lighten(@xlrAccent, 15%));
+}
+.player-short-stats img[src*="playerstats-kills"],
+.player-short-stats img[src*="playerstats-deaths"] {
+  opacity: .85;
+  filter: grayscale(1) brightness(.85);
+}
+
+// messages inside the player tabs look like the empty state boxes
+.playerstats-tabs .tab-content .alert:not(.alert-error):not(.alert-success) {
+  padding: 22px 20px;
+  text-align: center;
+  color: @textColor2;
+  background: fade(@xlrAccent, 5%);
+  border: 1px dashed fade(@xlrAccent, 45%);
+  border-radius: @cardRadius;
+}

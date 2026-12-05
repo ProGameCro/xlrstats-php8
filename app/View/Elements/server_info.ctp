@@ -205,9 +205,9 @@ $playerNames = $this->requestAction('server_players');
 			<div class="server-info-value"><?php
 				if ($serverInfo['OnlinePlayers'] > 0 ) {
 					if ($serverInfo['OnlinePlayers'] >= $serverInfo['sv_maxclients']) {
-						$badge = '<span class="badge badge-important">';
+						$badge = '<span class="live-count live-full"><b class="live-dot"></b>';
 					} else {
-						$badge = '<span class="badge badge-success">';
+						$badge = '<span class="live-count live-on"><b class="live-dot"></b>';
 					}
 					echo $this->Html->link($badge . h($serverInfo['OnlinePlayers']) . '</span>', array(
 						'plugin' => null,
@@ -224,7 +224,7 @@ $playerNames = $this->requestAction('server_players');
 						'escape' => false
 					));
 				} else {
-					echo '<span class="badge">' . h($serverInfo['OnlinePlayers']) . '</span>';
+					echo '<span class="live-count"><b class="live-dot"></b>' . h($serverInfo['OnlinePlayers']) . '</span>';
 				}
 			?> / <?php echo h($serverInfo['sv_maxclients']) ?></div>
 			<i class="icon-2x icon-group"></i>

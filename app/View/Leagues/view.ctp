@@ -70,7 +70,7 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
         oTable = $('#leaguestats').dataTable( {
             "fnDrawCallback": function() {
                 $('[rel=tooltip]').tooltip();
-                $('.levelsparkline').sparkline('html', { type:'pie', chartRangeMax:100, offset:-90, disableTooltips:true, sliceColors:['#8da681', '#ddd']});
+                $('.levelsparkline').sparkline('html', { type:'pie', chartRangeMax:100, offset:-90, disableTooltips:true, sliceColors:['#f5a711', 'rgba(139,150,168,.3)']});
                 $('.ratiosparkline').sparkline('html', { type:'bullet', disableTooltips:true, width:'100px', performanceColor:'#ddd', targetColor:'#3d4053', rangeColors:[]});
             },
             "aoColumns": [

@@ -1,72 +1,71 @@
 <?php
 /**
- * XLRstats webfront version 3
- *   User: Mark Weirath
- *   Date: 18-8-12
- *   Time: 15:00
- * (Developed with JetBrains PhpStorm.)
+ * XLRstats : Real Time Player Stats (http://www.xlrstats.com)
+ * (CC) BY-NC-SA 2005-2013, Mark Weirath, Özgür Uysal
+ *
+ * Licensed under the Creative Commons BY-NC-SA 3.0 License
+ * Redistributions of files must retain the above copyright notice.
+ *
+ * @link          http://www.xlrstats.com
+ * @license       Creative Commons BY-NC-SA 3.0 License (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+ * @package       app.View.MapStats
+ * @since         XLRstats v3.0
  */
-
-//pr($mapData);
-//pr($playerData);
-
+$fmt = array('places' => 0, 'before' => null, 'thousands' => '.');
+$stat = $mapData['MapStat'];
+$name = $this->XlrFunctions->getMapName($stat['name']);
+$image = $this->XlrFunctions->getMapImage($stat['name'], array('class' => 'detail-image'));
+$link = $this->XlrFunctions->getMapLink($stat['name']);
+$this->set('title_for_layout', $name);
 ?>
-
-<div class="row-fluid">
-
-	<div class="span4">
-		<h3><?php echo h($this->XlrFunctions->getMapName($mapData['MapStat']['name'])); ?></h3>
-		<div>
-			<?php echo $this->XlrFunctions->getMapImage($mapData['MapStat']['name'], array(
-				'class' => 'img-polaroid'
-			)); ?>
+<div class="detail-page">
+	<div class="detail-hero">
+		<?php if ($image): ?><div class="detail-media"><?php echo $image; ?></div><?php endif; ?>
+		<div class="detail-head">
+			<span class="detail-kind"><i class="icon-map-marker"></i> <?php echo __('Map'); ?></span>
+			<h1 class="detail-title"><?php echo h($name); ?></h1>
+			<div class="detail-stats">
+				<div class="detail-stat"><strong><?php echo $this->Number->format($stat['kills'], $fmt); ?></strong><small><?php echo __('Kills'); ?></small></div>
+				<div class="detail-stat"><strong><?php echo $this->Number->format($stat['teamkills'], $fmt); ?></strong><small><?php echo __('Team kills'); ?></small></div>
+				<div class="detail-stat"><strong><?php echo $this->Number->format($stat['suicides'], $fmt); ?></strong><small><?php echo __('Suicides'); ?></small></div>
+			</div>
+			<?php if ($link != false): ?>
+				<?php echo $this->Html->link('<i class="icon-external-link"></i> ' . __('More information'), $link, array('class' => 'btn btn-small', 'target' => '_blank', 'rel' => 'noopener', 'escape' => false)); ?>
+			<?php endif; ?>
 		</div>
-		<br />
-		<div><?php echo __('Total kills: ') . $this->Number->format($mapData['MapStat']['kills'], array('places' => 0, 'before' => null, 'thousands' => '.')); ?></div>
-		<div><?php echo __('Total teamkills: ') . $this->Number->format($mapData['MapStat']['teamkills'], array('places' => 0, 'before' => null, 'thousands' => '.')); ?></div>
-		<div><?php echo __('Total suicides: ') . $this->Number->format($mapData['MapStat']['suicides'], array('places' => 0, 'before' => null, 'thousands' => '.')); ?></div>
-		<br />
-		<?php
-		// External map link (if available)
-		if ($this->XlrFunctions->getMapLink($mapData['MapStat']['name']) != false) {
-			echo $this->Html->link('<i class="icon-external-link"></i> more map information',
-				$this->XlrFunctions->getMapLink($mapData['MapStat']['name']),
-				array(
-					'class' => 'btn btn-success',
-					'target' => '_blank',
-					'escape' => false,
-				)
-
-			);
-		}
-		?>
 	</div>
 
-	<div class="span8">
-		<h4><?php echo __('Top players for this map'); ?></h4>
-		<table class="table table-condensed table-bordered table-hover">
-			<?php
-			echo $this->Html->tableHeaders(array(
-				__('Name'),
-				__('Kills'),
-				__('Deaths'),
-			));
-
-			foreach ($playerData as $k => $v) {
-				echo $this->Html->tableCells(array(
-					$this->Html->link($v['PlayerStat']['Player']['name'], array(
+	<div class="detail-card">
+		<div class="detail-card-title"><i class="icon-trophy"></i> <?php echo __('Top players on this map'); ?></div>
+		<?php if (empty($playerData)): ?>
+			<div class="empty-state"><i class="icon-user"></i><strong><?php echo __('No players yet'); ?></strong></div>
+		<?php else: ?>
+		<table class="table table-hover detail-table">
+			<thead>
+				<tr>
+					<th class="detail-pos">#</th>
+					<th><?php echo __('Player'); ?></th>
+					<th class="hz-num"><?php echo __('Kills'); ?></th>
+					<th class="hz-num"><?php echo __('Deaths'); ?></th>
+				</tr>
+			</thead>
+			<tbody>
+			<?php $n = 1; foreach ($playerData as $v): ?>
+				<tr>
+					<td class="detail-pos"><span class="pos-chip<?php echo $n > 3 ? ' pos-chip-muted' : ''; ?>"><?php echo $n++; ?></span></td>
+					<td><?php echo $this->Html->link($this->XlrFunctions->stripColors($v['PlayerStat']['Player']['name']), array(
 						'plugin' => null,
 						'controller' => 'player_stats',
 						'action' => 'view',
 						'server' => Configure::read('server_id'),
 						$v['PlayerStat']['id']
-					)),
-					$this->Number->format($v['PlayerMap']['kills'], array('places' => 0, 'before' => null, 'thousands' => '.')),
-					$this->Number->format($v['PlayerMap']['deaths'], array('places' => 0, 'before' => null, 'thousands' => '.')),
-				));
-			}
-			?>
+					)); ?></td>
+					<td class="hz-num"><strong><?php echo $this->Number->format($v['PlayerMap']['kills'], $fmt); ?></strong></td>
+					<td class="hz-num"><?php echo $this->Number->format($v['PlayerMap']['deaths'], $fmt); ?></td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
 		</table>
+		<?php endif; ?>
 	</div>
-
 </div>

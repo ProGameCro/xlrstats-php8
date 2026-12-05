@@ -668,11 +668,11 @@ $myPage = false;
 		pointer: {
 			length: 0.78, // The radius of the inner circle
 			strokeWidth: 0.03, // The rotation offset
-			color: '#444444' // Fill color
+			color: (window.getComputedStyle(document.querySelector('.player-short-stats') || document.body).color.match(/\d+/g) || [68]).slice(0, 3).reduce(function (a, b) { return a + (+b); }, 0) > 400 ? '#e8edf3' : '#444444' // Fill color
 		},
-		colorStart: '#8FC0DA',
-		colorStop: '#8FC0DA',
-		strokeColor: '#ddd',
+		colorStart: '#f5a711',
+		colorStop: '#ffc94d',
+		strokeColor: (window.getComputedStyle(document.querySelector('.player-short-stats') || document.body).backgroundColor.match(/\d+/g) || [255]).slice(0, 3).reduce(function (a, b) { return a + (+b); }, 0) < 300 ? '#2e3542' : '#e3e6ea',
 		generateGradient: true });
 
 	gaugeOne.maxValue = <?php echo $gaugeMax; ?>;
