@@ -32,40 +32,12 @@ foreach ($lastSeen as $k => $v) {
 
 	$timeSeen = $this->Time->format('F jS Y, H:i', $v['Player']['time_edit']);
 	$timeAgo = $this->Time->format('H:i:s', (date('U') - $v['Player']['time_edit']));
-	$trunkedName = $this->Text->truncate($v['Player']['name'],
-		$nameTruncation,
-		array(
-			'ending'	=> '...',
-			'exact'		=> true,
-		));
-
-	if ($trunkedName == $v['Player']['name']) {
-		$namelink = $this->Html->link($trunkedName,
-			array(
-				'controller' => 'player_stats',
-				'action' => 'view',
-				'server' => Configure::read('server_id'),
-				$v['League']['id']
-			),
-			array(
-				'rel' => 'tooltip',
-				'data-original-title' => $timeSeen
-			)
-		);
-	} else {
-		$namelink = $this->Html->link($trunkedName,
-			array(
-				'controller' => 'player_stats',
-				'action' => 'view',
-				'server' => Configure::read('server_id'),
-				$v['League']['id']
-			),
-			array(
-				'rel' => 'tooltip',
-				'data-original-title' => $v['Player']['name'] . ', ' . $timeSeen,
-			)
-		);
-	}
+	$namelink = $this->XlrFunctions->playerLink($v['Player']['name'], array(
+		'controller' => 'player_stats',
+		'action' => 'view',
+		'server' => Configure::read('server_id'),
+		$v['League']['id']
+	), $nameTruncation, array('tooltip' => $timeSeen));
 
 	//$_text = '<small>' . $namelink . ' (' . $timeAgo . ' ago)</small>';
 	echo $this->Html->tableCells(array(array($namelink)));

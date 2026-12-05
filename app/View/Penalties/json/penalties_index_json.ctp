@@ -82,6 +82,10 @@ for ($i = 0; $i < $count; $i++) {
 				$v = '<small>' . $this->Time->format('M jS, Y h:i A', $v, null) . '</small>';
 			}
 		}
+		// Player name (already escaped above) with the profile picture
+		if ($k == 2) {
+			$v = '<span class="player-link">' . $this->XlrFunctions->playerAvatarByClient($penalties['aaData'][$i][10]) . '<span class="player-name">' . $v . '</span></span>';
+		}
 		// Reason
 		if ($k == 5) {
 			$v = $this->XlrFunctions->stripColors($v);

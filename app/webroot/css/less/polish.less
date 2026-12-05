@@ -629,7 +629,9 @@
   color: @textColor2;
 }
 .search-card-name {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding-right: 40px;
   font-family: @headingsFontFamily;
   font-size: 20px;
@@ -639,6 +641,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.search-card-name > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-card-name .player-ava {
+  width: 34px;
+  height: 34px;
 }
 .search-card:hover .search-card-name {
   color: @xlrAccent;

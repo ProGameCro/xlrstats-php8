@@ -214,7 +214,7 @@
 			<div class="award-medal"><?php echo $this->Html->image('medals/silhouettes/' . $v[5], array('alt' => '')); ?></div>
 			<div class="award-body">
 				<div class="award-title"><?php echo h(__($v[3])); ?></div>
-				<div class="award-winner"><?php echo $this->Html->link($this->XlrFunctions->stripColors($v[0]), array(
+				<div class="award-winner"><?php echo $this->XlrFunctions->playerLink($this->XlrFunctions->stripColors($v[0]), array(
 					'controller' => 'player_stats',
 					'action' => 'view',
 					'server' => Configure::read('server_id'),

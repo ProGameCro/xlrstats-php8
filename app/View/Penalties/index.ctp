@@ -62,7 +62,7 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 					"mData": null,
 					"sClass": "control center",
 					"bSortable": false,
-					"sDefaultContent": '<img src="'+sImageUrl+'details_open.png'+'" style="cursor:pointer;">'
+					"sDefaultContent": '<button type="button" class="row-toggle" aria-label="<?php echo h(__('Show details')); ?>"><i class="icon-chevron-down"></i></button>'
 				},
 				/* # */ 		{ "sWidth" : "20px", "bSortable" : false, "mData" : 0 },
 				/* Type */ 		{ "bSortable" : true, "mData" : 1, "iDataSort": 0 },
@@ -88,13 +88,14 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 		function fnFormatDetails ( oTable, nTr )
 		{
 			var oData = oTable.fnGetData( nTr );
-			var sOut = '<div class="inner-details">';
-			sOut += '<div class="detail-first pull-left" style="width: 300px"><h5>Reason</h5><span class="score">'+oData[5]+'</span></div>';
-			sOut += '<div class="detail pull-left" style="width: 80px"><h5>Duration</h5><span class="score">'+oData[6]+'</span></div>';
-			sOut += '<div class="detail pull-left" style="width: 100px"><h5>Keyword</h5><span class="score">'+oData[7]+'</span></div>';
-			sOut += '<div class="detail pull-left" style="width: 100px"><h5>Admin</h5><span class="score">'+oData[8]+'</span></div>';
-			sOut += '<div class="detail-last pull-left" style="width: 255px"><h5>Data</h5><span class="score">'+oData[9]+'</span></div>';
-
+			// values are escaped on the server (penalties_index_json.ctp)
+			var labels = <?php echo json_encode(array(__('Reason'), __('Duration'), __('Keyword'), __('Admin'), __('Data'))); ?>;
+			var cols = [5, 6, 7, 8, 9];
+			var sOut = '<div class="inner-details"><div class="detail-grid">';
+			for (var k = 0; k < cols.length; k++) {
+				sOut += '<div class="detail-tile' + (cols[k] === 5 || cols[k] === 9 ? ' detail-tile-wide' : '') + '"><span class="detail-label">' + $('<i>').text(labels[k]).html() + '</span><span class="detail-value detail-value-text">' + (oData[cols[k]] === null || oData[cols[k]] === '' ? '&ndash;' : oData[cols[k]]) + '</span></div>';
+			}
+			sOut += '</div>';
 			sOut += '</div>';
 
 			return sOut;
@@ -106,13 +107,13 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 			var i = $.inArray( nTr, anOpen );
 
 			if ( i === -1 ) {
-				$('img', this).attr( 'src', sImageUrl+"details_close.png" );
+				$('.row-toggle', this).addClass('open');
 				var nDetailsRow = oTable.fnOpen( nTr, fnFormatDetails(oTable, nTr), 'details' );
 				$('div.inner-details', nDetailsRow).slideDown();
 				anOpen.push( nTr );
 			}
 			else {
-				$('img', this).attr( 'src', sImageUrl+"details_open.png" );
+				$('.row-toggle', this).removeClass('open');
 				$('div.inner-details', $(nTr).next()[0]).slideUp( function () {
 					oTable.fnClose( nTr );
 					anOpen.splice( i, 1 );

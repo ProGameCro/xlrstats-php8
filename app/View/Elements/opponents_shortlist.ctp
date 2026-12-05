@@ -26,38 +26,13 @@ echo '<div class="detail-card-title"><i class="icon-bar-chart"></i>' . __('Also 
 echo '<table class="table table-hover detail-table">';
 foreach ($opponents as $k => $v) {
 
-	$trunkedName = $this->Text->truncate($v['Target']['Player']['name'],
-		$nameTruncation,
-		array(
-			'ending'	=> '...',
-			'exact'		=> true,
-		));
-
-	if ($trunkedName == $v['Target']['Player']['name']) {
-		$namelink = $this->Html->link($trunkedName,
-			array(
-				'controller' => 'opponents',
-				'action' => 'compare',
-				'server' => Configure::read('server_id'),
-				$v['Killer']['id'],
-				$v['Target']['id']
-			)
-		);
-	} else {
-		$namelink = $this->Html->link($trunkedName,
-			array(
-				'controller' => 'opponents',
-				'action' => 'compare',
-				'server' => Configure::read('server_id'),
-				$v['Killer']['id'],
-				$v['Target']['id']),
-			array(
-				'rel' => 'tooltip',
-				'data-original-title' => $v['Target']['Player']['name'],
-				'style' => 'cursor:pointer',
-			)
-		);
-	}
+	$namelink = $this->XlrFunctions->playerLink($v['Target']['Player']['name'], array(
+		'controller' => 'opponents',
+		'action' => 'compare',
+		'server' => Configure::read('server_id'),
+		$v['Killer']['id'],
+		$v['Target']['id']
+	), $nameTruncation);
 
 	echo $this->Html->tableCells(array(array($namelink)));
 }

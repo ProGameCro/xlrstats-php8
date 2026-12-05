@@ -79,21 +79,31 @@ class XlrfunctionsHelper extends Helper {
  * @param string $name full name
  * @param array|string|null $url null: no link
  * @param int $truncate 0: no truncation
+ * @param array $options 'tooltip': extra tooltip text, 'client': b3 client id for the picture
+ *   (when the url does not end with the player id)
  * @return string
  */
-	public function playerLink($name, $url, $truncate = 0) {
+	public function playerLink($name, $url, $truncate = 0, $options = array()) {
+		$options += array('tooltip' => null, 'client' => null);
 		$name = (string)$name;
 		$short = $truncate > 0 && (function_exists('mb_strlen') ? mb_strlen($name) : strlen($name)) > $truncate
 			? (function_exists('mb_substr') ? mb_substr($name, 0, $truncate) : substr($name, 0, $truncate)) . '...'
 			: $name;
 		$attributes = array('class' => 'player-link', 'escape' => false);
-		if ($short !== $name) {
-			$attributes += array('rel' => 'tooltip', 'data-original-title' => $name);
+		$title = $short !== $name ? $name : '';
+		if ($options['tooltip'] !== null && $options['tooltip'] !== '') {
+			$title = ($title !== '' ? $title . ', ' : '') . $options['tooltip'];
 		}
-		$html = $this->playerAvatar(is_array($url) ? $this->_playerIdFromUrl($url) : null) . '<span class="player-name">' . h($short) . '</span>';
+		if ($title !== '') {
+			$attributes += array('rel' => 'tooltip', 'data-original-title' => $title);
+		}
+		$avatar = $options['client'] !== null
+			? $this->playerAvatarByClient($options['client'])
+			: $this->playerAvatar(is_array($url) ? $this->_playerIdFromUrl($url) : null);
+		$html = $avatar . '<span class="player-name">' . h($short) . '</span>';
 		if ($url === null) {
 			// no stats page (not registered yet)
-			return '<span class="player-link player-link-none"' . ($short !== $name ? ' rel="tooltip" data-original-title="' . h($name) . '"' : '') . '>' . $html . '</span>';
+			return '<span class="player-link player-link-none"' . ($title !== '' ? ' rel="tooltip" data-original-title="' . h($title) . '"' : '') . '>' . $html . '</span>';
 		}
 		return $this->Html->link($html, $url, $attributes);
 	}
@@ -117,25 +127,39 @@ class XlrfunctionsHelper extends Helper {
  * @param mixed $playerstatsId
  * @return string
  */
-	public function playerAvatar($playerstatsId) {
+	public function playerAvatar($playerstatsId, $class = '') {
 		$map = $this->_soldierUsers();
 		$playerstatsId = (string)$playerstatsId;
-		if ($playerstatsId === '' || !isset($map[$playerstatsId])) {
-			return '<span class="player-ava player-ava-none"><i class="icon-user"></i></span>';
+		$class = $class !== '' ? ' ' . $class : '';
+		if ($playerstatsId === '' || !isset($map['stats'][$playerstatsId])) {
+			return '<span class="player-ava player-ava-none' . $class . '"><i class="icon-user"></i></span>';
 		}
 		App::uses('Avatar', 'Lib');
-		list($userId, $email) = $map[$playerstatsId];
+		list($userId, $email) = $map['stats'][$playerstatsId];
 		$path = Avatar::path($userId);
 		$src = $path
 			? $this->Html->assetUrl($path, array('pathPrefix' => IMAGES_URL))
 			: 'https://www.gravatar.com/avatar/' . md5(strtolower(trim((string)$email))) . '?s=64&r=g&d=mm';
 		// the silhouette stays underneath when the picture cannot be loaded
-		return '<span class="player-ava player-ava-none"><i class="icon-user"></i><img src="' . h($src) . '" alt="" loading="lazy" width="28" height="28" onerror="this.parentNode.removeChild(this)"></span>';
+		return '<span class="player-ava player-ava-none' . $class . '"><i class="icon-user"></i><img src="' . h($src) . '" alt="" loading="lazy" onerror="this.parentNode.removeChild(this)"></span>';
 	}
 
 /**
- * playerstats id => array(user id, email) of the players linked to a user on this server
- * (one query per request).
+ * Same as playerAvatar(), for a b3 client id (penalties, wall of shame)
+ *
+ * @param mixed $clientId
+ * @param string $class
+ * @return string
+ */
+	public function playerAvatarByClient($clientId, $class = '') {
+		$map = $this->_soldierUsers();
+		$clientId = (string)$clientId;
+		return $this->playerAvatar(isset($map['clients'][$clientId]) ? $map['clients'][$clientId] : null, $class);
+	}
+
+/**
+ * Players linked to a user on this server: 'stats' => playerstats id => array(user id, email),
+ * 'clients' => b3 client id => playerstats id (two queries per request).
  *
  * @return array
  */
@@ -145,7 +169,7 @@ class XlrfunctionsHelper extends Helper {
 		if (isset($cache[$serverId])) {
 			return $cache[$serverId];
 		}
-		$map = array();
+		$map = array('stats' => array(), 'clients' => array());
 		try {
 			$model = ClassRegistry::init('UserSoldier');
 			$model->unbindModel(array('belongsTo' => array('Server', 'PlayerStat')));
@@ -156,11 +180,21 @@ class XlrfunctionsHelper extends Helper {
 			));
 			foreach ($rows as $row) {
 				if (!empty($row['AppUser']['id'])) {
-					$map[(string)$row['UserSoldier']['playerstats_id']] = array($row['AppUser']['id'], $row['AppUser']['email']);
+					$map['stats'][(string)$row['UserSoldier']['playerstats_id']] = array($row['AppUser']['id'], $row['AppUser']['email']);
+				}
+			}
+			if ($map['stats']) {
+				$clients = ClassRegistry::init('PlayerStat')->find('list', array(
+					'fields' => array('PlayerStat.id', 'PlayerStat.client_id'),
+					'conditions' => array('PlayerStat.id' => array_keys($map['stats'])),
+					'recursive' => -1,
+				));
+				foreach ($clients as $statsId => $clientId) {
+					$map['clients'][(string)$clientId] = (string)$statsId;
 				}
 			}
 		} catch (Exception $e) {
-			$map = array();
+			$map = array('stats' => array(), 'clients' => array());
 		}
 		return $cache[$serverId] = $map;
 	}

@@ -57,7 +57,7 @@ $count = count($result);
 				?>
 				<a class="search-card" href="<?php echo $this->Html->url($url); ?>">
 					<span class="search-card-rank">#<?php echo $i + 1; ?></span>
-					<span class="search-card-name"><?php echo h($this->XlrFunctions->stripColors($row['Player']['name'])); ?></span>
+					<span class="search-card-name"><?php echo $this->XlrFunctions->playerAvatar($stat['id']); ?><span><?php echo h($this->XlrFunctions->stripColors($row['Player']['name'])); ?></span></span>
 					<?php if ($lastSeen !== ''): ?>
 						<span class="search-card-seen"><i class="icon-time"></i> <?php echo h($lastSeen); ?></span>
 					<?php endif; ?>

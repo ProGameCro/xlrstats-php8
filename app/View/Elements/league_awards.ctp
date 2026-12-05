@@ -74,7 +74,7 @@ if (!$awards[0][0]) {
 		<div class="award-tile">
 			<div class="award-medal"><?php echo $this->Html->image('medals/silhouettes/xlr_pro_default.png', array('alt' => '')); ?></div>
 			<div class="award-title"><?php echo h(__('%s Award', ucwords($k))); ?></div>
-			<div class="award-winner"><?php echo $this->Html->link($this->XlrFunctions->stripColors($v[0]), array(
+			<div class="award-winner"><?php echo $this->XlrFunctions->playerLink($this->XlrFunctions->stripColors($v[0]), array(
 				'controller' => 'player_stats',
 				'action' => 'view',
 				'server' => Configure::read('server_id'),

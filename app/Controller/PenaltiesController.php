@@ -317,6 +317,7 @@ class PenaltiesController extends AppController {
 				'fields' => array (
 					'COUNT(Player.name) AS penalties',
 					'Player.name',
+					'MIN(Player.id) AS client_id',
 				),
 				'group' => 'Player.name',
 				'order' => 'penalties desc',
@@ -332,6 +333,7 @@ class PenaltiesController extends AppController {
 				'fields' => array (
 					'COUNT(Player.name) AS penalties',
 					'Player.name',
+					'MIN(Player.id) AS client_id',
 				),
 				'conditions' => $conditions,
 				'group' => 'Player.name',
@@ -348,6 +350,7 @@ class PenaltiesController extends AppController {
 				'fields' => array (
 					'COUNT(Player.name) AS penalties',
 					'Player.name',
+					'MIN(Player.id) AS client_id',
 				),
 				'conditions' => $conditions,
 				'group' => 'Player.name',
@@ -364,6 +367,7 @@ class PenaltiesController extends AppController {
 				'fields' => array (
 					'COUNT(Player.name) AS penalties',
 					'Player.name',
+					'MIN(Player.id) AS client_id',
 				),
 				'conditions' => $conditions,
 				'group' => 'Player.name',
@@ -380,6 +384,7 @@ class PenaltiesController extends AppController {
 				'fields' => array (
 					'COUNT(Player.name) AS penalties',
 					'Player.name',
+					'MIN(Player.id) AS client_id',
 				),
 				'conditions' => $conditions,
 				'group' => 'Player.name',
@@ -396,6 +401,7 @@ class PenaltiesController extends AppController {
 				'fields' => array (
 					'COUNT(Player.name) AS penalties',
 					'Player.name',
+					'MIN(Player.id) AS client_id',
 				),
 				'conditions' => $conditions,
 				'group' => 'Player.name',

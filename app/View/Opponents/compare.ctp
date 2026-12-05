@@ -40,6 +40,7 @@ $card = function ($p, $side) use ($serverId) {
 	}
 	return '<div class="vs-player vs-' . $side . '">'
 		. '<div class="vs-chips">' . $this->XlrFunctions->rankChip($p['rank']) . $this->XlrFunctions->flagChip($p['flag']) . '</div>'
+		. '<div class="vs-ava">' . $this->XlrFunctions->playerAvatar($p['id'], 'player-ava-xl') . '</div>'
 		. '<div class="vs-name">' . $this->Html->link($p['Player']['name'], array('controller' => 'player_stats', 'action' => 'view', 'server' => $serverId, $p['id'])) . '</div>'
 		. '<div class="vs-league">' . $league . '</div>'
 		. '<div class="vs-skill"><strong>' . $this->Number->format($p['skill'], array('places' => 0, 'before' => null, 'thousands' => '.')) . '</strong> ' . __('skill') . '</div>'

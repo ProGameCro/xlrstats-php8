@@ -108,6 +108,26 @@ a.player-link:focus {
   line-height: 1;
   color: @textColor2;
 }
+.player-ava-xl {
+  width: 72px;
+  height: 72px;
+  box-shadow: inset 0 0 0 2px fade(@textColor2, 25%);
+}
+.player-ava-xl.player-ava-none i {
+  font-size: 34px;
+}
+.vs-ava {
+  margin-bottom: 10px;
+}
+.vs-a .player-ava-xl { box-shadow: 0 0 0 3px fade(@vsA, 55%); }
+.vs-b .player-ava-xl { box-shadow: 0 0 0 3px fade(@vsB, 55%); }
+.award-winner .player-link {
+  max-width: 100%;
+  font-weight: 700;
+}
+.award-winner .player-link-none {
+  color: @textColor;
+}
 a.player-link:hover .player-ava {
   box-shadow: 0 0 0 2px @xlrAccent;
 }

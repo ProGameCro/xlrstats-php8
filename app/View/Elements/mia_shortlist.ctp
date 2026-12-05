@@ -30,40 +30,12 @@ echo '<tbody>';
 foreach ($mia as $k => $v) {
 
 	$daysMissing = $this->Number->precision((gmdate('U') - $v['Player']['time_edit']) / 86400, 0);
-	$trunkedName = $this->Text->truncate($v['Player']['name'],
-		$nameTruncation,
-		array(
-			'ending'	=> '...',
-			'exact'		=> true,
-		));
-
-	if ($trunkedName == $v['Player']['name']) {
-		$namelink = $this->Html->link($trunkedName,
-			array(
-				'controller' => 'player_stats',
-				'action' => 'view',
-				'server' => Configure::read('server_id'),
-				$v['League']['id']
-			),
-			array(
-				'rel' => 'tooltip',
-				'data-original-title' => $daysMissing . ' ' . __('days')
-			)
-		);
-	} else {
-		$namelink = $this->Html->link($trunkedName,
-			array(
-				'controller' => 'player_stats',
-				'action' => 'view',
-				'server' => Configure::read('server_id'),
-				$v['League']['id']
-			),
-			array(
-				'rel' => 'tooltip',
-				'data-original-title' => $v['Player']['name'] . ', ' . $daysMissing . ' ' . __('days'),
-			)
-		);
-	}
+	$namelink = $this->XlrFunctions->playerLink($v['Player']['name'], array(
+		'controller' => 'player_stats',
+		'action' => 'view',
+		'server' => Configure::read('server_id'),
+		$v['League']['id']
+	), $nameTruncation, array('tooltip' => $daysMissing . ' ' . __('days')));
 
 	//$_text = '<small>' . $namelink . ' (' . $daysMissing . ' days)</small>';
 	echo $this->Html->tableCells(array(array($namelink)));
