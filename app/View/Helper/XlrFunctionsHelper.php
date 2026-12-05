@@ -99,6 +99,18 @@ class XlrfunctionsHelper extends Helper {
 	}
 
 /**
+ * Position number for leaderboards: gold, silver and bronze tint for the top 3
+ *
+ * @param int $position
+ * @return string
+ */
+	public function posChip($position) {
+		$position = (int)$position;
+		$class = $position >= 1 && $position <= 3 ? ' pos-' . $position : ' pos-chip-muted';
+		return '<span class="pos-chip' . $class . '">' . $position . '</span>';
+	}
+
+/**
  * Small round profile picture of a player: the picture the linked user uploaded, otherwise their
  * Gravatar; players without a user account get a neutral silhouette.
  *

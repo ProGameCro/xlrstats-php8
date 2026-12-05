@@ -52,7 +52,7 @@ $this->set('title_for_layout', $name);
 			<tbody>
 			<?php $n = 1; foreach ($playerData as $v): ?>
 				<tr>
-					<td class="detail-pos"><span class="pos-chip<?php echo $n > 3 ? ' pos-chip-muted' : ''; ?>"><?php echo $n++; ?></span></td>
+					<td class="detail-pos"><?php echo $this->XlrFunctions->posChip($n++); ?></td>
 					<td><?php echo $this->Html->link($this->XlrFunctions->stripColors($v['PlayerStat']['Player']['name']), array(
 						'plugin' => null,
 						'controller' => 'player_stats',

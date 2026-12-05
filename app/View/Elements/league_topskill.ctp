@@ -63,12 +63,7 @@ if ($playersArray[1] == 0) {
 	<tbody>
 		<?php foreach ($players as $player): ?>
 		<tr>
-			<td style="padding-left:15px;">
-				<?php
-				echo $n;
-				$n++;
-				?>
-			</td>
+			<td class="pos-cell"><?php echo $this->XlrFunctions->posChip($n++); ?></td>
 			<td>
 				<?php echo $this->XlrFunctions->flagChip($player['League']['flag']); ?>
 			</td>

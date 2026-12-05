@@ -138,20 +138,25 @@ a.player-link:hover .player-ava {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  height: 24px;
+  min-width: 26px;
+  height: 26px;
   padding: 0 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: #111;
-  background: @xlrAccent;
-  border-radius: 999px;
+  line-height: 1;
+  color: @textColor;
+  background: @chipBg;
+  border-radius: 8px;
   box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
 }
 .pos-chip-muted {
   color: @textColor2;
-  background: @chipBg;
+  background: transparent;
 }
+.pos-1 { @pc: #f0b429; color: @pc; background: fade(@pc, 16%); box-shadow: inset 0 0 0 1px fade(@pc, 45%); }
+.pos-2 { @pc: #a3adbb; color: @pc; background: fade(@pc, 16%); box-shadow: inset 0 0 0 1px fade(@pc, 45%); }
+.pos-3 { @pc: #d0874a; color: @pc; background: fade(@pc, 16%); box-shadow: inset 0 0 0 1px fade(@pc, 45%); }
 
 // ---- live player count (home) ------------------------------------------------------------------
 .live-count {

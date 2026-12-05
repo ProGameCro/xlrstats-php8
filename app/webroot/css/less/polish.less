@@ -113,18 +113,13 @@
   min-height: 120px;
 }
 
-// medals for the top 3 of the league tables (circle drawn as background of the cell)
-.leagues .league .table tbody tr td:first-child {
+// position column of the league tables (chip: see .pos-chip)
+.pos-cell {
   width: 34px;
-  text-align: center;
+  text-align: center !important;
+  padding-left: 12px !important;
+  padding-right: 4px !important;
 }
-.leagues .league .table tbody tr:nth-child(-n+3) td:first-child {
-  font-weight: 700;
-  color: #111;
-}
-.leagues .league .table tbody tr:nth-child(1) td:first-child { background-image: radial-gradient(circle at 50% 50%, #f5c242 11px, transparent 11.5px); }
-.leagues .league .table tbody tr:nth-child(2) td:first-child { background-image: radial-gradient(circle at 50% 50%, #c8ced6 11px, transparent 11.5px); }
-.leagues .league .table tbody tr:nth-child(3) td:first-child { background-image: radial-gradient(circle at 50% 50%, #d99a5c 11px, transparent 11.5px); }
 
 // ---- tables -------------------------------------------------------------
 .table th,

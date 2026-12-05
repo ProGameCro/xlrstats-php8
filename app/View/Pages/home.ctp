@@ -106,12 +106,7 @@ $this->set('title_for_layout', __('XLRstats • %s', $serverName));
 							<tbody>
 								<?php foreach ($players as $player): ?>
 							<tr>
-								<td style="padding-left:15px;">
-									<?php
-									echo $n;
-									$n++;
-									?>
-								</td>
+								<td class="pos-cell"><?php echo $this->XlrFunctions->posChip($n++); ?></td>
 								<td><?php
 									//Player Name
 									echo $this->XlrFunctions->playerLink($player[1], array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $player[15]), $nameTruncation);
