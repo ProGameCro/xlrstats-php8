@@ -88,8 +88,12 @@ $myPage = false;
 						echo $this->Form->end($options);
 					}
 				} else {
-					echo '<span class="ph-claim" rel="popover" data-trigger="hover" data-placement="left" data-original-title="' . __('Is this you?') . '"
-					data-content="' . __('Register and collect your \'Player Identification Token\' in your profile page.') . '"><i class="icon-question-sign"></i> ' . __('Is this you?') . '</span>';
+					// not the owner: link to register (guests) or to the profile with the identification token
+					$claimUrl = $this->request->base . (AuthComponent::user('id') ? '/users/edit' : '/register');
+					echo '<a class="ph-claim" href="' . h($claimUrl) . '"><i class="icon-question-sign"></i> ' . __('Is this you?') . '</a>'
+						. '<span class="ph-claim-hint">' . (AuthComponent::user('id')
+							? __('Get your Player Identification Token on your profile page.')
+							: __('Register to claim this player and add your picture.')) . '</span>';
 				}
 		?>
 	</div>

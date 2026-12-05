@@ -1044,11 +1044,24 @@ span.icon-stack .icon-user {
   color: @textColor2;
   border: 1px dashed @defaultBorderColor;
   border-radius: 999px;
-  cursor: help;
+  cursor: pointer;
 }
-.ph-claim:hover {
+.ph-claim:hover,
+.ph-claim:focus {
   color: @xlrAccent;
   border-color: @xlrAccent;
+  text-decoration: none;
+}
+.ph-actions {
+  max-width: 220px;
+  text-align: right;
+}
+.ph-claim-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 15px;
+  color: @textColor2;
 }
 @media (max-width: 767px) {
   .player-hero {
@@ -1069,6 +1082,8 @@ span.icon-stack .icon-user {
   }
   .ph-actions {
     align-self: center;
+    max-width: none;
+    text-align: center;
   }
 }
 
