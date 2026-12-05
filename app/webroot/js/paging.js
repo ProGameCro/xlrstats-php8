@@ -27,10 +27,10 @@ $.extend( $.fn.dataTableExt.oPagination, {
 
             $(nPaging).addClass('pagination').append(
                 '<ul>'+
-                    '<li class="first disabled"><a href="#">&larr; '+oLang.sFirst+'</a></li>'+
-                    '<li class="prev disabled"><a href="#">&larr; '+oLang.sPrevious+'</a></li>'+
-                    '<li class="next disabled"><a href="#">'+oLang.sNext+' &rarr; </a></li>'+
-                    '<li class="last disabled"><a href="#">'+oLang.sLast+' &rarr; </a></li>'+
+                    '<li class="first disabled"><a href="#" title="'+oLang.sFirst+'" aria-label="'+oLang.sFirst+'"><i class="icon-double-angle-left"></i></a></li>'+
+                    '<li class="prev disabled"><a href="#" title="'+oLang.sPrevious+'" aria-label="'+oLang.sPrevious+'"><i class="icon-angle-left"></i></a></li>'+
+                    '<li class="next disabled"><a href="#" title="'+oLang.sNext+'" aria-label="'+oLang.sNext+'"><i class="icon-angle-right"></i></a></li>'+
+                    '<li class="last disabled"><a href="#" title="'+oLang.sLast+'" aria-label="'+oLang.sLast+'"><i class="icon-double-angle-right"></i></a></li>'+
                     '</ul>'
             );
             var els = $('a', nPaging);

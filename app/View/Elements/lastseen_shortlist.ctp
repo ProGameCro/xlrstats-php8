@@ -25,7 +25,7 @@ if (empty($lastSeen)) {
 
 echo '<table class="table table-bordered-v2 table-hover">';
 echo '<thead>';
-echo $this->Html->tableHeaders(array( '<h4>' . __('Last Seen') . '</h4>'));
+echo $this->Html->tableHeaders(array( '<h4><i class="icon-time"></i>' . __('Last Seen') . '</h4>'));
 echo '</thead>';
 echo '<tbody>';
 foreach ($lastSeen as $k => $v) {

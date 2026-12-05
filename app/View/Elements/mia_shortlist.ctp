@@ -24,7 +24,7 @@ if (empty($mia)) {
 
 echo '<table class="table table-bordered-v2 table-hover">';
 echo '<thead>';
-echo $this->Html->tableHeaders(array( '<h4>' . __('M.I.A.') . '</h4>'));
+echo $this->Html->tableHeaders(array( '<h4><i class="icon-eye-close"></i>' . __('M.I.A.') . '</h4>'));
 echo '</thead>';
 echo '<tbody>';
 foreach ($mia as $k => $v) {

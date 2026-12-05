@@ -693,29 +693,6 @@
 }
 
 // ---- league page -----------------------------------------------------------------------------------
-.league-intro {
-  position: relative;
-  margin: 4px 0 18px;
-  padding: 0 50px;
-  text-align: center;
-}
-.league-intro-text {
-  margin: 0;
-  font-size: 15px;
-  line-height: 22px;
-  color: @textColor2;
-}
-.league-options-btn {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  margin-top: -15px;
-}
-.league-options-btn.active {
-  color: #111;
-  background: @xlrAccent;
-  border-color: @xlrAccent;
-}
 .table-controls-top,
 .table-controls-bottom {
   display: flex;
@@ -798,10 +775,6 @@ table.table tbody td.sorting_1 {
   font-size: 13px;
 }
 @media (max-width: 767px) {
-  .league-intro {
-    padding: 0 44px 0 0;
-    text-align: left;
-  }
   .dataTables_info {
     white-space: normal;
   }
@@ -1097,4 +1070,246 @@ span.icon-stack .icon-user {
   .ph-actions {
     align-self: center;
   }
+}
+
+// ---- league page (modern) ----------------------------------------------------------------------
+.league-hero {
+  --lg: @xlrAccent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 6px 0 20px;
+  padding: 20px 64px 20px 22px;
+  overflow: hidden;
+  border: 1px solid @defaultBorderColor;
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+  background: @leagueBackground;
+}
+.league-hero:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: ~"radial-gradient(600px 160px at 0% 0%, color-mix(in srgb, var(--lg) 18%, transparent), transparent 70%)";
+  pointer-events: none;
+}
+.league-hero > * {
+  position: relative;
+}
+.lh-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+  color: var(--lg);
+  background: ~"color-mix(in srgb, var(--lg) 15%, transparent)";
+  border-radius: 16px;
+  box-shadow: ~"inset 0 0 0 1px color-mix(in srgb, var(--lg) 40%, transparent)";
+}
+.lh-icon i {
+  margin: 0;
+}
+.lh-main {
+  min-width: 0;
+}
+.lh-title {
+  margin: 0;
+  font-family: @headingsFontFamily;
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 700;
+}
+.lh-text {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: @textColor2;
+}
+.lh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: @textColor2;
+  background: @chipBg;
+  border-radius: 999px;
+}
+.lh-chip strong {
+  color: @textColor;
+}
+.league-hero .league-options-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+}
+.league-options-btn.active {
+  color: #111;
+  background: @xlrAccent;
+  border-color: @xlrAccent;
+}
+
+// ratio: number + small bar (green from 1.00)
+.ratio-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 120px;
+}
+.ratio-cell b {
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+}
+.ratio-bar {
+  position: relative;
+  flex: 1 1 auto;
+  height: 6px;
+  overflow: hidden;
+  background: @chipBg;
+  border-radius: 999px;
+}
+.ratio-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+}
+.ratio-good .ratio-bar i { background: linear-gradient(90deg, #2ea85a, #3ecf6e); }
+.ratio-bad .ratio-bar i { background: linear-gradient(90deg, #c0443d, #e5534b); }
+
+// table footer notes
+.league-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: @textColor2;
+}
+.league-foot i {
+  margin-right: 4px;
+  opacity: .8;
+}
+#leaguestats tfoot th {
+  padding: 12px 14px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+// pagination: icon buttons
+.pagination ul {
+  display: inline-flex;
+  gap: 4px;
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+}
+.pagination ul > li > a,
+.pagination ul > li > span,
+.pagination ul > li:first-child > a,
+.pagination ul > li:last-child > a,
+.pagination ul > li:first-child > span,
+.pagination ul > li:last-child > span {
+  float: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  color: @textColor;
+  background: @chipBg;
+  border: 0;
+  border-radius: 10px;
+}
+.pagination ul > li > a i {
+  margin: 0;
+  font-size: 14px;
+}
+.pagination ul > li > a:hover {
+  color: @xlrAccent;
+  background: fade(@xlrAccent, 12%);
+}
+.pagination ul > .active > a,
+.pagination ul > .active > span,
+.pagination ul > .active > a:hover {
+  color: #111;
+  background: @xlrAccent;
+}
+.pagination ul > .disabled > a,
+.pagination ul > .disabled > a:hover,
+.pagination ul > .disabled > span {
+  color: @textColor2;
+  background: @chipBg;
+  opacity: .4;
+}
+
+// side lists: compact header with icon
+.league-side .table thead th {
+  padding: 12px 14px;
+}
+.league-side .table thead th h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: .08em;
+}
+.league-side .table thead th h4 i {
+  color: @xlrAccent;
+}
+
+@media (max-width: 767px) {
+  .league-hero {
+    align-items: flex-start;
+    padding: 16px 56px 16px 16px;
+    gap: 14px;
+  }
+  .lh-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+    border-radius: 12px;
+  }
+  .lh-title {
+    font-size: 21px;
+    line-height: 25px;
+  }
+  .league-hero .league-options-btn {
+    top: 12px;
+    right: 12px;
+  }
+  .ratio-cell {
+    min-width: 90px;
+  }
+}
+.dataTables_wrapper .table.dataTable,
+.dataTables_wrapper > .table {
+  margin-bottom: 0 !important;
 }

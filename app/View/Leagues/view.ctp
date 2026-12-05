@@ -39,7 +39,10 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
         "oLanguage": {
             "sLengthMenu": "_MENU_ records per page",
             "oPaginate": {
-                "sPrevious": "Prev"
+                "sFirst": "<?php echo h(__('First')); ?>",
+                "sPrevious": "<?php echo h(__('Previous')); ?>",
+                "sNext": "<?php echo h(__('Next')); ?>",
+                "sLast": "<?php echo h(__('Last')); ?>"
             }
         }
     } );
@@ -161,8 +164,26 @@ if ($showMIA) {
 }
 $hasSide = trim(strip_tags($sideHtml, '<img>')) !== '';
 ?>
-<div class="league-intro">
-	<p class="league-intro-text"><?php echo $leagueValue[4]; ?></p>
+<?php
+$leagueColor = isset($leagueValue[5]) && preg_match('/^#[0-9a-f]{3,8}$/i', (string)$leagueValue[5]) ? $leagueValue[5] : '';
+$fieldName = explode('.', $leagueValue[0], 2);
+$fieldName = ucwords(str_replace('_', ' ', isset($fieldName[1]) ? $fieldName[1] : $fieldName[0]));
+$rangeMax = $leagueValue[2] > 99999 ? '&infin;' : $this->Number->format($leagueValue[2], array('places' => 0, 'before' => null, 'thousands' => '.'));
+$rangeMin = $this->Number->format($leagueValue[1], array('places' => 0, 'before' => null, 'thousands' => '.'));
+?>
+<div class="league-hero"<?php echo $leagueColor !== '' ? ' style="--lg:' . h($leagueColor) . '"' : ''; ?>>
+	<div class="lh-icon"><i class="icon-trophy"></i></div>
+	<div class="lh-main">
+		<h2 class="lh-title"><?php echo h($leagueValue[3]); ?></h2>
+		<p class="lh-text"><?php echo $leagueValue[4]; ?></p>
+		<div class="lh-chips">
+			<span class="lh-chip"><i class="icon-signal"></i> <?php echo h(__($fieldName)); ?> <strong><?php echo $rangeMin; ?> &ndash; <?php echo $rangeMax; ?></strong></span>
+			<?php if ($leagueValue[0] == 'League.skill'): ?>
+				<span class="lh-chip"><i class="icon-signin"></i> <?php echo __('min.'); ?> <strong><?php echo (int)$minimumConnections; ?></strong> <?php echo __('connections'); ?></span>
+				<span class="lh-chip"><i class="icon-screenshot"></i> <?php echo __('min.'); ?> <strong><?php echo (int)$minimumKills; ?></strong> <?php echo __('kills'); ?></span>
+			<?php endif; ?>
+		</div>
+	</div>
 	<button data-toggle="button" rel="tooltip" data-original-title="<?php echo __('Click to toggle options'); ?>" class="btn btn-small league-options-btn" id="search-button">
 		<i class="icon-cog"></i>
 	</button>
@@ -193,19 +214,17 @@ $hasSide = trim(strip_tags($sideHtml, '<img>')) !== '';
             <tfoot>
             <tr>
                 <th colspan="7">
-                    <div class="pull-left">Click client name to see details.</div>
-                    <div class="pull-right">
+                    <div class="league-foot">
+                        <span><i class="icon-chevron-down"></i> <?php echo __('Arrow: more stats, name: player page'); ?></span>
+                        <span><i class="icon-info-sign"></i>
 						<?php
 						if ($leagueValue[0] == 'League.skill') {
 							echo __('For this League you need at least %s connections and %s kills to appear in this list', $minimumConnections, $minimumKills);
 						} else {
-							$leageValReadable = explode('.', $leagueValue[0], 2);
-							if ($leagueValue[2] > 99999) {
-								$leagueValue[2] = '&infin;';
-							}
-							echo __('Showing players with ') . $leagueValue[1] . __(' to ') . $leagueValue[2] . ' ' . $leageValReadable[1];
+							echo __('Showing players with ') . $rangeMin . __(' to ') . $rangeMax . ' ' . h($fieldName);
 						}
 						?>
+                        </span>
                     </div>
                 </th>
             </tr>

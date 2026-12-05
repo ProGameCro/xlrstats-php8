@@ -35,17 +35,6 @@ for ($i = 0; $i < $count; $i++) {
 
 			$rank = $this->XlrFunctions->rankChip($xlrLeague['aaData'][$i][16]);
 
-			$level = $this->Html->tag('span', $this->XlrFunctions->levelSparklinePieChart($xlrLeague['aaData'][$i][19]['level'],
-					array(
-						'scripts' => false
-					)),
-				array(
-					'rel' => 'tooltip',
-					'data-original-title' => __($xlrLeague['aaData'][$i][19]['name']),
-					'style' => 'cursor:pointer; position:relative; top:3px; left:5px;',
-				)
-			);
-
 			if ($xlrLeague['aaData'][$i][12] < Configure::read('options.min_connections') || $xlrLeague['aaData'][$i][4] < Configure::read('options.min_kills')) {
 				$leagueName = __('Not Qualified');
 				//TODO: Need to css this leagueColor
@@ -73,7 +62,8 @@ for ($i = 0; $i < $count; $i++) {
 			} else {
 				$leagueBadge = '<i class="' . $leagueIcon . '" style="color:' . $leagueColor . '" rel="tooltip" data-original-title="' . $leagueName . '"></i>';
 			}
-			$v = '<div class="name-cell">' . $nameLink . '<span class="name-meta">' . $rank . $flag . $level . $leagueBadge . '</span></div>';
+			// the league badge only tells something on the non-skill leagues
+			$v = '<div class="name-cell">' . $nameLink . '<span class="name-meta">' . $rank . $flag . ($leagueValue[0] != 'League.skill' ? $leagueBadge : '') . '</span></div>';
 		}
 		// Skill
 		if ($k == 2) {
@@ -85,16 +75,10 @@ for ($i = 0; $i < $count; $i++) {
 		}
 		// Ratio
 		if ($k == 3) {
-			$v = $this->Html->tag('span', $this->XlrFunctions->ratioSparklineBulletChart($v,
-					array(
-						'scripts' => false
-					)),
-				array(
-					'rel' => 'tooltip',
-					'data-original-title' => __('Ratio: ') . $this->Number->precision($v, 2),
-					'style' => 'cursor:pointer',
-				)
-			);
+			$ratio = max(0, (float)$v);
+			$pct = (int)round($ratio / ($ratio + 1) * 100);
+			$v = '<span class="ratio-cell ' . ($ratio >= 1 ? 'ratio-good' : 'ratio-bad') . '"><b>' . $this->Number->precision($ratio, 2) . '</b>'
+				. '<span class="ratio-bar"><i style="width:' . $pct . '%"></i></span></span>';
 		}
 	}
 	//Get rid of some array elements we don't need
