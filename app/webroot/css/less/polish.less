@@ -1313,3 +1313,197 @@ span.icon-stack .icon-user {
 .dataTables_wrapper > .table {
   margin-bottom: 0 !important;
 }
+
+// ---- weapons page -------------------------------------------------------------------------------
+.wp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  font-weight: 600;
+  color: @textColor;
+  text-decoration: none;
+}
+.wp-link:hover,
+.wp-link:focus {
+  color: @xlrAccent;
+  text-decoration: none;
+}
+.wp-img {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 30px;
+  padding: 2px 6px;
+  background: @chipBg;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.wp-img img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.wp-ico {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: @textColor2;
+  background: @chipBg;
+  border-radius: 8px;
+}
+.wp-ico i {
+  margin: 0;
+}
+.wp-link:hover .wp-ico {
+  color: @xlrAccent;
+  background: fade(@xlrAccent, 12%);
+}
+.wp-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.share-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.share-cell b {
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.share-bar {
+  position: relative;
+  flex: 1 1 auto;
+  height: 6px;
+  overflow: hidden;
+  background: @chipBg;
+  border-radius: 999px;
+}
+.share-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, darken(@xlrAccent, 8%), @xlrAccent);
+  border-radius: 999px;
+}
+.muted-num {
+  color: @textColor2;
+  font-variant-numeric: tabular-nums;
+}
+#weaponstats td {
+  vertical-align: middle;
+}
+
+// top 5 lists (weapons, maps)
+.top-list {
+  margin-bottom: 16px;
+  padding: 16px 18px 10px;
+  border: 1px solid @defaultBorderColor;
+  border-radius: @cardRadius;
+  box-shadow: @cardShadow;
+  background: @leagueBackground;
+}
+.top-list-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: @headingsFontFamily;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: @textColor;
+}
+.top-list-head i {
+  color: @xlrAccent;
+}
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 7px 0;
+}
+.top-pos {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  color: @textColor2;
+  background: @chipBg;
+  border-radius: 6px;
+}
+.top-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.top-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: @textColor;
+}
+.top-name > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.top-val {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.top-val small {
+  margin-left: 4px;
+  color: @textColor2;
+}
+.top-bar {
+  position: relative;
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: @chipBg;
+  border-radius: 999px;
+}
+.top-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, darken(@xlrAccent, 8%), @xlrAccent);
+  border-radius: 999px;
+}
+.top-list-head + .top-row .top-pos {
+  color: #111;
+  background: @xlrAccent;
+}
+.top-row-other .top-name {
+  color: @textColor2;
+  font-weight: 500;
+}
+.top-row-other .top-bar i {
+  background: fade(@textColor2, 45%);
+}
+@media (max-width: 767px) {
+  .wp-img {
+    width: 56px;
+  }
+  .share-cell {
+    min-width: 120px;
+  }
+}

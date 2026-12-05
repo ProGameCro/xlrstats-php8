@@ -128,8 +128,22 @@ a.player-link:focus {
 .award-winner .player-link-none {
   color: @textColor;
 }
-a.player-link:hover .player-ava {
-  box-shadow: 0 0 0 2px @xlrAccent;
+// ring drawn inside the circle (over the picture): never cut off by a parent with overflow hidden
+.player-ava:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px fade(@textColor2, 25%);
+  pointer-events: none;
+  .transition(box-shadow .15s ease);
+}
+a.player-link:hover .player-ava:after,
+a.player-link:focus .player-ava:after {
+  box-shadow: inset 0 0 0 2px @xlrAccent;
 }
 .player-name {
   min-width: 0;

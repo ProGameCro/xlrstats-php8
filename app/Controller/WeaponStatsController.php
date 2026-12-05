@@ -117,6 +117,9 @@ class WeaponStatsController extends AppController {
 		if ($this->request->is('requested')) {
 			return $data;
 		} else {
+			$totals = $this->WeaponStat->find('all', array('fields' => array('SUM(WeaponStat.kills) AS totals', 'MAX(WeaponStat.kills) AS best')));
+			$this->set('totalKills', isset($totals[0][0]['totals']) ? (int)$totals[0][0]['totals'] : 0);
+			$this->set('maxKills', isset($totals[0][0]['best']) ? (int)$totals[0][0]['best'] : 0);
 			$this->set('weaponStats', $data);
 		}
 
