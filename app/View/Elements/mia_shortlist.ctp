@@ -22,26 +22,23 @@ if (empty($mia)) {
 	return null;
 }
 
-echo '<table class="table table-bordered-v2 table-hover">';
-echo '<thead>';
-echo $this->Html->tableHeaders(array( '<h4><i class="icon-eye-close"></i>' . __('M.I.A.') . '</h4>'));
-echo '</thead>';
-echo '<tbody>';
-foreach ($mia as $k => $v) {
-
-	$daysMissing = $this->Number->precision((gmdate('U') - $v['Player']['time_edit']) / 86400, 0);
-	$namelink = $this->XlrFunctions->playerLink($v['Player']['name'], array(
-		'controller' => 'player_stats',
-		'action' => 'view',
-		'server' => Configure::read('server_id'),
-		$v['League']['id']
-	), $nameTruncation, array('tooltip' => $daysMissing . ' ' . __('days')));
-
-	//$_text = '<small>' . $namelink . ' (' . $daysMissing . ' days)</small>';
-	echo $this->Html->tableCells(array(array($namelink)));
-}
-echo '</tbody>';
-echo '<tfoot>';
-echo $this->Html->tableCells(array(array(array(__('These players have been missing for more than %s days.', Configure::read('options.max_days')), array('class' => 'muted small')))));
-echo '</tfoot>';
-echo '</table>';
+?>
+<div class="side-card side-card-mia">
+	<div class="side-card-head"><i class="icon-eye-close"></i> <?php echo __('M.I.A.'); ?></div>
+	<ul class="side-list">
+		<?php foreach ($mia as $v):
+			$daysMissing = (int)floor((gmdate('U') - $v['Player']['time_edit']) / 86400);
+			?>
+		<li>
+			<?php echo $this->XlrFunctions->playerLink($v['Player']['name'], array(
+				'controller' => 'player_stats',
+				'action' => 'view',
+				'server' => Configure::read('server_id'),
+				$v['League']['id']
+			), 18); ?>
+			<span class="side-meta side-meta-warn"><?php echo __('%d days', $daysMissing); ?></span>
+		</li>
+		<?php endforeach; ?>
+	</ul>
+	<div class="side-card-foot"><?php echo __('Missing for more than %s days.', (int)Configure::read('options.max_days')); ?></div>
+</div>

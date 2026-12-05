@@ -23,27 +23,30 @@ if (empty($lastSeen)) {
 	return null;
 }
 
-echo '<table class="table table-bordered-v2 table-hover">';
-echo '<thead>';
-echo $this->Html->tableHeaders(array( '<h4><i class="icon-time"></i>' . __('Last Seen') . '</h4>'));
-echo '</thead>';
-echo '<tbody>';
-foreach ($lastSeen as $k => $v) {
-
-	$timeSeen = $this->Time->format('F jS Y, H:i', $v['Player']['time_edit']);
-	$timeAgo = $this->Time->format('H:i:s', (date('U') - $v['Player']['time_edit']));
-	$namelink = $this->XlrFunctions->playerLink($v['Player']['name'], array(
-		'controller' => 'player_stats',
-		'action' => 'view',
-		'server' => Configure::read('server_id'),
-		$v['League']['id']
-	), $nameTruncation, array('tooltip' => $timeSeen));
-
-	//$_text = '<small>' . $namelink . ' (' . $timeAgo . ' ago)</small>';
-	echo $this->Html->tableCells(array(array($namelink)));
-}
-echo '</tbody>';
-echo '<tfoot>';
-echo $this->Html->tableCells(array(array(array(__('The %s last seen players', $nrRows), array('class' => 'muted small')))));
-echo '</tfoot>';
-echo '</table>';
+$ago = function ($ts) {
+	$d = max(0, time() - (int)$ts);
+	if ($d < 3600) {
+		return __('%d min ago', max(1, floor($d / 60)));
+	}
+	if ($d < 86400) {
+		return __('%d h ago', floor($d / 3600));
+	}
+	return __('%d d ago', floor($d / 86400));
+};
+?>
+<div class="side-card">
+	<div class="side-card-head"><i class="icon-time"></i> <?php echo __('Last Seen'); ?><span class="side-card-count"><?php echo (int)$nrRows; ?></span></div>
+	<ul class="side-list">
+		<?php foreach ($lastSeen as $v): ?>
+		<li>
+			<?php echo $this->XlrFunctions->playerLink($v['Player']['name'], array(
+				'controller' => 'player_stats',
+				'action' => 'view',
+				'server' => Configure::read('server_id'),
+				$v['League']['id']
+			), 18, array('tooltip' => $this->Time->format('F jS Y, H:i', $v['Player']['time_edit']))); ?>
+			<span class="side-meta"><?php echo h($ago($v['Player']['time_edit'])); ?></span>
+		</li>
+		<?php endforeach; ?>
+	</ul>
+</div>

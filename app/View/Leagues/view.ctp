@@ -34,10 +34,15 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 <script type="text/javascript" charset="utf-8">
     /* Set the defaults for DataTables initialisation */
     $.extend( true, $.fn.dataTable.defaults, {
-        "sDom": "<'row-fluid table-controls-top'<'span5'l><'span7'f>>rt<'row-fluid table-controls-bottom'<'span5'i><'span7'p>>",
+        "sDom": "<'dt-toolbar'<'dt-tools'fl><'dt-nav'ip>>rt",
         "sPaginationType": "bootstrap",
         "oLanguage": {
-            "sLengthMenu": "_MENU_ records per page",
+            "sLengthMenu": "_MENU_",
+            "sSearch": "",
+            "sInfo": "<?php echo h(__('_START_–_END_ of _TOTAL_')); ?>",
+            "sInfoFiltered": "",
+            "sInfoEmpty": "<?php echo h(__('No players')); ?>",
+            "sProcessing": "",
             "oPaginate": {
                 "sFirst": "<?php echo h(__('First')); ?>",
                 "sPrevious": "<?php echo h(__('Previous')); ?>",
@@ -145,12 +150,22 @@ $imgUrl = Router::fullBaseUrl() . $this->base . '/img/';
 
     } );
 
-    //Show hide table options
+    // search box: placeholder and icon; page size label
     $(document).ready(function () {
-        $('.table-controls-top').hide();
-        $('button#search-button').click(function () {
-            $('.table-controls-top').slideToggle(400);
-        });
+        var tries = 0;
+        var tidy = function () {
+            var f = $('#leaguestats_filter input');
+            if (f.length && !f.attr('placeholder')) {
+                f.attr('placeholder', <?php echo json_encode(__('Search player…')); ?>);
+                $('#leaguestats_filter label').prepend('<i class="icon-search"></i>');
+                $('#leaguestats_length label').append('<span><?php echo h(__('per page')); ?></span>');
+                return;
+            }
+            if (++tries < 60) {
+                setTimeout(tidy, 50);
+            }
+        };
+        tidy();
     });
 
 </script>
@@ -184,9 +199,6 @@ $rangeMin = $this->Number->format($leagueValue[1], array('places' => 0, 'before'
 			<?php endif; ?>
 		</div>
 	</div>
-	<button data-toggle="button" rel="tooltip" data-original-title="<?php echo __('Click to toggle options'); ?>" class="btn btn-small league-options-btn" id="search-button">
-		<i class="icon-cog"></i>
-	</button>
 </div>
 
 <div class="row league-page">
