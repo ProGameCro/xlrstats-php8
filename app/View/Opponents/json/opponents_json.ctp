@@ -25,8 +25,7 @@ $response['aaData'] = array();
 foreach ($opponents as $k => $v) {
 
 	/* Opponent name and link to stats page ------------------------------------------------------------------*/
-	$nameLink = $this->Html->link($v['Target']['Player']['name'],
-		array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $v['Target']['id']));
+	$nameLink = $this->XlrFunctions->playerLink($v['Target']['Player']['name'], array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $v['Target']['id']), 24);
 	/* Link to comparison page -------------------------------------------------------------------------------*/
 	$compareLink = $this->Html->link('<i class="icon-bar-chart"></i>',
 		array('controller' => 'opponents', 'action' => 'compare', 'server' => Configure::read('server_id'), $v['Killer']['id'], $v['Target']['id']), array(

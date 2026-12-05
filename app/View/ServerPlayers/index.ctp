@@ -166,30 +166,18 @@ if (empty($serverPlayers)) { ?>
 				$flag = $this->XlrFunctions->flagChip(array('unknown', ''));
 			}
 
-			$trunkedName = $this->Text->truncate($v['ServerPlayer']['Name'],
-				12,
-				array(
-					'ending'	=> '...',
-					'exact'		=> true,
-				));
-			if ($trunkedName != $v['ServerPlayer']['Name']) {
-				$trunkedName = '<span rel="tooltip" data-original-title="' . $this->XlrFunctions->fixName($v['ServerPlayer']['Name']) . '">' . h($trunkedName) . '</span>';
-			} else {
-				$trunkedName = $this->XlrFunctions->fixName($trunkedName);
+			// name with initial avatar; color codes of the game removed, escaped by the helper
+			$plainName = trim($this->XlrFunctions->stripColors((string)$v['ServerPlayer']['Name']));
+			if ($plainName === '') {
+				$plainName = 'Unknown Soldier';
 			}
-			if (isset($v['ServerPlayer']['playerstats_id'])) {
-				$name = $this->Html->link($trunkedName, array(
-					'plugin' => null,
-					'controller' => 'player_stats',
-					'action' => 'view',
-					'server' => Configure::read('server_id'),
-					$v['ServerPlayer']['playerstats_id']
-				), array(
-					'escape' => false
-				));
-			} else {
-				$name = $trunkedName;
-			}
+			$name = $this->XlrFunctions->playerLink($plainName, isset($v['ServerPlayer']['playerstats_id']) ? array(
+				'plugin' => null,
+				'controller' => 'player_stats',
+				'action' => 'view',
+				'server' => Configure::read('server_id'),
+				$v['ServerPlayer']['playerstats_id']
+			) : null, 14);
 			/* If the team name is 'Spectators', remove the positional badge */
 			if ($this->XlrFunctions->getTeamName($teamnr) == 'Spectators') {
 				$positionBadge = '';

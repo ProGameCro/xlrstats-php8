@@ -32,19 +32,73 @@ class XlrfunctionsHelper extends Helper {
 	//-------------------------------------------------------------------
 
 /**
- * Rank as a small rounded badge with the rank image (tooltip: rank name)
+ * Rank as a modern badge: short rank code (SGT, CPT, GEN ...) in the color of its tier and
+ * one or two stars for the sub levels (tooltip: full rank name)
  *
  * @param int $rank rank number (config rank.N)
  * @return string
  */
 	public function rankChip($rank) {
-		$file = Configure::read('rank.' . (int)$rank . '.2');
-		if (!$file) {
+		$full = (string)Configure::read('rank.' . (int)$rank . '.0');
+		if ($full === '') {
 			return '';
 		}
-		$name = __((string)Configure::read('rank.' . (int)$rank . '.0'));
-		return '<span class="rank-chip" rel="tooltip" data-original-title="' . h($name) . '">'
-			. $this->Html->image('ranks/' . $file, array('alt' => $name)) . '</span>';
+		$file = (string)Configure::read('rank.' . (int)$rank . '.2');
+		$stars = strpos($file, '2_stars/') === 0 ? 2 : (strpos($file, '1_star/') === 0 ? 1 : 0);
+		$base = trim(preg_replace('/\s*\d+$/', '', $full));
+		$codes = array(
+			'Private' => array('PVT', 1), 'Private First Class' => array('PFC', 1),
+			'Lance Corporal' => array('LCPL', 1), 'Corporal' => array('CPL', 2),
+			'Sergeant' => array('SGT', 2), 'Staff Sergeant' => array('SSGT', 2),
+			'Gunnery Sergeant' => array('GYSGT', 3), 'Master Sergeant' => array('MSGT', 3),
+			'Master Gunnery Sgt' => array('MGYSGT', 3), '2nd Lieutenant' => array('2LT', 4),
+			'1st Lieutenant' => array('1LT', 4), 'Captain' => array('CPT', 4),
+			'Major' => array('MAJ', 5), 'Lieutenant Colonel' => array('LTCOL', 5),
+			'Colonel' => array('COL', 5), 'Brigadier General' => array('BGEN', 6),
+			'Major General' => array('MGEN', 6), 'Lieutenant General' => array('LTGEN', 6),
+			'General' => array('GEN', 6), 'Commander' => array('CMDR', 7),
+		);
+		if (isset($codes[$base])) {
+			list($code, $tier) = $codes[$base];
+		} else {
+			// own rank names: initials, tier from the position in the list
+			$code = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', implode('', array_map(function ($w) {
+				return substr($w, 0, 1);
+			}, preg_split('/\s+/', $base)))));
+			$code = $code !== '' ? substr($code, 0, 5) : '?';
+			$tier = min(7, 1 + (int)floor((int)$rank / 9));
+		}
+		return '<span class="rank-chip rank-tier-' . $tier . '" rel="tooltip" data-original-title="' . h(__($full)) . '">'
+			. h($code) . ($stars ? '<i>' . str_repeat('&#9733;', $stars) . '</i>' : '') . '</span>';
+	}
+
+/**
+ * Player name for tables: round initial "avatar" in a color made from the name, then the name.
+ * The name is escaped here.
+ *
+ * @param string $name full name
+ * @param array|string|null $url null: no link
+ * @param int $truncate 0: no truncation
+ * @return string
+ */
+	public function playerLink($name, $url, $truncate = 0) {
+		$name = (string)$name;
+		$short = $truncate > 0 && (function_exists('mb_strlen') ? mb_strlen($name) : strlen($name)) > $truncate
+			? (function_exists('mb_substr') ? mb_substr($name, 0, $truncate) : substr($name, 0, $truncate)) . '...'
+			: $name;
+		$letter = preg_replace('/[^\p{L}\p{N}]/u', '', $name);
+		$letter = $letter !== '' && $letter !== null ? (function_exists('mb_substr') ? mb_strtoupper(mb_substr($letter, 0, 1)) : strtoupper(substr($letter, 0, 1))) : '?';
+		$hue = hexdec(substr(md5($name), 0, 4)) % 360;
+		$attributes = array('class' => 'player-link', 'escape' => false);
+		if ($short !== $name) {
+			$attributes += array('rel' => 'tooltip', 'data-original-title' => $name);
+		}
+		$html = '<span class="player-ava" style="--h:' . $hue . '">' . h($letter) . '</span><span class="player-name">' . h($short) . '</span>';
+		if ($url === null) {
+			// no stats page (not registered yet)
+			return '<span class="player-link player-link-none"' . ($short !== $name ? ' rel="tooltip" data-original-title="' . h($name) . '"' : '') . '>' . $html . '</span>';
+		}
+		return $this->Html->link($html, $url, $attributes);
 	}
 
 /**

@@ -44,11 +44,7 @@
 			foreach ($opponents as $k => $v) {
 
 				/* Opponent name and link to stats page ------------------------------------------------------------------*/
-				$nameLink = $this->Html->link($v['Target']['Player']['name'],
-					array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $v['Target']['id']), array(
-						'rel' => 'tooltip',
-						'data-original-title' => __('Click to go to the stats of this component.'),
-					));
+				$nameLink = $this->XlrFunctions->playerLink($v['Target']['Player']['name'], array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $v['Target']['id']), 24);
 				/* Link to comparison page -------------------------------------------------------------------------------*/
 				$compareLink = $this->Html->link('<span class="comparison-icon"><i class="icon-bar-chart icon-large"></i></span>',
 					array('controller' => 'opponents', 'action' => 'compare', 'server' => Configure::read('server_id'), $v['Killer']['id'], $v['Target']['id']), array(
@@ -175,7 +171,7 @@
 				}
 
 				/* Defining cell contents --------------------------------------------------------------------------------*/
-				$opponentCell = $compareLink . ' - ' . $nameLink . '<br />' . $flag . $rank . $level;
+				$opponentCell = $compareLink . ' ' . $nameLink . '<br />' . $flag . $rank . $level;
 				$totalConfrontationsCell = '<strong>' . $v['0']['confrontations'] . '</strong><br /><small>kills: ' . $v['Opponent']['kills'] . ', deaths: ' . $v['Opponent']['retals'] . '</small>';
 				//$performanceCell = $performance . '<br />' . $winProbability;
 				$probabilityCell = $winProbability . '<small>+' . $skillGain . ' skill <sup class="muted">(1)</sup></small>';

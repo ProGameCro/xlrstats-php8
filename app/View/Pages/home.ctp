@@ -114,35 +114,7 @@ $this->set('title_for_layout', __('XLRstats • %s', $serverName));
 								</td>
 								<td><?php
 									//Player Name
-									$name = $this->Text->truncate($player[1],
-										$nameTruncation,
-										array(
-											'ending'	=> '...',
-											'exact'		=> true,
-										));
-									if ($name == $player[1]) {
-										echo $this->Html->link(
-											$name,
-											array(
-												'controller' => 'player_stats',
-												'action' => 'view',
-												'server' => Configure::read('server_id'),
-												$player[15])
-										);
-									} else {
-										echo $this->Html->link(
-											$name,
-											array(
-												'controller' => 'player_stats',
-												'action' => 'view',
-												'server' => Configure::read('server_id'),
-												$player[15]),
-											array(
-												'rel' => 'tooltip',
-												'data-original-title' => $player[1],
-												'style' => 'cursor:pointer',
-											));
-									};
+									echo $this->XlrFunctions->playerLink($player[1], array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $player[15]), $nameTruncation);
 								?></td>
 								<td><?php
 									//Rank Image

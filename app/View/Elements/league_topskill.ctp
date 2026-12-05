@@ -76,35 +76,7 @@ if ($playersArray[1] == 0) {
 				<?php echo $this->XlrFunctions->rankChip($player['League']['rank']); ?>
 			</td>
 			<td><?php
-				$name = $this->Text->truncate($player['Player']['name'],
-					$nameTruncation,
-					array(
-						'ending'	=> '...',
-						'exact'		=> true,
-					));
-				if ($name == $player['Player']['name']) {
-					echo $this->Html->link(
-						$name,
-						array(
-							'controller' => 'player_stats',
-							'action' => 'view',
-							'server' => Configure::read('server_id'),
-							$player['League']['id'])
-					);
-				} else {
-					echo $this->Html->link(
-						$name,
-						array(
-							'controller' => 'player_stats',
-							'action' => 'view',
-							'server' => Configure::read('server_id'),
-							$player['League']['id']),
-						array(
-							'rel' => 'tooltip',
-							'data-original-title' => $player['Player']['name'],
-							'style' => 'cursor:pointer',
-						));
-				};
+				echo $this->XlrFunctions->playerLink($player['Player']['name'], array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $player['League']['id']), $nameTruncation);
 			?></td>
             <td style="text-align:right; padding-right:15px;
             <?php

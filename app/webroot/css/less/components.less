@@ -27,22 +27,84 @@ select:focus-visible {
 .rank-chip {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
+  gap: 2px;
+  height: 20px;
   margin-right: 6px;
+  padding: 0 7px;
+  font-family: @headingsFontFamily;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  white-space: nowrap;
   vertical-align: middle;
-  background: @chipBg;
-  border: 1px solid fade(@textColor2, 18%);
-  border-radius: 8px;
+  color: @rk;
+  background: fade(@rk, 14%);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px fade(@rk, 32%);
   cursor: help;
+  @rk: #8b96a8;
+  i {
+    font-style: normal;
+    font-size: 9px;
+    letter-spacing: 0;
+    color: @xlrAccent;
+  }
 }
-.rank-chip img {
-  display: block;
-  width: 18px;
-  height: 18px;
-  max-width: none;
-  object-fit: contain;
+// tier colors: recruits, NCO, senior NCO, officers, field officers, generals, commander
+.rank-tier-1 { @rk: #8b96a8; color: @rk; background: fade(@rk, 14%); box-shadow: inset 0 0 0 1px fade(@rk, 32%); }
+.rank-tier-2 { @rk: #3ecf6e; color: @rk; background: fade(@rk, 14%); box-shadow: inset 0 0 0 1px fade(@rk, 32%); }
+.rank-tier-3 { @rk: #2ec4b6; color: @rk; background: fade(@rk, 14%); box-shadow: inset 0 0 0 1px fade(@rk, 32%); }
+.rank-tier-4 { @rk: #4fb3ff; color: @rk; background: fade(@rk, 14%); box-shadow: inset 0 0 0 1px fade(@rk, 32%); }
+.rank-tier-5 { @rk: #a371f7; color: @rk; background: fade(@rk, 14%); box-shadow: inset 0 0 0 1px fade(@rk, 32%); }
+.rank-tier-6 { @rk: #f5a711; color: @rk; background: fade(@rk, 14%); box-shadow: inset 0 0 0 1px fade(@rk, 32%); }
+.rank-tier-7 { @rk: #e5534b; color: @rk; background: fade(@rk, 16%); box-shadow: inset 0 0 0 1px fade(@rk, 40%); }
+
+// Player name with a round initial in a color made from the name (--h: hue)
+.player-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  vertical-align: middle;
+  font-weight: 600;
+  color: @textColor;
+  text-decoration: none;
+}
+a.player-link:hover,
+a.player-link:focus {
+  color: @xlrAccent;
+  text-decoration: none;
+}
+.player-ava {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-family: @headingsFontFamily;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  border-radius: 50%;
+  background: #5a6372;
+  background: ~"linear-gradient(135deg, hsl(var(--h, 35), 70%, 55%), hsl(calc(var(--h, 35) + 40), 60%, 38%))";
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
+}
+a.player-link:hover .player-ava {
+  box-shadow: 0 0 0 2px @xlrAccent;
+}
+.player-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.player-link-none {
+  color: @textColor2;
 }
 .rank-chip-none {
   font-size: 12px;
@@ -1096,5 +1158,43 @@ a:hover .live-count {
   }
   .profile-head h1 {
     font-size: 26px;
+  }
+}
+
+// rank badge and flag stay on one line
+td:has(> .rank-chip),
+td:has(> .flag-chip) {
+  white-space: nowrap;
+}
+
+// League tables: name first, then rank, flag, level and league
+.name-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.name-meta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  .rank-chip {
+    margin-right: 0;
+  }
+  > span[rel=tooltip] {
+    position: static !important;
+  }
+}
+@media (max-width: 520px) {
+  .name-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .name-meta {
+    padding-left: 37px;
   }
 }

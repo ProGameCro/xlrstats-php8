@@ -29,35 +29,7 @@ for ($i = 0; $i < $count; $i++) {
 		}
 		// Name
 		if ($k == 1) {
-			$name = $this->Text->truncate($v,
-				$nameTruncation,
-				array(
-					'ending'	=> '...',
-					'exact'		=> true,
-				));
-			if ($name == $v) {
-				$nameLink = $this->Html->link(
-					$name,
-					array(
-						'controller' => 'player_stats',
-						'action' => 'view',
-						'server' => Configure::read('server_id'),
-						$xlrLeague['aaData'][$i][15])
-				);
-			} else {
-				$nameLink = $this->Html->link(
-					$name,
-					array(
-						'controller' => 'player_stats',
-						'action' => 'view',
-						'server' => Configure::read('server_id'),
-						$xlrLeague['aaData'][$i][15]),
-					array(
-						'rel' => 'tooltip',
-						'data-original-title' => $v,
-						'style' => 'cursor:pointer',
-					));
-			};
+			$nameLink = $this->XlrFunctions->playerLink($v, array('controller' => 'player_stats', 'action' => 'view', 'server' => Configure::read('server_id'), $xlrLeague['aaData'][$i][15]), $nameTruncation);
 
 			$flag = $this->XlrFunctions->flagChip($xlrLeague['aaData'][$i][18]);
 
@@ -86,7 +58,7 @@ for ($i = 0; $i < $count; $i++) {
 			}
 
 			if ($leagueValue[0] != 'League.skill' && $xlrLeague['aaData'][$i][12] >= Configure::read('options.min_connections') && $xlrLeague['aaData'][$i][4] >= Configure::read('options.min_kills')) {
-				$leagueBadge = $this->Html->link('<i class="' . $leagueIcon . '" style="color:' . $leagueColor . '; margin-left: 10px"></i>',
+				$leagueBadge = $this->Html->link('<i class="' . $leagueIcon . '" style="color:' . $leagueColor . '"></i>',
 					array(
 						'controller' => 'leagues',
 						'action' => 'view',
@@ -99,9 +71,9 @@ for ($i = 0; $i < $count; $i++) {
 						'escape' => false
 					));
 			} else {
-				$leagueBadge = '<i class="' . $leagueIcon . '" style="color:' . $leagueColor . '; margin-left: 10px" rel="tooltip" data-original-title="' . $leagueName . '"></i>';
+				$leagueBadge = '<i class="' . $leagueIcon . '" style="color:' . $leagueColor . '" rel="tooltip" data-original-title="' . $leagueName . '"></i>';
 			}
-			$v = $flag . $rank . $level . $leagueBadge . '<span style="padding-left: 10px;">' . $nameLink . '</span>';
+			$v = '<div class="name-cell">' . $nameLink . '<span class="name-meta">' . $rank . $flag . $level . $leagueBadge . '</span></div>';
 		}
 		// Skill
 		if ($k == 2) {
