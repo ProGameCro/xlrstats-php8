@@ -6,100 +6,69 @@
  * Licensed under the Creative Commons BY-NC-SA 3.0 License
  * Redistributions of files must retain the above copyright notice.
  *
+ * Dashboard side menu: all sections with icons, the current page highlighted.
+ *
  * @link          http://www.xlrstats.com
  * @license       Creative Commons BY-NC-SA 3.0 License (http://creativecommons.org/licenses/by-nc-sa/3.0/)
  * @package       app.Plugin.Dashboard.View.Elements
  * @since         XLRstats v3.0
- * @version       0.1
  */
+$isSuperAdmin = isset($user['Group']['level']) && $user['Group']['level'] == 100;
+$serverId = Configure::read('server_id');
+$controller = $this->name;
+$action = $this->request->params['action'];
+
+$item = function ($label, $icon, $url, $active) {
+	return '<li' . ($active ? ' class="active"' : '') . '>' . $this->Html->link(
+		'<i class="' . $icon . '"></i><span>' . h($label) . '</span>',
+		$url,
+		array('escape' => false)
+	) . '</li>';
+};
+$admin = function ($controllerName, $action = 'admin_index') {
+	return array('plugin' => 'dashboard', 'admin' => true, 'controller' => $controllerName, 'action' => $action);
+};
 ?>
-<div class="sidebar-nav">
-
-	<!-- Admin Info -->
-	<div class="admin-info clearfix">
-
-		<div class="admin-avatar pull-left img-polaroid">
-			<?php
-			echo $this->Html->link(
-				$this->XlrFunctions->avatar($user['AppUser']['id'], $user['AppUser']['email'], 50),
-				array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'app_users', 'action' => 'edit'),
-				array('escape' => false, 'title' => __('Edit profile'))
-			);
-			?>
-		</div>
-
-		<div class="admin-meta pull-left">
-			<ul>
-				<li class="admin-name"><?php echo h($user['AppUser']['username']); ?></li>
-				<li class="admin-group"><?php echo h($user['Group']['name']); ?></li>
-				<li class="admin-option"><i class="icon-off"></i>&nbsp;<a href="<?php echo $this->request->base . '/logout' ?>"><?php echo __('Logout'); ?></a>
-			</ul>
-		</div>
-	</div>
-	<!-- End Admin Info -->
-
-	<!-- Accordion Menu -->
-	<?php
-	$globalMenuItems = array ('Servers', 'ServerGroups', 'Users', 'Options', 'Maintenance', 'MailSettings', 'AntibotSettings');
-	//pr(array($this->name, $this->action));
-	if (!in_array($this->name, $globalMenuItems) || ($this->name == 'Servers' && $this->action == 'admin_edit')):
-	?>
-	<ul class="accordionMod">
-
-		<li>
-			<?php
-			echo $this->Html->link('<i class="icon-home"></i><span class="menu-title">Server Home</span>', array(
-					'plugin' => 'dashboard',
-					'controller' => 'home',
-					'action' => 'index',
-					'server' => Configure::read('server_id'),
-				),
-				array(
-					'class' => 'accordion-toggle',
-					'escape' => false,
-				)
-			);
-			?>
-		</li>
-		<li>
-			<?php
-			echo $this->Html->link('<i class="icon-wrench"></i><span class="menu-title">Server Settings</span>', array(
-				'plugin' => 'dashboard',
-				'controller' => 'servers',
-				'action' => 'edit',
-				'server' => Configure::read('server_id'),
-				Configure::read('server_id')
-			), array(
-				'class' => 'accordion-toggle',
-				'escape' => false
-			));
-			?>
-		</li>
-		<li>
-			<?php
-			echo $this->Html->link('<i class="icon-cog"></i><span class="menu-title">Server Options</span>', array(
-				'plugin' => 'dashboard',
-				'controller' => 'server_options',
-				'action' => 'index',
-				'server' => Configure::read('server_id'),
-			), array(
-				'class' => 'accordion-toggle',
-				'escape' => false
-			));
-			?>
-		</li>
-		<!--
-		<li>
-			<a href="#" class="accordion-toggle">
-				<i class="icon-gamepad muted"></i><span class="menu-title muted">Players</span>
-			</a>
-		</li>
-		-->
-
+<nav class="dash-nav">
+	<div class="dash-nav-label"><?php echo __('Manage'); ?></div>
+	<ul>
+		<?php
+		echo $item(__('Servers'), 'icon-hdd', $admin('servers'), $controller == 'Servers' && $action != 'admin_edit');
+		echo $item(__('Users'), 'icon-group', $admin('users'), $controller == 'AppUsers');
+		if ($isSuperAdmin) {
+			echo $item(__('Server Groups'), 'icon-sitemap', $admin('server_groups'), $controller == 'ServerGroups');
+		}
+		?>
 	</ul>
-	<?php
-	endif;
-	?>
-	<!-- /End Accordion menu -->
 
+	<?php if ($isSuperAdmin): ?>
+	<div class="dash-nav-label"><?php echo __('Settings'); ?></div>
+	<ul>
+		<?php
+		echo $item(__('Options'), 'icon-cogs', $admin('options'), $controller == 'Options');
+		echo $item(__('Mail'), 'icon-envelope', $admin('mail_settings'), $controller == 'MailSettings');
+		echo $item(__('Anti-bot'), 'icon-shield', $admin('antibot_settings'), $controller == 'AntibotSettings');
+		echo $item(__('Maintenance'), 'icon-wrench', $admin('maintenance'), $controller == 'Maintenance');
+		?>
+	</ul>
+	<?php endif; ?>
+
+	<?php if ($serverId): ?>
+	<div class="dash-nav-label"><?php echo __('Current server'); ?></div>
+	<ul>
+		<?php
+		echo $item(__('Server Home'), 'icon-dashboard', array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'home', 'action' => 'index', 'server' => $serverId), $controller == 'Home');
+		echo $item(__('Server Settings'), 'icon-tasks', array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'servers', 'action' => 'edit', 'server' => $serverId, $serverId), $controller == 'Servers' && $action == 'admin_edit');
+		echo $item(__('Server Options'), 'icon-list-alt', array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'server_options', 'action' => 'index', 'server' => $serverId), $controller == 'ServerOptions');
+		echo $item(__('Player Soldiers'), 'icon-user', array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'player_soldiers', 'action' => 'index', 'server' => $serverId), $controller == 'PlayerSoldiers');
+		?>
+	</ul>
+	<?php endif; ?>
+</nav>
+
+<div class="dash-nav-foot">
+	<?php echo $this->Html->link('<i class="icon-external-link"></i><span>' . __('Visit site') . '</span>',
+		array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'home'),
+		array('escape' => false)); ?>
+	<a href="<?php echo $this->request->base . '/logout'; ?>" class="dash-logout"><i class="icon-off"></i><span><?php echo __('Logout'); ?></span></a>
 </div>

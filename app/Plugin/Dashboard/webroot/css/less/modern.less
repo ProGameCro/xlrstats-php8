@@ -4,236 +4,409 @@
 // Everything is scoped to the Dashboard layout, the login pages have auth.less.
 // --------------------------------------------------
 
-@dashRadius: 12px;
+@dashRadius: 16px;
 @dashSuccess: #2ea44f;
 @dashDanger:  #e5534b;
 @dashWarning: #d29922;
 @dashInfo:    #3b8eea;
 
 // --------------------------------------------------
-// Page
+// App shell: slim top bar, side menu, content
 // --------------------------------------------------
-.main-container {
-  background: @dashSidebar;
-}
-.main-content {
-  padding: 28px 32px 40px;
+@topbarH: 64px;
+@sideW: 252px;
+
+body.dash {
+  min-height: 100%;
+  height: auto;
+  padding: 0;
   color: @dashText;
-  background: @dashPage;
-  border-left: 1px solid @dashBorder;
+  background-color: @dashPage;
+  background-image:
+    radial-gradient(900px 420px at 100% -10%, fade(@dashAccent, 9%), transparent 70%),
+    radial-gradient(700px 500px at -10% 110%, fade(#4fb3ff, 6%), transparent 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+// Top bar
+.dash-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: @topbarH;
+  padding: 0 20px 0 0;
+  background: fade(@dashNav, 82%);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+}
+.dash-brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: @sideW;
+  height: 100%;
+  padding-left: 22px;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(255, 255, 255, .06);
+  .logo {
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+.dash-crumbs {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding-left: 8px;
+  font-size: 14px;
+  color: #8b96a8;
+  i {
+    font-size: 14px;
+    color: #5d6676;
+  }
+}
+.dash-crumb-page {
+  overflow: hidden;
+  font-weight: 600;
+  color: #e8edf3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dash-top-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+.dash-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c9d1dc;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  transition: all .15s;
+}
+.dash-top-link:hover,
+.dash-top-link:focus {
+  color: #15110a;
+  text-decoration: none;
+  background: @dashAccent;
+  border-color: @dashAccent;
+}
+.dash-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  color: #c9d1dc;
+  border-radius: 999px;
+  transition: background .15s;
+  > i {
+    font-size: 14px;
+    color: #8b96a8;
+  }
+}
+.dash-user-btn:hover,
+.dash-user-btn:focus,
+.dash-user.open .dash-user-btn {
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .07);
+}
+.dash-user-ava {
+  width: 36px;
+  height: 36px;
+  font-size: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  background: fade(@dashAccent, 25%);
+  box-shadow: 0 0 0 2px fade(@dashAccent, 70%);
+}
+.dash-user-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 15px;
+  strong {
+    font-size: 13px;
+    color: #e8edf3;
+  }
+  small {
+    font-size: 11px;
+    color: #8b96a8;
+  }
+}
+.dash-user .dropdown-menu {
+  min-width: 200px;
+  margin-top: 10px;
+  padding: 6px;
+  background: @dashPanel;
+  border: 1px solid @dashBorder;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  > li > a {
+    padding: 9px 12px;
+    font-size: 13px;
+    color: @dashText;
+    border-radius: 8px;
+    i {
+      width: 18px;
+      margin-right: 6px;
+      color: @dashMuted;
+    }
+  }
+  > li > a:hover,
+  > li > a:focus {
+    color: #15110a;
+    background: @dashAccent;
+    i {
+      color: #15110a;
+    }
+  }
+  .divider {
+    margin: 6px 4px;
+    background: @dashBorder;
+    border: 0;
+    height: 1px;
+  }
+}
+.dash-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  margin-left: 12px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 10px;
+  span {
+    display: block;
+    height: 2px;
+    background: #e8edf3;
+    border-radius: 2px;
+  }
+}
+
+// Side menu + content
+.dash-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: ~"calc(100vh - @{topbarH})";
+}
+.dash-sidebar,
+.dash-sidebar.collapse {
+  position: sticky;
+  top: @topbarH;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 @sideW;
+  width: @sideW;
+  height: ~"calc(100vh - @{topbarH})" !important;
+  overflow-y: auto;
+  padding: 18px 14px;
+  box-sizing: border-box;
+  background: fade(@dashSidebar, 70%);
+  border-right: 1px solid @dashBorder;
+}
+.dash-nav {
+  flex: 1 1 auto;
+  ul {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0 0 3px;
+  }
+  li > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: @dashText;
+    border-radius: 11px;
+    transition: background .15s, color .15s;
+    i {
+      width: 20px;
+      font-size: 16px;
+      text-align: center;
+      color: @dashMuted;
+      transition: color .15s;
+    }
+  }
+  li > a:hover,
+  li > a:focus {
+    color: @dashHeading;
+    text-decoration: none;
+    background: @dashHover;
+    i {
+      color: @dashAccent;
+    }
+  }
+  li.active > a,
+  li.active > a:hover {
+    color: @dashHeading;
+    background: linear-gradient(90deg, fade(@dashAccent, 20%), fade(@dashAccent, 4%));
+    box-shadow: inset 0 0 0 1px fade(@dashAccent, 22%);
+    i {
+      color: @dashAccent;
+    }
+  }
+  li.active > a:before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    bottom: 9px;
+    left: -14px;
+    width: 4px;
+    background: @dashAccent;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 12px fade(@dashAccent, 60%);
+  }
+}
+.dash-nav-label {
+  margin: 6px 12px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: @dashMuted;
+  opacity: .8;
+}
+.dash-nav-foot {
+  display: flex;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid @dashBorder;
+  a {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: @dashMuted;
+    border-radius: 10px;
+    background: @dashPanel2;
+  }
+  a:hover {
+    color: @dashHeading;
+    text-decoration: none;
+    background: @dashHover;
+  }
+  .dash-logout:hover {
+    color: #fff;
+    background: @dashDanger;
+  }
+}
+
+.dash .main-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 32px 36px 24px;
+  color: @dashText;
+  background: transparent;
+  border: 0;
   box-shadow: none;
   font-size: 14px;
   line-height: 21px;
 }
-footer {
-  height: auto;
-  background: @dashPage;
-  border-top: 1px solid @dashBorder;
-}
-.footer-content {
-  padding: 14px 10px;
+.dash-footer {
+  margin-top: 40px;
+  padding-top: 16px;
   font-size: 12px;
-  color: @dashMuted;
-}
-
-// --------------------------------------------------
-// Top navigation
-// --------------------------------------------------
-.top-navigation .navbar-inner {
-  min-height: 56px;
-  padding: 0;
-  background: @dashNav;
-  background-image: none;
-  filter: none;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .06);
-  box-shadow: none;
-}
-.top-navigation .logo {
-  display: flex;
-  width: 200px;
-  margin-left: -20px;
-  padding-left: 20px;
-  align-items: center;
-  height: 56px;
-  padding-top: 0;
-  box-sizing: border-box;
-  border-right: 1px solid rgba(255, 255, 255, .06);
-}
-.top-navigation .global-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  min-height: 56px;
-  flex: 1 1 auto;
-  margin: 0 0 0 12px;
-  border-left: 0;
-}
-.top-navigation .global-links > li {
-  float: none;
-}
-.navbar-inverse .global-links > li > a {
-  margin: 0 2px;
-  padding: 8px 13px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #aab4c3;
-  text-shadow: none;
-  border-radius: 8px;
-  transition: background .15s, color .15s;
-}
-.navbar-inverse .global-links > li > a:hover,
-.navbar-inverse .global-links > li > a:focus {
-  color: #fff;
-  background: rgba(255, 255, 255, .07);
-}
-.navbar-inverse .global-links > .active > a,
-.navbar-inverse .global-links > .active > a:hover,
-.navbar-inverse .global-links > .active > a:focus {
-  color: @dashAccent;
-  background: fade(@dashAccent, 14%);
-  box-shadow: inset 0 0 0 1px fade(@dashAccent, 25%);
-}
-.navbar-inverse .global-links > li > a [class^="icon-"] {
-  margin-right: 3px;
-}
-// "Visit site" at the far right
-.top-navigation .global-links > li:last-child {
-  margin-left: auto;
-  margin-right: 14px;
-}
-.top-navigation .global-links-mini {
-  margin-top: 8px;
-}
-.top-navigation .btn-navbar {
-  margin-top: 12px;
-}
-
-// --------------------------------------------------
-// Sidebar
-// --------------------------------------------------
-.sidebar {
-  border-right: 0;
-}
-.sidebar-content {
-  padding: 18px 14px;
-}
-.admin-info {
-  display: flex;
-  align-items: center;
-  margin: 0 0 14px;
-  padding: 12px;
-  background: @dashPanel2;
-  border: 1px solid @dashBorder;
-  border-radius: @dashRadius;
-}
-.admin-avatar.img-polaroid {
-  float: none;
-  flex: 0 0 auto;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-.admin-avatar a {
-  display: block;
-  width: 44px;
-  height: 44px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: fade(@dashAccent, 20%);
-  box-shadow: 0 0 0 2px @dashPanel2, 0 0 0 3px fade(@dashAccent, 60%);
-}
-.admin-avatar img {
-  width: 44px;
-  height: 44px;
-  font-size: 0;  // no alt text when the picture can not load
-  border-radius: 50%;
-}
-.admin-meta {
-  float: none;
-  min-width: 0;
-  margin-left: 12px;
-  ul {
-    margin: 0;
-  }
-  li {
-    line-height: 18px;
-  }
-}
-.admin-name {
-  overflow: hidden;
-  font-size: 14px;
-  color: @dashHeading;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.admin-group {
-  font-size: 12px;
-  color: @dashMuted;
-}
-.admin-option {
-  margin-top: 3px;
-  font-size: 12px;
-  a {
-    color: @dashMuted;
-  }
-  i {
-    color: @dashMuted;
-  }
-  a:hover {
-    color: @dashDanger;
-    text-decoration: none;
-  }
-}
-
-.sidebar .accordionMod {
-  margin: 0;
-}
-.sidebar .accordionMod li {
-  line-height: 20px;
-}
-.sidebar .accordionMod .accordion-group {
-  margin: 0 0 4px;
-  border: 0;
-  background: transparent;
-}
-.sidebar .accordionMod .accordion-heading .accordion-toggle,
-.sidebar .accordionMod .accordion-toggle {
-  display: flex;
-  align-items: center;
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: @dashText;
-  border-radius: 10px;
-  transition: background .15s, color .15s;
-}
-.sidebar .accordionMod .accordion-toggle i {
-  width: 20px;
-  font-size: 15px;
   text-align: center;
   color: @dashMuted;
+  border-top: 1px solid @dashBorder;
 }
-.sidebar .accordionMod .menu-title {
-  padding-left: 10px;
-}
-.sidebar .accordionMod .accordion-toggle:hover {
-  color: @dashHeading;
-  background: @dashHover;
-}
-.sidebar .accordionMod .accordion-toggle.current,
-.sidebar .accordionMod .accordion-toggle.current:hover {
-  color: @dashAccent;
-  background: fade(@dashAccent, 12%);
-}
-.sidebar .accordionMod .accordion-toggle.current i,
-.sidebar .accordionMod .accordion-toggle:hover i {
-  color: @dashAccent;
-}
-.sidebar .accordionMod .accordion-toggle .icon {
-  display: none;
+
+@media (max-width: 979px) {
+  .dash-menu-btn {
+    display: flex;
+  }
+  .dash-topbar {
+    gap: 10px;
+    padding-right: 12px;
+  }
+  .dash-brand {
+    width: auto;
+    padding-left: 4px;
+    border-right: 0;
+  }
+  .dash-crumbs,
+  .dash-top-link span,
+  .dash-user-text,
+  .dash-user-btn > i {
+    display: none;
+  }
+  .dash-top-actions {
+    margin-left: auto;
+  }
+  .dash-top-link {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .dash-user-btn {
+    padding: 2px;
+  }
+  .dash-shell {
+    display: block;
+  }
+  .dash-sidebar,
+  .dash-sidebar.collapse {
+    position: fixed;
+    top: @topbarH;
+    left: 0;
+    right: 0;
+    z-index: 1020;
+    width: auto;
+    height: auto !important;
+    max-height: ~"calc(100vh - @{topbarH})";
+    padding: 0 14px;
+    overflow: hidden;
+    background: @dashSidebar;
+    border-right: 0;
+    border-bottom: 1px solid @dashBorder;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+  }
+  .dash-sidebar.collapse:not(.in) {
+    height: 0 !important;
+    border-bottom: 0;
+  }
+  .dash-sidebar.in {
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .dash .main-content {
+    padding: 22px 16px 20px;
+  }
 }
 
 // --------------------------------------------------
@@ -344,8 +517,9 @@ footer {
 .main-content .btn-primary,
 .main-content input[type=submit].btn-primary {
   color: #15110a;
-  background: @dashAccent;
+  background: linear-gradient(135deg, lighten(@dashAccent, 6%), darken(@dashAccent, 6%));
   border-color: @dashAccent;
+  box-shadow: 0 6px 18px fade(@dashAccent, 25%);
 }
 .main-content .btn-primary:hover,
 .main-content .btn-primary:focus {
@@ -1169,5 +1343,187 @@ footer {
   }
   .top-navigation .btn-navbar {
     margin-right: 12px;
+  }
+}
+
+// --------------------------------------------------
+// Ultra modern details
+// --------------------------------------------------
+// page title with an accent bar
+.dash .main-content .page-header h1:after,
+.dash .main-content > h2:first-child:after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, @dashAccent, fade(@dashAccent, 0%));
+  border-radius: 4px;
+}
+.dash .main-content .page-header h1 small {
+  order: 2;
+}
+.dash .main-content .page-header h1 {
+  display: flex;
+  flex-direction: column;
+  font-size: 34px;
+  line-height: 38px;
+  letter-spacing: .01em;
+}
+.dash .main-content .page-header h1 small {
+  margin-top: 6px;
+}
+.dash .main-content .page-header h1:after {
+  order: 3;
+}
+// cards: gradient hairline on top
+.dash .main-content .table,
+.dash .main-content .dash-card,
+.dash .main-content div.form > form,
+.dash .main-content form.form-card,
+.dash .main-content form.form-horizontal,
+.dash .main-content .well,
+.dash .main-content blockquote {
+  border-radius: @dashRadius;
+}
+.dash .main-content .dash-card,
+.dash .main-content div.form > form,
+.dash .main-content form.form-card,
+.dash .main-content form.form-horizontal {
+  position: relative;
+  background-image: linear-gradient(180deg, fade(@dashAccent, 5%), transparent 120px);
+}
+.dash .main-content .dash-card:before,
+.dash .main-content div.form > form:before,
+.dash .main-content form.form-card:before,
+.dash .main-content form.form-horizontal:before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, @dashAccent, transparent);
+  opacity: .7;
+}
+.dash .main-content .dash-card {
+  transition: transform .15s, border-color .15s;
+}
+.dash .main-content .dash-grid .dash-card:hover {
+  border-color: fade(@dashAccent, 40%);
+  transform: translateY(-2px);
+}
+// intro callout: soft accent glass
+.dash .main-content blockquote {
+  background: linear-gradient(90deg, fade(@dashAccent, 10%), @dashPanel 60%);
+  border-color: @dashBorder;
+  border-left: 3px solid @dashAccent;
+}
+// tables: row indicator on hover, more air
+.dash .main-content .table td {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.dash .main-content .table-hover tbody tr:hover > td:first-child {
+  box-shadow: inset 3px 0 0 @dashAccent;
+}
+.dash .main-content .table thead th {
+  background: @dashPanel2;
+}
+// buttons
+.dash .main-content .btn {
+  border-radius: 10px;
+}
+.dash .main-content .btn-success {
+  background: linear-gradient(135deg, #36b85a, #258a43);
+  border-color: #2ea44f;
+  box-shadow: 0 6px 16px fade(#2ea44f, 25%);
+}
+.dash .main-content .btn-danger {
+  background: linear-gradient(135deg, #ef6a62, #cc3f37);
+  border-color: @dashDanger;
+  box-shadow: 0 6px 16px fade(@dashDanger, 22%);
+}
+.dash .main-content .btn-mini.btn-success,
+.dash .main-content .btn-mini.btn-danger {
+  box-shadow: none;
+}
+.dash .main-content .btn-mini.btn-success {
+  background: fade(@dashSuccess, 13%);
+}
+.dash .main-content .btn-mini.btn-danger {
+  background: fade(@dashDanger, 13%);
+}
+.dash .main-content .btn-mini.btn-success:hover {
+  background: @dashSuccess;
+}
+.dash .main-content .btn-mini.btn-danger:hover {
+  background: @dashDanger;
+}
+.dash .main-content .btn-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+// inputs
+.dash .main-content input[type=text],
+.dash .main-content input[type=password],
+.dash .main-content input[type=email],
+.dash .main-content input[type=number],
+.dash .main-content input[type=url],
+.dash .main-content input[type=datetime-local],
+.dash .main-content textarea,
+.dash .main-content select {
+  border-radius: 10px;
+}
+.dash .main-content input[type=text],
+.dash .main-content input[type=password],
+.dash .main-content input[type=email],
+.dash .main-content input[type=number],
+.dash .main-content input[type=url],
+.dash .main-content input[type=datetime-local],
+.dash .main-content select {
+  height: 42px;
+  min-height: 42px;
+}
+.dash .main-content .editable-input input,
+.dash .main-content .editable-input select {
+  height: 34px;
+  min-height: 34px;
+}
+// segmented tabs and pagination: pill shape
+.dash .main-content .nav-tabs {
+  border-radius: 14px;
+}
+.dash .main-content .nav-tabs > li > a {
+  border-radius: 10px;
+}
+// flash messages
+.dash .main-content .alert {
+  border-radius: 12px;
+  box-shadow: @dashShadow;
+}
+// smooth scrollbar in the side menu
+.dash-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.dash-sidebar::-webkit-scrollbar-thumb {
+  background: @dashBorder;
+  border-radius: 6px;
+}
+.dash-footer,
+footer.dash-footer {
+  height: auto;
+  background: transparent;
+}
+@media (max-width: 767px) {
+  .dash .main-content .table.table-stack td {
+    padding: 5px 14px;
+  }
+  .dash .main-content .table.table-stack tr {
+    padding: 8px 0;
+  }
+  .dash .main-content .table-hover.table-stack tbody tr:hover > td:first-child {
+    box-shadow: none;
   }
 }

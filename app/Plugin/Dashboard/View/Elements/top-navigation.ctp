@@ -6,127 +6,52 @@
  * Licensed under the Creative Commons BY-NC-SA 3.0 License
  * Redistributions of files must retain the above copyright notice.
  *
+ * Dashboard top bar: menu button (phones), logo, page title, visit site, user menu.
+ *
  * @link          http://www.xlrstats.com
  * @license       Creative Commons BY-NC-SA 3.0 License (http://creativecommons.org/licenses/by-nc-sa/3.0/)
  * @package       app.Plugin.Dashboard.View.Elements
  * @since         XLRstats v3.0
- * @version       0.1
  */
+$pageTitle = trim((string)current(explode('•', (string)$title_for_layout)));
 ?>
-<div class="navbar navbar-inverse navbar-static-top">
+<header class="dash-topbar">
+	<button type="button" class="dash-menu-btn" data-toggle="collapse" data-target="#dash-sidebar" aria-label="<?php echo __('Menu'); ?>">
+		<span></span><span></span><span></span>
+	</button>
 
-	<div class="navbar-inner">
-
-		<div class="container-fluid">
-
-			<a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
-				<span class="icon-bar"></span>
-				<span class="icon-bar"></span>
-				<span class="icon-bar"></span>
-			</a>
-
-			<?php
-			echo $this->element('Dashboard.brand', array('size' => 'small'));
-			?>
-
-			<div class="clearfix">
-
-				<ul class="global-links nav hidden-phone">
-
-					<li class="<?php echo $this->name == 'Servers' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('Servers'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'servers', 'action' => 'admin_index')); ?>
-					</li>
-
-					<li class="<?php echo $this->name == 'AppUsers' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('Users'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'users', 'action' => 'admin_index')); ?>
-					</li>
-
-					<?php if ($user['Group']['level'] == 100): ?>
-
-					<li class="<?php echo $this->name == 'ServerGroups' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('Server Groups'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'server_groups', 'action' => 'admin_index'));	?>
-					</li>
-
-					<li class="<?php echo $this->name == 'Options' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('Options'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'options', 'action' => 'admin_index')); ?>
-					</li>
-
-					<li class="<?php echo $this->name == 'Maintenance' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('Maintenance'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'maintenance', 'action' => 'admin_index')); ?>
-					</li>
-
-					<li class="<?php echo $this->name == 'MailSettings' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('Mail'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'mail_settings', 'action' => 'admin_index')); ?>
-					</li>
-
-					<li class="<?php echo $this->name == 'AntibotSettings' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('Anti-bot'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'antibot_settings', 'action' => 'admin_index')); ?>
-					</li>
-
-					<?php endif ?>
-
-					<li class="<?php echo $this->name == 'Visit Site' ? 'active' : ''; ?>">
-						<?php echo $this->Html->link(__('<i class="icon-home"></i> Visit Site'), array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'home'), array('escape' => false)); ?>
-					</li>
-
-				</ul>
-
-				<!-- Global Links in Phones -->
-
-				<ul class="nav pull-right global-links-mini visible-phone">
-
-					<li class="dropdown">
-
-						<a class="dropdown-toggle" data-toggle="dropdown" href="#">
-							<i class="icon-2x icon-cog icon-white"></i>
-							<b class="caret"></b>
-						</a>
-
-						<ul class="dropdown-menu">
-							<li class="<?php echo $this->name == 'Servers' ? 'active' : ''; ?>">
-								<?php echo $this->Html->link(__('Servers'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'servers', 'action' => 'admin_index')); ?>
-							</li>
-
-							<?php if ($user['Group']['level'] == 100): ?>
-
-							<li class="<?php echo $this->name == 'ServerGroups' ? 'active' : ''; ?>">
-								<?php echo $this->Html->link(__('Server Groups'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'server_groups', 'action' => 'admin_index')); ?>
-							</li>
-
-							<li class="<?php echo $this->name == 'Users' ? 'active' : ''; ?>">
-								<?php echo $this->Html->link(__('Users'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'users', 'action' => 'admin_index')); ?>
-							</li>
-
-							<li class="<?php echo $this->name == 'Options' ? 'active' : ''; ?>">
-								<?php echo $this->Html->link(__('Options'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'options', 'action' => 'admin_index')); ?>
-							</li>
-
-							<li class="<?php echo $this->name == 'Maintenance' ? 'active' : ''; ?>">
-								<?php echo $this->Html->link(__('Maintenance'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'maintenance', 'action' => 'admin_index')); ?>
-							</li>
-
-							<li class="<?php echo $this->name == 'MailSettings' ? 'active' : ''; ?>">
-								<?php echo $this->Html->link(__('Mail'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'mail_settings', 'action' => 'admin_index')); ?>
-							</li>
-
-							<li class="<?php echo $this->name == 'AntibotSettings' ? 'active' : ''; ?>">
-								<?php echo $this->Html->link(__('Anti-bot'), array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'antibot_settings', 'action' => 'admin_index')); ?>
-							</li>
-
-							<?php endif ?>
-
-						</ul>
-
-					</li>
-
-				</ul>
-
-				<!-- /Global Links in Phones Ends -->
-
-			</div><!--/.nav-collapse -->
-
-		</div>
-
+	<div class="dash-brand">
+		<?php echo $this->element('Dashboard.brand', array('size' => 'small')); ?>
 	</div>
 
-</div>
+	<div class="dash-crumbs">
+		<span class="dash-crumb-root"><?php echo __('Dashboard'); ?></span>
+		<?php if ($pageTitle !== '' && $pageTitle !== 'XLRstats'): ?>
+			<i class="icon-angle-right"></i>
+			<span class="dash-crumb-page"><?php echo h($pageTitle); ?></span>
+		<?php endif; ?>
+	</div>
+
+	<div class="dash-top-actions">
+		<?php echo $this->Html->link('<i class="icon-external-link"></i><span>' . __('Visit site') . '</span>',
+			array('plugin' => null, 'admin' => false, 'controller' => 'pages', 'action' => 'display', 'home'),
+			array('class' => 'dash-top-link', 'escape' => false)); ?>
+
+		<div class="dropdown dash-user">
+			<a href="#" class="dropdown-toggle dash-user-btn" data-toggle="dropdown">
+				<?php echo $this->XlrFunctions->avatar($user['AppUser']['id'], $user['AppUser']['email'], 64, array('class' => 'dash-user-ava')); ?>
+				<span class="dash-user-text">
+					<strong><?php echo h($user['AppUser']['username']); ?></strong>
+					<small><?php echo h($user['Group']['name']); ?></small>
+				</span>
+				<i class="icon-angle-down"></i>
+			</a>
+			<ul class="dropdown-menu pull-right">
+				<li><?php echo $this->Html->link('<i class="icon-user"></i> ' . __('My profile'), array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'app_users', 'action' => 'edit'), array('escape' => false)); ?></li>
+				<li><?php echo $this->Html->link('<i class="icon-key"></i> ' . __('Change password'), array('plugin' => 'dashboard', 'admin' => false, 'controller' => 'app_users', 'action' => 'change_password'), array('escape' => false)); ?></li>
+				<li class="divider"></li>
+				<li><a href="<?php echo $this->request->base . '/logout'; ?>"><i class="icon-off"></i> <?php echo __('Logout'); ?></a></li>
+			</ul>
+		</div>
+	</div>
+</header>

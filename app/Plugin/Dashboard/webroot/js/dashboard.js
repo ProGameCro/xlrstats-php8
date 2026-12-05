@@ -45,19 +45,6 @@ $(document).ready(function() {
     }).wrap('<div class="table-responsive-wrap"></div>');
 
     /**********************************************
-     * Adjust main-content height automatically
-     **********************************************/
-    var n=$(".main-content");
-    n.css("min-height",$(window).height()-($(".top-navigation").height()+parseInt(n.css("padding-top"))*2+$("footer").outerHeight())+"px");
-    $(window).resize(function(){
-        n.css("min-height",$(window).height()-($(".top-navigation").height()+parseInt(n.css("padding-top"))*2+$("footer").outerHeight())+"px")
-    });
-
-    if($(".top-navigation").hasClass("navbar-fixed-top")){
-        $(".wrap").css("padding","40px 0 0")
-    }
-
-    /**********************************************
      * Sidebar Navigation
      * (A mod for bootstrap accordion)
      * Credits: http://www.juvenpajares.com/custom-accordion-list-using-bootstrap-fw/

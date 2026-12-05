@@ -50,47 +50,27 @@
 
 	</head>
 
-	<body>
+	<body class="dash">
 
-		<div class="wrap">
+		<?php echo $this->element('Dashboard.top-navigation'); ?>
 
-			<!--[if lt IE 7]>
-				<p class="chromeframe">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">activate Google Chrome Frame</a> to improve your experience.</p>
-			<![endif]-->
+		<div class="dash-shell">
 
-			<!-- This code is taken from http://twitter.github.com/bootstrap/examples/hero.html -->
+			<!-- Side menu (a drop down panel on phones) -->
+			<aside id="dash-sidebar" class="dash-sidebar collapse">
+				<?php echo $this->element('Dashboard.sidebar-navigation'); ?>
+			</aside>
 
-			<div class="top-navigation">
-				<?php echo $this->element('Dashboard.top-navigation'); ?>
-			</div>
+			<!-- Main Content -->
+			<main class="main-content">
+				<?php echo $this->TwitterBootstrap->flashes(array('closable' => true)); ?>
+				<?php echo $this->element('insert_license'); ?>
+				<?php echo $this->fetch('content'); ?>
 
-			<div class="main-container">
-
-				<!-- Left Sidebar -->
-				<aside class="sidebar nav-collapse collapse">
-					<div class="sidebar-content">
-						<?php echo $this->element('Dashboard.sidebar-navigation'); ?>
-					</div>
-				</aside>
-				<!-- /Left Sidebar Ends -->
-
-				<!-- Main Content -->
-				<div class="main-content">
-					<?php echo $this->TwitterBootstrap->flashes(array('closable' => true)); ?>
-					<?php echo $this->element('insert_license'); ?>
-					<?php echo $this->fetch('content'); ?>
-				</div>
-				<!-- /Main Content Ends -->
-
-			</div> <!-- /container -->
-
-			<!-- Footer -->
-			<footer>
-				<div class="footer-content">
+				<footer class="dash-footer">
 					&copy; XLRstats 2005-<?php echo max(2027, (int)date('Y')) ?>
-				</div>
-			</footer>
-			<!-- Footer Ends -->
+				</footer>
+			</main>
 
 		</div>
 
