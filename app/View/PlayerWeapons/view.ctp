@@ -13,71 +13,33 @@
  * @version       0.1
  */
 
-$pieChart = array();
-
-$pieChart['kills']['count'] = array_key_exists('Other', $topKillWeapons) ? count($topKillWeapons) - 1: count($topKillWeapons);
-$pieChart['deaths']['count'] = array_key_exists('Other', $topDeathWeapons) ? count($topDeathWeapons) - 1: count($topDeathWeapons);
-$pieChart['teamkills']['count'] = array_key_exists('Other', $topTeamKillWeapons) ? count($topTeamKillWeapons) - 1: count($topTeamKillWeapons);
-$pieChart['teamdeaths']['count'] = array_key_exists('Other', $topTeamDeathWeapons) ? count($topTeamDeathWeapons) - 1: count($topTeamDeathWeapons);;
-$pieChart['suicides']['count'] = array_key_exists('Other', $topSuicideWeapons) ? count($topSuicideWeapons) - 1: count($topSuicideWeapons);
-
-//Top Kill Weapons
-reset($topKillWeapons);
-$pieChart['kills']['favorite'] = key($topKillWeapons);
-$pieChart['kills']['data'] = $this->XlrFunctions->getTopActionData($topKillWeapons, $pieChart['kills']['favorite'], 'weapon');
-
-//Top Death Weapons
-reset($topDeathWeapons);
-$pieChart['deaths']['favorite'] = key($topDeathWeapons);
-$pieChart['deaths']['data'] = $this->XlrFunctions->getTopActionData($topDeathWeapons, $pieChart['deaths']['favorite'], 'weapon');
-
-//Top TeamKill Weapons
-reset($topTeamKillWeapons);
-$pieChart['teamkills']['favorite'] = key($topTeamKillWeapons);
-$pieChart['teamkills']['data'] = $this->XlrFunctions->getTopActionData($topTeamKillWeapons, $pieChart['teamkills']['favorite'], 'weapon');
-
-//Top TeamDeath Weapons
-reset($topTeamDeathWeapons);
-$pieChart['teamdeaths']['favorite'] = key($topTeamDeathWeapons);
-$pieChart['teamdeaths']['data'] = $this->XlrFunctions->getTopActionData($topTeamDeathWeapons, $pieChart['teamdeaths']['favorite'], 'weapon');
-
-//Top Suicide Weapons
-reset($topSuicideWeapons);
-$pieChart['suicides']['favorite'] = key($topSuicideWeapons);
-$pieChart['suicides']['data'] = $this->XlrFunctions->getTopActionData($topSuicideWeapons, $pieChart['suicides']['favorite'], 'weapon');
-
-//Pie Chart Titles
-$pieChart['kills']['title'] = __('Top %s Weapons You Kill With', $pieChart['kills']['count']);
-$pieChart['deaths']['title'] = __('Top %s Weapons You Get Killed With', $pieChart['deaths']['count']);
-$pieChart['teamkills']['title'] = __('Top %s Weapons You Team Kill With', $pieChart['teamkills']['count']);
-$pieChart['teamdeaths']['title'] = __('Top %s Weapons You Get Team Killed With', $pieChart['teamdeaths']['count']);
-$pieChart['suicides']['title'] = __('Top %s Weapons You Suicide With', $pieChart['suicides']['count']);
-
-// Last pie chart. We'll use this to draw a border bottom or not
-$charts = array();
-foreach ($pieChart as $key => $value) {
-	if ($value['count'] > 0) {
-		$charts[] = $key;
-	}
-}
-$lastChart = empty($charts) ? null : end($charts);
-
+$fmt = array('places' => 0, 'before' => null, 'thousands' => '.');
+$lists = array(
+	'kills' => array(__('Weapons you kill with'), 'icon-screenshot', $topKillWeapons),
+	'deaths' => array(__('Weapons that kill you'), 'icon-remove-sign', $topDeathWeapons),
+	'teamkills' => array(__('Team kill weapons'), 'icon-group', $topTeamKillWeapons),
+	'teamdeaths' => array(__('Team killed with'), 'icon-user', $topTeamDeathWeapons),
+	'suicides' => array(__('Suicide weapons'), 'icon-warning-sign', $topSuicideWeapons),
+);
 ?>
 <script type="text/javascript" charset="utf-8">
-	/* Set the defaults for DataTables initialisation */
 	$.extend( true, $.fn.dataTable.defaults, {
 		"sPaginationType": "bootstrap",
 		"oLanguage": {
-			"sLengthMenu": "_MENU_ records per page"
+			"sLengthMenu": "_MENU_ records per page",
+			"oPaginate": {
+				"sFirst": "<?php echo h(__('First')); ?>",
+				"sPrevious": "<?php echo h(__('Previous')); ?>",
+				"sNext": "<?php echo h(__('Next')); ?>",
+				"sLast": "<?php echo h(__('Last')); ?>"
+			}
 		}
 	} );
 
-	/* Default class modification */
 	$.extend( $.fn.dataTableExt.oStdClasses, {
 		"sWrapper": "dataTables_wrapper form-inline"
 	} );
 
-	/* API method to get paging information */
 	$.fn.dataTableExt.oApi.fnPagingInfo = function ( oSettings )
 	{
 		return {
@@ -94,19 +56,19 @@ $lastChart = empty($charts) ? null : end($charts);
 	$(document).ready(function() {
 		$('#player-weapons').dataTable( {
 			"aoColumns": [
-				/* # */ 		{"sWidth" : "5%", "bSortable": false},
-				/* Weapon */ 	{"sWidth" : "35%", "bSortable": false, "iDataSort": 0},
-				/* Kills */		{"sWidth" : "15%", "iDataSort": 1},
-				/* Deaths */	{"sWidth" : "15%", "iDataSort": 2},
-				/* TKs */		{"sWidth" : "10%", "iDataSort": 3},
-				/* TDs */		{"sWidth" : "10%", "iDataSort": 4},
-				/* Suicides */	{"sWidth" : "10%", "iDataSort": 5}
+				/* # */ 		{"sWidth" : "36px", "bSortable": false, "sClass": "pos-cell"},
+				/* Weapon */ 	{"bSortable": false, "iDataSort": 0},
+				/* Kills */		{"sWidth" : "26%", "iDataSort": 1},
+				/* Deaths */	{"sWidth" : "76px", "iDataSort": 2},
+				/* TKs */		{"sWidth" : "44px", "iDataSort": 3},
+				/* TDs */		{"sWidth" : "44px", "iDataSort": 4},
+				/* Suicides */	{"sWidth" : "44px", "iDataSort": 5}
 			],
+			"bAutoWidth": false,
 			"bFilter": false,
 			"bInfo": false,
 			"bLengthChange": false,
 			"aaSorting": [[ 2, "desc" ]],
-			//"bJQueryUI": true,
 			"bProcessing": true,
 			"bServerSide": true,
 			"sAjaxSource": "<?php echo $this->Html->Url(array(
@@ -116,82 +78,6 @@ $lastChart = empty($charts) ? null : end($charts);
 			); ?>"
 		} );
 	} );
-
-	<?php
-	//Render Top Weapons Chart Scripts
-	foreach($pieChart as $key => $value):
-		if($value['count'] > 0):
-		?>
-		$(function () {
-			var chart;
-
-			$(document).ready(function () {
-
-				// Build the chart
-				chart = new Highcharts.Chart({
-					chart: {
-						renderTo: '<?php echo $key . '-weapons'; ?>',
-						plotBackgroundColor: null,
-						plotBorderWidth: null,
-						plotShadow: false
-					},
-					credits: {
-						enabled: false
-					},
-					exporting: {
-						enabled: false
-					},
-					title: {
-						text: '<?php echo $value['title']; ?>',
-						style: {
-							'font-family': '"Rajdhani",sans-serif'
-						}
-					},
-					subtitle: {
-						text: <?php echo json_encode(__('<b>Top Weapon:</b> %s', h($this->XlrFunctions->getWeaponName($value['favorite']))), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>,
-						style: {
-							'font-family': '"Inter",sans-serif'
-						},
-						x:0,
-						y:35
-					},
-					tooltip: {
-						pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
-					},
-					legend: false,
-					plotOptions: {
-						pie: {
-							allowPointSelect: true,
-							cursor: 'pointer',
-							dataLabels: {
-								enabled: false
-
-							},
-							showInLegend: true
-						}
-					},
-					series: [{
-						type: 'pie',
-						name: '<?php echo __('Percentage'); ?>',
-						data: [
-							<?php echo $value['data'];?>
-						]
-					}]
-				});
-			});
-
-		});
-		<?php
-		endif;
-	endforeach;
-	?>
-
-	/* Make sure modal box doesn't load the same content */
-	$('body').on('hidden', '.modal', function () {
-		$(this).removeData('modal');
-		/* add loading image */
-		$('#weapon-modal .modal-body').html('<?php echo $this->Html->image('loading-bar.gif', array('style' => 'margin-left: 286px')); ?> Loading...');
-	});
 </script>
 
 <div class="row-fluid">
@@ -201,7 +87,7 @@ $lastChart = empty($charts) ? null : end($charts);
 			<?php
 			echo $this->Html->tableHeaders(array(
 					__('#'),
-					__('Weapon Name'),
+					__('Weapon'),
 					__('Kills'),
 					__('Deaths'),
 					__('TKs'),
@@ -213,42 +99,45 @@ $lastChart = empty($charts) ? null : end($charts);
 			</thead>
 			<tbody>
 			<tr>
-				<td colspan="7" class="dataTables_empty">Loading data from server</td>
+				<td colspan="7" class="dataTables_empty"><?php echo __('Loading...'); ?></td>
 			</tr>
 			</tbody>
-			<tfoot>
-			<tr>
-				<th colspan="7"><i class="icon-info-sign" style="margin-right: 5px;"></i><small>Click weapon name to see details</small></th>
-			</tr>
-			</tfoot>
 		</table>
+		<p class="tab-hint"><i class="icon-hand-up"></i> <?php echo __('Click a weapon to see its top players.'); ?></p>
 	</div>
 
-	<div class="span4 charts-container">
-	<?php
-	foreach($pieChart as $key => $value):
-		if($value['count'] > 0):
-			if($key != $lastChart):
-				$borderBottom = 'border-bottom: 1px solid rgba(128, 128, 128, .2);';
-			else:
-				$borderBottom = null;
-			endif;
-			?>
-			<div id="<?php echo $key . '-weapons'; ?>" style="height: 250px; margin: 0 auto; <?php echo $borderBottom; ?>"></div>
-		<?php
-		endif;
-	endforeach; ?>
+	<div class="span4">
+	<?php foreach ($lists as $key => $list):
+		$total = array_sum($list[2]);
+		$named = array_filter($list[2], function ($value, $name) {
+			return $name !== 'Other' && $value > 0;
+		}, ARRAY_FILTER_USE_BOTH);
+		if ($total <= 0 || empty($named)) {
+			continue;
+		}
+		$max = max($list[2]);
+		?>
+		<div class="top-list">
+			<div class="top-list-head"><i class="<?php echo $list[1]; ?>"></i> <?php echo h($list[0]); ?></div>
+			<?php $n = 1; foreach ($list[2] as $name => $value):
+				if ($value <= 0) {
+					continue;
+				}
+				$isOther = $name === 'Other';
+				$pct = $value / $total * 100;
+				?>
+				<div class="top-row<?php echo $isOther ? ' top-row-other' : ''; ?>">
+					<span class="top-pos"><?php echo $isOther ? '&middot;' : $n++; ?></span>
+					<span class="top-main">
+						<span class="top-name">
+							<span><?php echo h($isOther ? __('Other') : $this->XlrFunctions->getWeaponName($name)); ?></span>
+							<span class="top-val"><?php echo $this->Number->format($value, $fmt); ?> <small><?php echo $this->Number->precision($pct, 1); ?>%</small></span>
+						</span>
+						<span class="top-bar"><i style="width: <?php echo round($value / $max * 100, 1); ?>%"></i></span>
+					</span>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	<?php endforeach; ?>
 	</div>
 </div>
-
-<!-- Modal Window Starts -->
-<div style="min-width:700px;" id="weapon-modal" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-
-	<div class="modal-body">
-		<?php echo $this->Html->image('loading-bar.gif', array('style' => 'margin-left: 286px')); ?> Loading...
-	</div>
-	<div class="modal-footer">
-		<button class="btn" data-dismiss="modal" aria-hidden="true">Close</button>
-	</div>
-</div>
-<!-- /Modal Window Ends -->

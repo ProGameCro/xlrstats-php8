@@ -25,10 +25,11 @@ for ($i = 0; $i < $count; $i++) {
 			$v = $this->request->query['iDisplayStart']++;
 			$v += 1;
 		}
-		//Weapon Name
 		if ($k == 1) {
-			$weaponImage = $this->XlrFunctions->getWeaponImage($v);
-			$weaponName = $this->Html->link('<b><small>' . h($this->XlrFunctions->getWeaponName($v)) . '</small></b>',
+			$img = $this->XlrFunctions->getWeaponImage($v);
+			$v = $this->Html->link(
+				($img ? '<span class="wp-img">' . $img . '</span>' : '<span class="wp-ico"><i class="icon-screenshot"></i></span>')
+					. '<span class="wp-name">' . h($this->XlrFunctions->getWeaponName($v)) . '</span>',
 				array(
 					'plugin' => null,
 					'controller' => 'weapon_stats',
@@ -36,17 +37,19 @@ for ($i = 0; $i < $count; $i++) {
 					'server' => Configure::read('server_id'),
 					$playerWeapons['aaData'][$i][7],
 				),
-				array(
-					'escape' => false,
-					'data-toggle' => 'modal',
-					'data-target' => '#weapon-modal'
-				)
+				array('class' => 'wp-link', 'escape' => false)
 			);
-			if ($weaponImage) {
-				$v = '<div style="text-align:center;">' . $weaponImage . '<br />' . $weaponName . '</div>';
-			} else {
-				$v = '<div style="text-align:center;">' . $weaponName . '</div>';
-			}
+		}
+		if ($k == 2) {
+			$kills = (int)$v;
+			$v = '<span class="share-cell"><b>' . $kills . '</b>'
+				. '<span class="share-bar"><i style="width:' . (!empty($maxKills) ? round($kills / $maxKills * 100, 1) : 0) . '%"></i></span></span>';
+		}
+		if ($k == 3) {
+			$v = '<b>' . (int)$v . '</b>';
+		}
+		if ($k >= 4 && $k <= 6) {
+			$v = '<span class="muted-num">' . (int)$v . '</span>';
 		}
 	}
 	unset($v);

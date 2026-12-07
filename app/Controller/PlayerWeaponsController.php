@@ -133,6 +133,8 @@ class PlayerWeaponsController extends AppController {
 		if ($this->request->is('requested')) {
 			return $data;
 		} else {
+			$best = $this->PlayerWeapon->find('all', array('fields' => array('MAX(PlayerWeapon.kills) AS best'), 'conditions' => $conditions, 'recursive' => -1));
+			$this->set('maxKills', isset($best[0][0]['best']) ? (int)$best[0][0]['best'] : 0);
 			$this->set('playerWeapons', $data);
 		}
 		return null;

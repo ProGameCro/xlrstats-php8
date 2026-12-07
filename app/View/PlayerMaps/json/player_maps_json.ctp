@@ -25,10 +25,11 @@ for ($i = 0; $i < $count; $i++) {
 			$v = $this->request->query['iDisplayStart']++;
 			$v += 1;
 		}
-		//Map Name
 		if ($k == 1) {
-			$mapImage = $this->XlrFunctions->getMapImage($v);
-			$mapName = $this->Html->link('<b><small>' . h($this->XlrFunctions->getMapName($v)) . '</small></b>',
+			$img = $this->XlrFunctions->getMapImage($v);
+			$v = $this->Html->link(
+				($img ? '<span class="wp-img">' . $img . '</span>' : '<span class="wp-ico"><i class="icon-map-marker"></i></span>')
+					. '<span class="wp-name">' . h($this->XlrFunctions->getMapName($v)) . '</span>',
 				array(
 					'plugin' => null,
 					'controller' => 'map_stats',
@@ -36,17 +37,19 @@ for ($i = 0; $i < $count; $i++) {
 					'server' => Configure::read('server_id'),
 					$playerMaps['aaData'][$i][7],
 				),
-				array(
-					'escape' => false,
-					'data-toggle' => 'modal',
-					'data-target' => '#map-modal'
-				)
+				array('class' => 'wp-link', 'escape' => false)
 			);
-			if ($mapImage) {
-				$v = '<div style="text-align:center;">' . $mapImage . '<br />' . $mapName . '</div>';
-			} else {
-				$v = '<div style="text-align:center;">' . $mapName . '</div>';
-			}
+		}
+		if ($k == 2) {
+			$kills = (int)$v;
+			$v = '<span class="share-cell"><b>' . $kills . '</b>'
+				. '<span class="share-bar"><i style="width:' . (!empty($maxKills) ? round($kills / $maxKills * 100, 1) : 0) . '%"></i></span></span>';
+		}
+		if ($k == 3) {
+			$v = '<b>' . (int)$v . '</b>';
+		}
+		if ($k >= 4 && $k <= 6) {
+			$v = '<span class="muted-num">' . (int)$v . '</span>';
 		}
 	}
 	unset($v);

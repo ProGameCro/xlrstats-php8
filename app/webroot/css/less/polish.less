@@ -1727,3 +1727,24 @@ span.icon-stack .icon-user {
     justify-content: space-between;
   }
 }
+
+// Hint under the player weapon/map tables
+.tab-hint {
+  margin: 10px 4px 0;
+  font-size: 12px;
+  color: @textColor2;
+  i { margin-right: 6px; color: @xlrAccent; }
+}
+
+// Phones: keep kills + deaths visible on the player weapon/map tables
+@media (max-width: 767px) {
+  #player-weapons, #player-maps {
+    th:nth-child(n+5), td:nth-child(n+5) { display: none; }
+    .share-bar { flex: 0 0 36px; width: 36px; }
+    width: 100% !important;
+    th:nth-child(3) { width: auto !important; }
+    .share-cell { min-width: 0; }
+    th:nth-child(4) { min-width: 64px; padding-right: 26px !important; }
+    .wp-ico, .wp-img { display: none; }
+  }
+}
