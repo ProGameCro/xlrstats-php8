@@ -27,7 +27,9 @@ for ($i = 0; $i < $count; $i++) {
 		}
 		if ($k == 1) {
 			$mapImage = $this->XlrFunctions->getMapImage($v);
-			$mapName = $this->Html->link('<b><small>' . h($this->XlrFunctions->getMapName($v)) . '</small></b>',
+			$v = $this->Html->link(
+				($mapImage ? '<span class="wp-img">' . $mapImage . '</span>' : '<span class="wp-ico"><i class="icon-map-marker"></i></span>')
+					. '<span class="wp-name">' . h($this->XlrFunctions->getMapName($v)) . '</span>',
 				array(
 					'plugin' => null,
 					'action' => 'view',
@@ -35,16 +37,19 @@ for ($i = 0; $i < $count; $i++) {
 					$mapStats['aaData'][$i][5],
 				),
 				array(
+					'class' => 'wp-link',
 					'escape' => false,
-					'data-toggle' => 'modal',
-					'data-target' => '#map-modal'
 				)
 			);
-			if ($mapImage) {
-				$v = '<div style="text-align:center;">' . $mapImage . '<br />' . $mapName . '</div>';
-			} else {
-				$v = '<div style="text-align:center;">' . $mapName . '</div>';
-			}
+		}
+		if ($k == 2) {
+			$kills = (int)$v;
+			$share = !empty($totalKills) ? $kills / $totalKills * 100 : 0;
+			$v = '<span class="share-cell"><b>' . $this->Number->format($kills, array('places' => 0, 'before' => null, 'thousands' => '.')) . '</b>'
+				. '<span class="share-bar" rel="tooltip" data-original-title="' . $this->Number->precision($share, 1) . '%"><i style="width:' . (!empty($maxKills) ? round($kills / $maxKills * 100, 1) : 0) . '%"></i></span></span>';
+		}
+		if ($k == 3 || $k == 4) {
+			$v = '<span class="muted-num">' . (int)$v . '</span>';
 		}
 	}
 	unset($v);

@@ -116,6 +116,9 @@ class MapStatsController extends AppController {
 		if ($this->request->is('requested')) {
 			return $data;
 		} else {
+			$totals = $this->MapStat->find('all', array('fields' => array('SUM(MapStat.kills) AS totals', 'MAX(MapStat.kills) AS best')));
+			$this->set('totalKills', isset($totals[0][0]['totals']) ? (int)$totals[0][0]['totals'] : 0);
+			$this->set('maxKills', isset($totals[0][0]['best']) ? (int)$totals[0][0]['best'] : 0);
 			$this->set('mapStats', $data);
 		}
 		//pr($data);
