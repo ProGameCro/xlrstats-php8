@@ -67,7 +67,7 @@ $booleanValues = array(
 					echo $this->Html->link($link, '#', array(
 							'id' => $option['Option']['name'],
 							'data-type' => $type,					//type of input (text, textarea, select, etc)
-							'data-url' => 'options/edit',			//url to server-side script to process submitted value
+							'data-url' => $this->Html->url(array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'options', 'action' => 'edit')),			//url to server-side script to process submitted value
 							'data-pk' => $option['Option']['id'],	//primary key of record to be updated (ID in db)
 							'data-name' => 'value',					//name of field to be updated (column in db)
 						)
@@ -86,7 +86,7 @@ $booleanValues = array(
 					echo $this->Html->link($link, '#', array(
 							'id' => $option['Option']['name'] . '_locked',
 							'data-type' => 'select',				//type of input (text, textarea, select, etc)
-							'data-url' => 'options/edit',			//url to server-side script to process submitted value
+							'data-url' => $this->Html->url(array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'options', 'action' => 'edit')),			//url to server-side script to process submitted value
 							'data-pk' => $option['Option']['id'],	//primary key of record to be updated (ID in db)
 							'data-name' => 'locked',				//name of field to be updated (column in db)
 						)

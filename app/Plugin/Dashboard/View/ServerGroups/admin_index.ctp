@@ -59,7 +59,7 @@ $this->set('title_for_layout', __('Server Groups • XLRstats'));
 				echo $this->Html->link($serverGroup['ServerGroup']['name'], '#', array(
 						'id' => 'text-field',
 						'data-type' => 'text',							//type of input (text, textarea, select, etc)
-						'data-url' => 'server_groups/edit',				//url to server-side script to process submitted value
+						'data-url' => $this->Html->url(array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'server_groups', 'action' => 'edit', 'server' => Configure::read('server_id'))),				//url to server-side script to process submitted value
 						'data-pk' => $serverGroup['ServerGroup']['id'],	//primary key of record to be updated (ID in db)
 						'data-name' => 'name',							//name of field to be updated (column in db)
 					)
@@ -71,7 +71,7 @@ $this->set('title_for_layout', __('Server Groups • XLRstats'));
 				echo $this->Html->link($serverGroup['ServerGroup']['description'], '#', array(
 						'id' => 'text-field',
 						'data-type' => 'text',							//type of input (text, textarea, select, etc)
-						'data-url' => 'server_groups/edit',				//url to server-side script to process submitted value
+						'data-url' => $this->Html->url(array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'server_groups', 'action' => 'edit', 'server' => Configure::read('server_id'))),				//url to server-side script to process submitted value
 						'data-pk' => $serverGroup['ServerGroup']['id'],	//primary key of record to be updated (ID in db)
 						'data-name' => 'description',					//name of field to be updated (column in db)
 					)

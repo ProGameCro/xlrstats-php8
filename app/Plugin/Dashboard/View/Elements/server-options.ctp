@@ -58,7 +58,7 @@ $booleanValues = array(
 					echo $this->Html->link($link, '#', array(
 							'id' => $option['Option']['name'],
 							'data-type' => $type,					//type of input (text, textarea, select, etc)
-							'data-url' => 'server_options/edit',	//url to server-side script to process submitted value
+							'data-url' => $this->Html->url(array('plugin' => 'dashboard', 'admin' => true, 'controller' => 'server_options', 'action' => 'edit', 'server' => Configure::read('server_id'))),	//url to server-side script to process submitted value
 							'data-pk' => $option['Option']['name'],	//*** we use option name here instead of primary key
 							'data-name' => 'value',					//name of field to be updated (column in db)
 						)
