@@ -125,7 +125,7 @@ if (empty($serverPlayers)) { ?>
 			<div class="league-title"><h4>
 				<a href="#""><?php echo $this->XlrFunctions->getTeamName($teamnr); ?></a>
 			</h4></div>
-			<table class="table table-hover">
+			<table class="table table-hover online-team">
 	<?php
 		$position = 0;
 		$registeredCount = 0;

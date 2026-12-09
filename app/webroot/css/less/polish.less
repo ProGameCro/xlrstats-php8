@@ -1748,3 +1748,15 @@ span.icon-stack .icon-user {
     .wp-ico, .wp-img { display: none; }
   }
 }
+
+// ---- Online page: team tables fit their column (5 columns in a third of the page) ----
+.online-team {
+  th, td { padding-left: 4px; padding-right: 4px; }
+  th:first-child, td:first-child { padding-left: 10px; }
+  th:last-child, td:last-child { padding-right: 12px; text-align: right; white-space: nowrap; }
+  th small { display: block; }
+  .player-link { max-width: 104px; }
+  td:last-child small { display: block; }
+  .player-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td[colspan] { white-space: normal; }
+}

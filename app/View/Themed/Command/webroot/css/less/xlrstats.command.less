@@ -1,0 +1,38 @@
+//
+// XLRstats "Command" theme
+// --------------------------------------------------
+// Dashboard style: icon rail, top bar, bento cards, lime accent on near black.
+// Built on the "Dark" theme sources. Compile from this folder's parent (webroot/css):
+//   lessc --compress less/xlrstats.command.less > xlrstats.generic.css
+//
+// Select the theme in the Dashboard: Options > theme = Command
+//
+
+@import "../../../../Dark/webroot/css/less/xlrstats.dark.less";
+
+// Palette (overrides the Dark theme values: less uses the last definition)
+@darkPage:     #07090d;
+@darkBox:      #0c1017;
+@darkPanel:    #11161f;
+@darkPanel2:   #151b26;
+@darkHover:    #1a2130;
+@darkBorder:   #1d2531;
+@darkText:     #d3d9e2;
+@darkMuted:    #8b95a7;
+@darkHeading:  #eef1f5;
+@accent:       #c4f03c;   // lime
+@accentLink:   #7be0ff;   // cyan
+@cmdHot:       #ff5d5d;
+@cmdRail:      76px;
+@cmdRadius:    16px;
+
+@navbarLinkBackgroundActive:   @accent;
+@dropdownLinkBackgroundHover:  @accent;
+@dropdownLinkBackgroundActive: @accent;
+@linkColor:                    @accentLink;
+@linkColorHover:               lighten(@accentLink, 10%);
+@btnPrimaryBackground:         @accent;
+@btnPrimaryBackgroundHighlight: darken(@accent, 6%);
+
+@import "command.shell.less";
+@import "command.home.less";

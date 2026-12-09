@@ -64,7 +64,7 @@ class ServerPlayersController extends AppController {
  * @return array
  * @throws NotFoundException
  */
-	public function index() {
+	public function index($detail = null) {
 		$serverID = Configure::read('server_id');
 		$this->serverID = $serverID;
 
@@ -113,7 +113,8 @@ class ServerPlayersController extends AppController {
 		$serverLocation = $this->GeoIPCity->getPosition($serverInfo['Ip']);
 
 		if ($this->request->is('requested')) {
-			return $playerNames;
+			// 'full': players grouped by team, with score and the known playerstats values
+			return $detail === 'full' ? (array)$result : $playerNames;
 		} else {
 			//pr($result);
 			$this->set('serverPlayers', $result);

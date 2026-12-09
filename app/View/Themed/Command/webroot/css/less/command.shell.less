@@ -1,0 +1,471 @@
+//
+// Command theme: page shell (rail, top bar, tab bar) and global look
+// --------------------------------------------------
+
+@cmdRailFrom:  ~"(min-width: 1140px)";
+@cmdRailUntil: ~"(max-width: 1139px)";
+
+body.cmd {
+  background-color: @darkPage;
+  background-image:
+    radial-gradient(ellipse 55% 40% at 8% -5%, fade(@accent, 9%), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 0%, fade(@accentLink, 7%), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: @darkText;
+  font-feature-settings: "tnum", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+// ---------- Rail ----------
+.cmd-rail {
+  position: fixed;
+  z-index: 1030;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: @cmdRail;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 0;
+  background: fade(#0c1017, 92%);
+  border-right: 1px solid @darkBorder;
+}
+.cmd-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: @accent;
+  color: #0b0f05 !important;
+  font: 700 21px/1 @headingsFontFamily;
+  text-decoration: none !important;
+  box-shadow: 0 0 0 4px fade(@accent, 12%), 0 8px 28px fade(@accent, 25%);
+  &:hover { background: lighten(@accent, 6%); }
+}
+.cmd-logo-sm {
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  font-size: 17px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px fade(@accent, 12%);
+}
+.cmd-rail-nav,
+.cmd-rail-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.cmd-rail-nav { flex: 1; }
+.cmd-ri {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: #5b6577;
+  font-size: 19px;
+  text-decoration: none !important;
+  transition: background .15s, color .15s;
+  &:hover,
+  &:focus { color: @darkHeading; background: fade(#fff, 5%); }
+  &.on {
+    color: @accent;
+    background: fade(@accent, 10%);
+    &:before {
+      content: "";
+      position: absolute;
+      left: -15px;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 3px;
+      background: @accent;
+    }
+  }
+}
+.cmd-rail-drop {
+  position: relative;
+  .dropdown-menu {
+    top: 0;
+    left: 54px;
+    margin: 0;
+  }
+}
+.cmd-rail + .tooltip,
+body > .tooltip.right .tooltip-inner {
+  font-weight: 600;
+}
+
+// ---------- Main column ----------
+.cmd-main {
+  min-height: 100vh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  > * { min-width: 0; max-width: 100%; }
+}
+@media @cmdRailFrom {
+  .cmd-main { margin-left: @cmdRail; }
+}
+
+// ---------- Top bar ----------
+.cmd-top {
+  position: sticky;
+  z-index: 1020;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 28px;
+  background: fade(@darkPage, 82%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid fade(@darkBorder, 70%);
+}
+.cmd-top-logo { display: none; text-decoration: none !important; }
+.cmd-server { position: relative; min-width: 0; }
+.cmd-server-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid @darkBorder;
+  border-radius: 12px;
+  background: @darkPanel;
+  color: @darkHeading !important;
+  text-decoration: none !important;
+  i { color: @darkMuted; }
+  &:hover { border-color: lighten(@darkBorder, 10%); }
+}
+.cmd-server-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+  b {
+    font: 600 15px/1.2 @headingsFontFamily;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+  small { color: @darkMuted; font-size: 12px; white-space: nowrap; }
+}
+.cmd-live {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5b6577;
+  &.is-on {
+    background: @accent;
+    box-shadow: 0 0 0 4px fade(@accent, 15%);
+    animation: cmd-pulse 2.4s ease-in-out infinite;
+  }
+}
+@keyframes cmd-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px fade(@accent, 18%); }
+  50% { box-shadow: 0 0 0 7px fade(@accent, 0%); }
+}
+.cmd-search {
+  position: relative;
+  flex: 1;
+  max-width: 520px;
+  margin: 0 0 0 auto;
+  i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    margin-top: -8px;
+    color: #5b6577;
+    line-height: 16px;
+  }
+  input,
+  input[type="text"] {
+    display: block;
+    width: 100%;
+    height: 42px;
+    margin: 0;
+    padding: 0 70px 0 40px;
+    box-sizing: border-box;
+    border: 1px solid @darkBorder;
+    border-radius: 12px;
+    background: @darkPanel;
+    color: @darkHeading;
+    font-size: 14px;
+    box-shadow: none;
+    &:focus {
+      border-color: fade(@accent, 55%);
+      box-shadow: 0 0 0 3px fade(@accent, 14%);
+      outline: 0;
+    }
+  }
+}
+.cmd-kbd {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  margin-top: -10px;
+  padding: 0 6px;
+  border: 1px solid @darkBorder;
+  border-radius: 6px;
+  color: #5b6577;
+  font-size: 11px;
+  line-height: 18px;
+}
+.cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid @darkBorder;
+  border-radius: 12px;
+  background: @darkPanel;
+  color: @darkHeading !important;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.cmd-btn-pri {
+  border-color: transparent;
+  background: @accent;
+  color: #0b0f05 !important;
+  box-shadow: 0 6px 22px fade(@accent, 22%);
+  &:hover { background: lighten(@accent, 6%); }
+}
+// account (login element)
+.cmd-account {
+  flex: none;
+  .login-block { float: none; margin: 0; }
+  .login-block > .btn-group { float: none; }
+  .btn-link.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 12px 0 6px;
+    border: 1px solid @darkBorder;
+    border-radius: 12px;
+    background: @darkPanel;
+    color: @darkHeading;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .menu-avatar { width: 30px; height: 30px; border-radius: 50%; }
+  .dropdown-menu { right: 0; left: auto; }
+  .auth-buttons { display: flex; gap: 8px; }
+  .btn-auth { height: 42px; display: inline-flex; align-items: center; border-radius: 12px; }
+  .btn-auth-primary { background: @darkHeading; color: #0b0f05; }
+}
+
+// ---------- Page ----------
+.container.boxed.cmd-page {
+  flex: 1;
+  margin-top: 24px;
+  margin-bottom: 20px;
+  padding-top: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.cmd-foot {
+  padding: 18px 28px 26px;
+  color: #5b6577;
+  font-size: 12px;
+  text-align: center;
+  a { color: @darkMuted; }
+}
+
+// the home page has its own grid (no fixed spans), so it may use the wider screen
+@media (min-width: 1360px) {
+  body.cmd-home .container.cmd-page { width: 1200px; }
+}
+@media (min-width: 768px) and (max-width: 1139px) {
+  body.cmd-home .container.cmd-page { width: auto; margin-left: 24px; margin-right: 24px; }
+}
+
+// ---------- Cards: one radius, one border everywhere ----------
+.dataTables_wrapper,
+.side-card,
+.top-list,
+.league-hero,
+.player-hero,
+.playerstats-tabs .tab-content,
+.player-short-stats,
+.subleague,
+.server-info-box,
+.well,
+.search-card,
+.vs-card {
+  border-radius: @cmdRadius !important;
+  border-color: @darkBorder !important;
+}
+.dropdown-menu {
+  border-radius: 12px;
+  border-color: @darkBorder;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  padding: 6px;
+  > li > a { border-radius: 8px; }
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.dropdown-menu > .active > a {
+  color: #0b0f05;
+  background: @accent;
+}
+.btn-primary,
+.btn-success {
+  color: #0b0f05 !important;
+  text-shadow: none;
+}
+
+// ---------- Tab bar (phones, tablets) ----------
+.cmd-tabbar { display: none; }
+
+@media @cmdRailUntil {
+  .cmd-rail { display: none; }
+  .cmd-top-logo { display: block; }
+  .cmd-top { padding: 10px 14px; gap: 10px; }
+  body.cmd { padding-bottom: 92px; }
+  .cmd-tabbar {
+    position: fixed;
+    z-index: 1040;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    justify-content: space-around;
+    padding: 7px;
+    border: 1px solid @darkBorder;
+    border-radius: 18px;
+    background: fade(@darkPanel, 94%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+    > a,
+    > .cmd-tab-drop > a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 56px;
+      padding: 5px 8px;
+      border-radius: 12px;
+      color: #6b7588;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      i { font-size: 19px; line-height: 22px; }
+      &.on { color: @accent; background: fade(@accent, 9%); }
+    }
+    .cmd-tab-drop { position: relative; }
+    .dropdown-menu { bottom: 100%; top: auto; left: 0; margin-bottom: 14px; max-height: 70vh; overflow: auto; }
+  }
+  .cmd-foot { padding-bottom: 8px; }
+}
+
+@media (max-width: 767px) {
+  .cmd-top {
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .cmd-server { flex: 1; }
+  .cmd-server-text b { max-width: 46vw; }
+  .cmd-search {
+    order: 5;
+    flex: 0 0 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .cmd-kbd { display: none; }
+  .cmd-btn.server-connect {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+    .server-connect-label { display: none; }
+  }
+  .cmd-account {
+    .btn-link.dropdown-toggle { font-size: 0; padding: 0 6px; gap: 0; .caret { display: none; } }
+    .menu-avatar { font-size: 13px; }
+    .btn-auth-ghost { display: none; }
+    .btn-auth { padding: 0 12px; }
+  }
+  .container.boxed.cmd-page { margin-top: 14px; }
+}
+
+// ---------- Cookie notice: floating card (the base responsive rule makes it a float) ----------
+.cc-cookies,
+.cc-cookies.cc-discreet {
+  position: fixed !important;
+  float: none !important;
+  top: auto !important;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+  width: auto;
+  max-width: 420px;
+  padding: 16px 18px;
+  border: 1px solid @darkBorder;
+  border-radius: @cmdRadius;
+  background: fade(@darkPanel, 96%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, .55);
+  color: @darkText;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  text-shadow: none;
+  a { color: @darkHeading; }
+  a.cc-cookie-accept,
+  a.cc-cookie-decline,
+  a.cc-cookie-reset {
+    margin: 10px 8px 0 0;
+    padding: 6px 14px;
+    border-radius: 10px;
+    box-shadow: none;
+    text-shadow: none;
+    font-weight: 700;
+  }
+  a.cc-cookie-accept { background: @accent; color: #0b0f05; }
+  a.cc-cookie-decline,
+  a.cc-cookie-reset { background: @darkHover; color: @darkHeading; margin-left: 0; }
+}
+@media @cmdRailUntil {
+  .cc-cookies,
+  .cc-cookies.cc-discreet { left: 12px; right: 12px; bottom: 96px; max-width: none; }
+}
+
+// server info tiles: keep "ip:port" on one line (tabular digits are wider)
+.server-info-value {
+  font-feature-settings: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// account button: name with the role under it
+.cmd-who {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: left;
+  b { font-size: 13px; color: @darkHeading; }
+  small { font-size: 11px; font-weight: 500; color: @darkMuted; }
+}
+@media (max-width: 767px) {
+  .cmd-who { display: none; }
+}
