@@ -63,6 +63,10 @@ class PagesController extends AppController {
 		if (!$count) {
 			$this->redirect('/');
 		}
+		// the configuration page is a debugging aid: Super Admins only
+		if ($path[0] === 'config' && (string)AuthComponent::user('group_id') !== '1') {
+			throw new NotFoundException();
+		}
 		$page = $subpage = $title_for_layout = null;
 
 		if (!empty($path[0])) {

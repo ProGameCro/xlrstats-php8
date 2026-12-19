@@ -20,7 +20,7 @@ App::uses('Folder', 'Utility');
 $dir = new Folder(APP . 'Config');
 $files = $dir->findRecursive('xlr.*');
 
-Cache::clear();
+// (no Cache::clear() here: it emptied the whole cache on every view)
 
 if (Configure::read('debug') > 0) {
 	Configure::dump('xlr_config_dump.php', 'xlrstats');

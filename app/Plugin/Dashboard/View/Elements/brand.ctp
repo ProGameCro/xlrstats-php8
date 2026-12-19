@@ -20,7 +20,7 @@ if ($logoText !== '') {
 		: $this->Html->image('Dashboard.admin-logo.png', array('alt' => 'XLRstats'));
 }
 echo $this->Html->link($html, $size === 'large' ? '/' : '/dashboard', array(
-	'escape' => false,
+	'escapeTitle' => false,
 	'class' => 'brand-link brand-link-' . $size . ($size === 'small' ? ' logo pull-left' : ''),
 	'title' => $logoText !== '' ? $logoText : 'XLRstats',
 ));

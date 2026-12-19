@@ -89,7 +89,9 @@ class XlrfunctionsHelper extends Helper {
 		$short = $truncate > 0 && (function_exists('mb_strlen') ? mb_strlen($name) : strlen($name)) > $truncate
 			? (function_exists('mb_substr') ? mb_substr($name, 0, $truncate) : substr($name, 0, $truncate)) . '...'
 			: $name;
-		$attributes = array('class' => 'player-link', 'escape' => false);
+		// escapeTitle: the inner html is built here, attributes (the full name in the tooltip,
+		// set by the player in game) are still escaped
+		$attributes = array('class' => 'player-link', 'escapeTitle' => false);
 		$title = $short !== $name ? $name : '';
 		if ($options['tooltip'] !== null && $options['tooltip'] !== '') {
 			$title = ($title !== '' ? $title . ', ' : '') . $options['tooltip'];

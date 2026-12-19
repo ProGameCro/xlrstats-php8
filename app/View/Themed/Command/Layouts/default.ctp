@@ -164,7 +164,7 @@ $logoText = (string)Configure::read('App.logoText');
 		<aside class="cmd-rail">
 			<?php
 			echo $this->Html->link('<span>' . h($logoText !== '' ? mb_substr($logoText, 0, 1) : 'X') . '</span>', '/', array(
-				'class' => 'cmd-logo', 'escape' => false, 'title' => $logoText !== '' ? $logoText : 'XLRstats',
+				'class' => 'cmd-logo', 'escapeTitle' => false, 'title' => $logoText !== '' ? $logoText : 'XLRstats',
 			));
 			?>
 			<nav class="cmd-rail-nav">

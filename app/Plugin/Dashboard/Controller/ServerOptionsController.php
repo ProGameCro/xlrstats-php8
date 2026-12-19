@@ -111,6 +111,10 @@ class ServerOptionsController extends DashboardAppController {
 		}
 		$optionName = $this->request->data['pk'];
 		$name = $this->request->data['name'];
+		// x-editable sends the column to change: only the columns the page edits
+		if (!in_array($name, array('value'), true)) {
+			throw new BadRequestException(__('Oops, something went wrong!'));
+		}
 		$value = $this->request->data['value'];
 
 		$row = $this->ServerOption->find('first', array(

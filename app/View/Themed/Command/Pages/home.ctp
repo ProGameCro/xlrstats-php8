@@ -157,7 +157,11 @@ $playerUrl = function ($id) use ($serverId) {
 					foreach (array_slice($players, 0, 6) as $p):
 						$side = array_search($p['team_key'], $teamKeys, true);
 						$sideClass = $side === 0 ? ' side-a' : ($side === 1 ? ' side-b' : '');
-						$name = $this->XlrFunctions->fixName($p['Name']);
+						// plain name: playerLink() escapes it
+						$name = trim($this->XlrFunctions->stripColors((string)$p['Name']));
+						if ($name === '') {
+							$name = 'Unknown Soldier';
+						}
 						?>
 						<li class="cmd-pl<?php echo $sideClass; ?>">
 							<?php
@@ -214,7 +218,7 @@ $playerUrl = function ($id) use ($serverId) {
 			<?php foreach ($podium as $i => $p): ?>
 				<?php echo $this->Html->link(
 					'<span class="cmd-pod-ava">' . $this->XlrFunctions->playerAvatar($p[15], 'player-ava-xl') . '<em>' . ($i + 1) . '</em></span>'
-					. '<span class="cmd-pod-main"><span class="cmd-pod-name">' . h($this->XlrFunctions->fixName($p[1])) . ' ' . $this->XlrFunctions->flagChip($p[18]) . '</span>'
+					. '<span class="cmd-pod-main"><span class="cmd-pod-name">' . $this->XlrFunctions->fixName($p[1]) . ' ' . $this->XlrFunctions->flagChip($p[18]) . '</span>'
 					. '<span class="cmd-pod-tags"><span class="cmd-tag">K/D <b>' . $this->Number->precision((float)$p[3], 2) . '</b></span>'
 					. '<span class="cmd-tag">' . __('Kills') . ' <b>' . $this->Number->format($p[4], $fmt) . '</b></span>'
 					. '<span class="cmd-tag">' . __('Streak') . ' <b>' . (int)$p[7] . '</b></span></span></span>'

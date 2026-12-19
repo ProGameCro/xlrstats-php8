@@ -141,7 +141,7 @@
 							$logoHtml = '<span class="logo-text">' . h($cut === false ? $logoText : substr($logoText, 0, $cut))
 								. ($cut === false ? '' : '<span class="logo-text-accent">' . h(substr($logoText, $cut)) . '</span>')
 								. '</span><span class="logo-sub">Real Time Game Stats</span>';
-							echo $this->Html->link($logoHtml, '/', array('escape' => false, 'class' => 'logo-link', 'title' => $logoText));
+							echo $this->Html->link($logoHtml, '/', array('escapeTitle' => false, 'class' => 'logo-link', 'title' => $logoText));
 						} else {
 							echo $this->Html->link($this->Html->image('logo.png', array(
 								'alt' => 'XLRstats', )),

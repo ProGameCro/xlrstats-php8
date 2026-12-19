@@ -98,6 +98,10 @@ class ServerGroupsController extends DashboardAppController {
 		}
 		$primaryKey = $this->request->data['pk'];
 		$name = $this->request->data['name'];
+		// x-editable sends the column to change: only the columns the page edits
+		if (!in_array($name, array('name', 'description'), true)) {
+			throw new BadRequestException(__('Oops, something went wrong!'));
+		}
 		$value = $this->request->data['value'];
 
 		if ($name == 'name') {
