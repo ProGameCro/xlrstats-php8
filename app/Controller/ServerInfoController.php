@@ -102,10 +102,13 @@ class ServerInfoController extends AppController {
 			throw new NotFoundException('ServerInfo type definition in Configuration not valid.');
 		}
 
-		// Update servername_a (real server name) field in servers table
-		$this->Server->read(null, $serverID);
-		$this->Server->set('servername_a', $data['sv_hostname']);
-		$this->Server->save();
+		// Update servername_a (real server name) field in servers table, only when it changed
+		$hostname = isset($data['sv_hostname']) ? (string)$data['sv_hostname'] : '';
+		if ($hostname !== '' && $hostname !== (string)Configure::read('servers.' . $serverID . '.servername_a')) {
+			$this->Server->id = $serverID;
+			$this->Server->saveField('servername_a', $hostname);
+			Configure::write('servers.' . $serverID . '.servername_a', $hostname);
+		}
 
 		return $data;
 	}
@@ -129,25 +132,41 @@ class ServerInfoController extends AppController {
 		//Set class variable $this->serverID
 		$this->serverID = $serverID;
 
-		$result = $this->getServerInfo($serverID);
+		// the layout and the page both ask for it: build it once per request
+		static $built = array();
+		if (isset($built[$serverID])) {
+			$result = $built[$serverID];
+		} else {
+			$result = $this->getServerInfo($serverID);
 
-		// Add some totals to the array from our PlayerStat Model
-		$result['total_players'] = $this->PlayerStat->find('count');
-		$totalKills = $this->PlayerStat->find('first', array('fields' => array('SUM(kills) as total_kills')));
-		$result['total_kills'] = $totalKills[0]['total_kills'];
-		$result['server_country_code'] = strtolower($this->GeoIP->country_code($result['Ip']));
-		$result['server_location'] = $this->GeoIP->country_name($result['Ip']);
+			// totals and favorites go over the whole stats tables: kept for 5 minutes
+			$totals = Cache::read('server_totals_' . $serverID, '5min');
+			if (!is_array($totals)) {
+				$totals = array();
+				$totals['total_players'] = $this->PlayerStat->find('count', array('recursive' => -1));
+				$totalKills = $this->PlayerStat->find('first', array('fields' => array('SUM(kills) as total_kills'), 'recursive' => -1));
+				$totals['total_kills'] = $totalKills[0]['total_kills'];
 
-		$this->WeaponStat->unbindModel(array('hasMany' => array('PlayerWeapon')));
-		$favWeapon = $this->WeaponStat->find('first', array('order' => 'kills DESC'));
-		$result['favorite_weapon'] = array_key_exists('WeaponStat', $favWeapon) ? $favWeapon['WeaponStat']['name'] : 'n.a.';
-		$result['favorite_weapon_id'] = array_key_exists('WeaponStat', $favWeapon) ? $favWeapon['WeaponStat']['id'] : '';
-		$this->MapStat->unbindModel(array('hasMany' => array('PlayerMap')));
-		$curMap = $this->MapStat->findByName($result['Map']);
-		$result['current_map_id'] = array_key_exists('MapStat', $curMap) ? $curMap['MapStat']['id'] : '';
-		$favMap = $this->MapStat->find('first', array('order' => 'rounds DESC'));
-		$result['favorite_map'] = array_key_exists('MapStat', $favMap) ? $favMap['MapStat']['name'] : 'n.a.';
-		$result['favorite_map_id'] = array_key_exists('MapStat', $favMap) ? $favMap['MapStat']['id'] : '';
+				$this->WeaponStat->unbindModel(array('hasMany' => array('PlayerWeapon')));
+				$favWeapon = $this->WeaponStat->find('first', array('order' => 'kills DESC'));
+				$totals['favorite_weapon'] = array_key_exists('WeaponStat', (array)$favWeapon) ? $favWeapon['WeaponStat']['name'] : 'n.a.';
+				$totals['favorite_weapon_id'] = array_key_exists('WeaponStat', (array)$favWeapon) ? $favWeapon['WeaponStat']['id'] : '';
+				$this->MapStat->unbindModel(array('hasMany' => array('PlayerMap')));
+				$favMap = $this->MapStat->find('first', array('order' => 'rounds DESC'));
+				$totals['favorite_map'] = array_key_exists('MapStat', (array)$favMap) ? $favMap['MapStat']['name'] : 'n.a.';
+				$totals['favorite_map_id'] = array_key_exists('MapStat', (array)$favMap) ? $favMap['MapStat']['id'] : '';
+				Cache::write('server_totals_' . $serverID, $totals, '5min');
+			}
+			$result = array_merge($result, $totals);
+
+			$result['server_country_code'] = strtolower($this->GeoIP->country_code($result['Ip']));
+			$result['server_location'] = $this->GeoIP->country_name($result['Ip']);
+
+			$this->MapStat->unbindModel(array('hasMany' => array('PlayerMap')));
+			$curMap = $this->MapStat->findByName($result['Map']);
+			$result['current_map_id'] = array_key_exists('MapStat', (array)$curMap) ? $curMap['MapStat']['id'] : '';
+			$built[$serverID] = $result;
+		}
 
 		//pr($result);
 

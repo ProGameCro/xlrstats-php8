@@ -682,6 +682,25 @@ class XlrfunctionsHelper extends Helper {
  * @return array|bool
  */
 	public function getPopulatedLeagueVars() {
+		// five league queries (each with counts over the whole table) for the home page: kept for 5 minutes
+		$key = 'home_leagues_' . preg_replace('/[^a-z0-9_]/i', '_', (string)Configure::read('server_id'));
+		$cached = Cache::read($key, '5min');
+		if ($cached !== false) {
+			return $cached;
+		}
+		$result = $this->_buildPopulatedLeagueVars();
+		Cache::write($key, $result, '5min');
+		return $result;
+	}
+
+/**
+ * See getPopulatedLeagueVars()
+ *
+ * @return array|bool
+ */
+	protected function _buildPopulatedLeagueVars() {
+		$leagues = array();
+		$leagueNumber = array();
 		for ($i = 1; $i <= 5; $i++) {
 			$leagues[$i] = $this->requestAction('leagues/leaguesJson/' . $i);
 

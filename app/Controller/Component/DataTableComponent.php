@@ -139,8 +139,14 @@ class DataTableComponent extends Component {
 		}
 
 		// @todo avoid multiple queries for finding count, maybe look into "SQL CALC FOUND ROWS"
-		// get full count
-		$total = $this->model->find('count');
+		// get full count: a count over the whole table on every page and sort click is slow on
+		// big databases, and the number only shows in the "of N entries" text: kept for 5 minutes
+		$totalKey = 'dt_total_' . preg_replace('/[^a-z0-9_]/i', '_', Configure::read('server_id') . '_' . $this->model->useDbConfig . '_' . $this->model->table . '_' . $this->model->alias);
+		$total = Cache::read($totalKey, '5min');
+		if ($total === false) {
+			$total = $this->model->find('count');
+			Cache::write($totalKey, $total, '5min');
+		}
 
 		$parameters = $this->controller->paginate;
 

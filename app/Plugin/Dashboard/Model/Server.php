@@ -155,6 +155,11 @@ class Server extends DashboardAppModel {
  * @return mixed
  */
 	public function serverName($serverID = null) {
+		// already loaded with the server list on every request
+		$loaded = Configure::read('servers.' . $serverID . '.servername_a');
+		if ($loaded !== null && $loaded !== '') {
+			return $loaded;
+		}
 		$serverName = $this->read('servername_a', $serverID);
 		$serverName = $serverName['Server']['servername_a'];
 
