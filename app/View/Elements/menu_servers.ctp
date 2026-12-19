@@ -19,7 +19,8 @@ $servers = Configure::read('servers');
 
 foreach ($servers as $server) {
 
-	$serverName = $this->requestAction('app/getservername/' . $server['id']);
+	// names are loaded with the server list (no extra request per server)
+	$serverName = !empty($server['servername_a']) ? $server['servername_a'] : (isset($server['servername']) ? $server['servername'] : '');
 	$serverName = h($this->XlrFunctions->stripColors($serverName));
 
 	//indication and css class for inactive servers

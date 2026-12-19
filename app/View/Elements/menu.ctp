@@ -66,7 +66,7 @@
 								<li class="divider-vertical"></li>
 								<li class="dropdown">
 									<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="icon-hdd"></i> <?php echo __('SERVERS') ?> <b class="caret"></b></a>
-									<ul class="dropdown-menu uses-cookie">
+									<ul class="dropdown-menu">
 										<?php echo $this->element('menu_servers'); ?>
 									</ul>
 								</li>

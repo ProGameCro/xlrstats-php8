@@ -205,7 +205,7 @@ $logoText = (string)Configure::read('App.logoText');
 						<?php if (count((array)Configure::read('servers')) > 1 && !$isDashboard): ?><i class="icon-angle-down"></i><?php endif; ?>
 					</a>
 					<?php if (count((array)Configure::read('servers')) > 1 && !$isDashboard): ?>
-						<ul class="dropdown-menu uses-cookie"><?php echo $this->element('menu_servers'); ?></ul>
+						<ul class="dropdown-menu"><?php echo $this->element('menu_servers'); ?></ul>
 					<?php endif; ?>
 				</div>
 
